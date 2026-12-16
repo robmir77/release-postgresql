@@ -64,6 +64,11 @@ INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
 (id, id_unsr, pt_path, db_path, id_settore)
 VALUES('06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, NULL, '/ERASMUS/RPT_INT_PRG/RICHIESTE_INTEGRAZIONE', 'Path allegati richieste report', NULL) ON CONFLICT DO NOTHING;
 
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, NULL, '/ERASMUS/EMENDAMENTI/DECRETI', 'Path  emendamenti decteti', NULL)
+ON CONFLICT DO NOTHING;
+
 /* PATH PER TIPOLOGIA DI DOCUMENTO */
 INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
 (id, id_path, id_tipo_documento)
