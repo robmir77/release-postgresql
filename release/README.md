@@ -47,6 +47,9 @@ Entry point disponibili:
 
 ## Avanzamento collaudo Docker
 
+- **FK `fk_ops_chk_mtd_sezione_gruppo` / gruppo `EME_CHK_PARTNER_CHANGE`:** corretta la release. Il gruppo `Cambio composizione partenariato` (UUID `932739b8-9c67-48ed-bc08-0acd81fed8b7`) è stato recuperato dallo script originale `REL10.0 - Emendamenti/02_dml/5 - Gruppi.sql`, aggiunto al modulo `03_emendamenti/02_configurazioni_emendamenti.sql` prima delle sezioni e sincronizzato in `00_release_dbeaver.sql`. Verificato che l'INSERT del gruppo preceda la sezione `EME_CHK_MANDATE` in entrambi i file.
+
+
 - **FK `fk_ops_chk_mtd_sezione_gruppo` / gruppo `EME_CHK_FIN`:** corretta la release. Il gruppo `Aspetti finanziari e budget` (UUID `afc03d09-56d0-43fd-9ba4-9e180732aabe`) è stato recuperato dallo script originale `REL10.0 - Emendamenti/02_dml/5 - Gruppi.sql`, aggiunto al modulo `03_emendamenti/02_configurazioni_emendamenti.sql` prima delle sezioni e sincronizzato in `00_release_dbeaver.sql`. Verificato che l'INSERT del gruppo preceda la sezione `EME_CHK_IMPATTO_FINANZIARIO` in entrambi i file.
 
 
