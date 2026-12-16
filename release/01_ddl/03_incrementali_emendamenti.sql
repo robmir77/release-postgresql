@@ -4,6 +4,8 @@
 
 ALTER TABLE eplusop.apl_mtd_doc_tipi_documento ADD COLUMN IF NOT EXISTS in_num_firme_richieste_sup int4 NULL;
 ALTER TABLE eplusop.ops_chk_mtd_campo ADD COLUMN IF NOT EXISTS fl_da_visualizzare varchar(3) DEFAULT 'YES'::character varying NOT NULL;
+ALTER TABLE eplusop.ops_chk_mtd_campo ADD COLUMN IF NOT EXISTS fl_multiriga varchar(3) DEFAULT 'NO'::character varying NOT NULL;
+ALTER TABLE eplusop.ops_chk_mtd_campo ADD COLUMN IF NOT EXISTS nr_max_caratteri int4 NULL;
 ALTER TABLE eplusop.ops_chk_mtd_campo_rule ADD COLUMN IF NOT EXISTS id_sezione uuid NULL;
 
 DO $release$
