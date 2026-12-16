@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_tipo (
 	CONSTRAINT ops_chk_mtd_tipo_fl_ck CHECK ((((fl_richiede_allegati_destinatario)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_richiede_protocollo)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_minor_change)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_richiede_emendamento)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_disabilitato)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))),
 	CONSTRAINT ops_chk_mtd_tipo_mail_ck CHECK (((tp_invio_tipo_mail IS NULL) OR ((tp_invio_tipo_mail)::text = ANY ((ARRAY['PEC'::character varying, 'PEO'::character varying, 'NESSUNA'::character varying])::text[])))),
 	CONSTRAINT ops_chk_mtd_tipo_pk PRIMARY KEY (id),
-	CONSTRAINT ops_chk_mtd_tipo_tp_ck CHECK (((tp_tipo)::text = ANY ((ARRAY['EMENDAMENTO'::character varying, 'CHECKLIST'::character varying])::text[])))
+	CONSTRAINT ops_chk_mtd_tipo_tp_ck CHECK (((tp_tipo)::text = ANY ((ARRAY['EMENDAMENTO'::character varying, 'CHECKLIST'::character varying, 'RIP'::character varying])::text[])))
 );
 CREATE INDEX IF NOT EXISTS ops_chk_tipo_tipo_doc_principale_idx ON eplusop.ops_chk_mtd_tipo USING btree (id_tipo_doc_principale);
 COMMENT ON TABLE eplusop.ops_chk_mtd_tipo IS 'Definisce il tipo di struttura dinamica (emendamento, checklist), con attributi comuni e specifici per dominio.';
