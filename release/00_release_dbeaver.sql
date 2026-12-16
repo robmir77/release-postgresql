@@ -3630,6 +3630,12 @@ INSERT INTO eplusop.ops_ist_cfg_ins_protocolli
 (id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
 VALUES('3c7508ba-7995-46f7-b091-2ed924bec998'::uuid, 1, 'P', '{projectCode} EMENDAMENTO', 'Piattaforma MyErasmus', 'Emendamento', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UFFICIO KA2 – KA229', 'S1', 1, '41808', -1, 'N', '325', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '07fa290f-394c-49a8-a58b-3b4c8cbf98f9'::uuid, NULL) ON CONFLICT DO NOTHING;
 
+-- Percorso Emendamenti DECRETI: prerequisito per i collegamenti tipo-documento.
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, NULL, '/ERASMUS/EMENDAMENTI/DECRETI', 'Path  emendamenti decteti', NULL)
+ON CONFLICT DO NOTHING;
+
 -- MODULO 10: release/05_documenti_template/04_job_path_emendamenti.sql
 -- JOB PATH SHAREPOINT EMENDAMENTI
 -- Sorgente REL10: 16 - Job path DDL + DML.
