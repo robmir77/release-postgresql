@@ -48,3 +48,7 @@ psql -v ON_ERROR_STOP=1 -d <database> -f release/00_master_release.sql
 Per DBeaver, aprire ed eseguire `release/00_release_dbeaver.sql` come script.
 
 Eseguire prima su una copia Docker ripristinabile. Dopo il primo passaggio, rieseguire lo stesso pacchetto per verificare l'idempotenza e raccogliere eventuali errori. Il test di riesecuzione è indispensabile perché alcuni vincoli già esistenti potrebbero avere definizioni precedenti.
+
+
+### Chiarimento sui DELETE di `ops_chk_ist_valore`
+I DELETE presenti negli script storici REL10 102/103 su `ops_chk_ist_valore` erano pulizie di richieste create nell'ambiente TU durante le prove, seguite dalla rimozione delle relative configurazioni. Non rappresentano una migrazione funzionale da eseguire in produzione. Sono quindi esclusi dal pacchetto: non si ricreano le configurazioni temporanee e non si cancellano i relativi valori. In generale i dati operativi esistenti vengono preservati.
