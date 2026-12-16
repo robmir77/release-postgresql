@@ -586,8 +586,8 @@ ON CONFLICT (id) DO NOTHING;
 -- ============================================================
 -- Gruppo richiesto dalle sezioni KA121 Interim Amendment
 INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita)
-VALUES('22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INTERIM_AMENDMENT', 'KA121 Interim Amendment – Proroga e Importo massimo della sovvenzione ', NULL, 'NO', NULL, NULL, NULL, 'KA121', 80, 'YES', '2026-04-03 10:48:37.056', NULL)
+(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
+VALUES('22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INTERIM_AMENDMENT', 'KA121 Interim Amendment – Proroga e Importo massimo della sovvenzione ', NULL, 'NO', NULL, NULL, NULL, 'KA121', 80, 'YES', '2026-04-03 10:48:37.056', NULL, '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid)
 ON CONFLICT (id) DO UPDATE SET
 cd_gruppo = EXCLUDED.cd_gruppo,
 dl_gruppo = EXCLUDED.dl_gruppo,
