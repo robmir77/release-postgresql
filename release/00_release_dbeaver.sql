@@ -22,7 +22,7 @@ BEGIN;
 -- Solo lettura: non modifica lo schema né i dati.
 -- ============================================================
 
-DO $
+DO $$
 DECLARE
     v_version_num integer;
     v_version text;
@@ -66,7 +66,7 @@ BEGIN
     RAISE NOTICE 'Pre-flight completato. Database: %, PostgreSQL: %.',
         current_database(), v_version;
 END
-$;
+$$;
 
 
 -- ============================================================
