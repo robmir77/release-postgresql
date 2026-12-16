@@ -110,7 +110,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_tipo (
 	CONSTRAINT ops_chk_mtd_tipo_fl_ck CHECK ((((fl_richiede_allegati_destinatario)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_richiede_protocollo)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_minor_change)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_richiede_emendamento)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_disabilitato)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))),
 	CONSTRAINT ops_chk_mtd_tipo_mail_ck CHECK (((tp_invio_tipo_mail IS NULL) OR ((tp_invio_tipo_mail)::text = ANY ((ARRAY['PEC'::character varying, 'PEO'::character varying, 'NESSUNA'::character varying])::text[])))),
 	CONSTRAINT ops_chk_mtd_tipo_pk PRIMARY KEY (id),
-	CONSTRAINT ops_chk_mtd_tipo_tp_ck CHECK (((tp_tipo)::text = ANY ((ARRAY['EMENDAMENTO'::character varying, 'CHECKLIST'::character varying])::text[])))
+	CONSTRAINT ops_chk_mtd_tipo_tp_ck CHECK (((tp_tipo)::text = ANY ((ARRAY['EMENDAMENTO'::character varying, 'CHECKLIST'::character varying, 'RIP'::character varying])::text[])))
 );
 CREATE INDEX IF NOT EXISTS ops_chk_tipo_tipo_doc_principale_idx ON eplusop.ops_chk_mtd_tipo USING btree (id_tipo_doc_principale);
 COMMENT ON TABLE eplusop.ops_chk_mtd_tipo IS 'Definisce il tipo di struttura dinamica (emendamento, checklist), con attributi comuni e specifici per dominio.';
@@ -2530,13 +2530,12 @@ $release$;
 
 /* TABELLA ops_chk_mtd_tipo AGGIUNTA COLONNA task_name */
 --ALTER TABLE eplusop.ops_chk_mtd_tipo ADD task_name varchar(50) NULL;
-DO $release$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ops_chk_mtd_tipo_tp_ck' AND conrelid = 'eplusop.ops_chk_mtd_tipo'::regclass) THEN
-        EXECUTE $ddl$ALTER TABLE eplusop.ops_chk_mtd_tipo ADD CONSTRAINT ops_chk_mtd_tipo_tp_ck CHECK (((tp_tipo)::text = ANY ((ARRAY['EMENDAMENTO'::character varying, 'CHECKLIST'::character varying, 'RIP'::character varying])::text[])));$ddl$;
-    END IF;
-END
-$release$;
+ALTER TABLE eplusop.ops_chk_mtd_tipo
+    DROP CONSTRAINT IF EXISTS ops_chk_mtd_tipo_tp_ck;
+
+ALTER TABLE eplusop.ops_chk_mtd_tipo
+    ADD CONSTRAINT ops_chk_mtd_tipo_tp_ck
+    CHECK (tp_tipo::text = ANY (ARRAY['EMENDAMENTO', 'CHECKLIST', 'RIP']::text[]));
 
 /* TABELLA ops_chk_mtd_campo COLONNA dl_print_label */
 ALTER TABLE eplusop.ops_chk_mtd_campo ALTER COLUMN dl_print_label TYPE varchar(2000) USING dl_print_label::varchar(2000);
