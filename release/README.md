@@ -52,3 +52,7 @@ Eseguire prima su una copia Docker ripristinabile. Dopo il primo passaggio, ries
 
 ### Chiarimento sui DELETE di `ops_chk_ist_valore`
 I DELETE presenti negli script storici REL10 102/103 su `ops_chk_ist_valore` erano pulizie di richieste create nell'ambiente TU durante le prove, seguite dalla rimozione delle relative configurazioni. Non rappresentano una migrazione funzionale da eseguire in produzione. Sono quindi esclusi dal pacchetto: non si ricreano le configurazioni temporanee e non si cancellano i relativi valori. In generale i dati operativi esistenti vengono preservati.
+
+
+### Versioni PostgreSQL
+La versione di produzione di riferimento resta PostgreSQL 12.4. Il pre-flight ammette anche PostgreSQL 17.x esclusivamente per consentire il collaudo sulla replica Docker. Il superamento del test su PostgreSQL 17 non certifica da solo la compatibilità con PostgreSQL 12.4: prima del rilascio va mantenuta la verifica sull'ambiente con la stessa major/minor di produzione.
