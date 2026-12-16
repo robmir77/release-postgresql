@@ -161,7 +161,10 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_sezione (
 	dt_fine_validita timestamp NULL, -- Data di fine validità della sezione
 	ts_disabilitazione timestamp NULL, -- Timestamp di disabilitazione logica
 	fl_duplicabile varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se la sezione è duplicabile
+	id_tipo uuid NULL, -- Tipo associato (FK ops_chk_mtd_tipo)
+	fl_abilita_reject varchar(3) DEFAULT 'NO'::character varying NOT NULL,
 	CONSTRAINT ops_chk_mtd_sezione_cd_uk UNIQUE (cd_sezione),
+	CONSTRAINT ops_chk_mtd_sezione_fl_abilita_reject_check CHECK (((fl_abilita_reject)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_chk_mtd_sezione_fl_attiva_ck CHECK (((fl_attiva)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_chk_mtd_sezione_fl_dup_ck CHECK (((fl_duplicabile)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
 	CONSTRAINT ops_chk_mtd_sezione_fl_em_ck CHECK (((fl_richiede_emendamento)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
@@ -169,6 +172,11 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_sezione (
 	CONSTRAINT ops_chk_mtd_sezione_pk PRIMARY KEY (id),
 	CONSTRAINT ops_chk_mtd_sezione_validita_ck CHECK (((dt_fine_validita IS NULL) OR (dt_fine_validita >= dt_inizio_validita)))
 );
+
+-- Allineamento incrementale per database in cui la tabella esiste già.
+ALTER TABLE eplusop.ops_chk_mtd_sezione ADD COLUMN IF NOT EXISTS id_tipo uuid NULL;
+ALTER TABLE eplusop.ops_chk_mtd_sezione ADD COLUMN IF NOT EXISTS fl_abilita_reject varchar(3) DEFAULT 'NO'::character varying NOT NULL;
+
 CREATE INDEX IF NOT EXISTS ops_chk_mtd_sezione_attive_ord_idx ON eplusop.ops_chk_mtd_sezione USING btree (fl_attiva, nr_ordine);
 CREATE INDEX IF NOT EXISTS ops_chk_mtd_sezione_fl_attiva_idx ON eplusop.ops_chk_mtd_sezione USING btree (fl_attiva);
 CREATE INDEX IF NOT EXISTS ops_chk_mtd_sezione_fl_minor_change_idx ON eplusop.ops_chk_mtd_sezione USING btree (fl_minor_change);
@@ -190,6 +198,8 @@ COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.dt_inizio_validita IS 'Data di ini
 COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.dt_fine_validita IS 'Data di fine validità della sezione';
 COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.ts_disabilitazione IS 'Timestamp di disabilitazione logica';
 COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.fl_duplicabile IS 'YES/NO: indica se la sezione è duplicabile';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.id_tipo IS 'Tipo associato (FK ops_chk_mtd_tipo)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.fl_abilita_reject IS 'YES/NO: abilita il rifiuto della sezione';
 
 
 -- eplusop.ops_chk_mtd_sezione foreign keys
@@ -198,6 +208,9 @@ DO $release$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fk_ops_chk_mtd_sezione_gruppo' AND conrelid = 'eplusop.ops_chk_mtd_sezione'::regclass) THEN
         EXECUTE $ddl$ALTER TABLE eplusop.ops_chk_mtd_sezione ADD CONSTRAINT fk_ops_chk_mtd_sezione_gruppo FOREIGN KEY (id_gruppo) REFERENCES eplusop.ops_chk_mtd_gruppo(id);$ddl$;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fk_ops_chk_mtd_sezione_tipo' AND conrelid = 'eplusop.ops_chk_mtd_sezione'::regclass) THEN
+        EXECUTE $ddl$ALTER TABLE eplusop.ops_chk_mtd_sezione ADD CONSTRAINT fk_ops_chk_mtd_sezione_tipo FOREIGN KEY (id_tipo) REFERENCES eplusop.ops_chk_mtd_tipo(id);$ddl$;
     END IF;
 END
 $release$;
