@@ -4099,6 +4099,14 @@ INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
 (id, id_unsr, pt_path, db_path, id_settore)
 VALUES('b3fbcaa1-b766-4740-a0c9-9b9d0e32870a'::uuid, NULL, '/ERASMUS/EMENDAMENTI/LETTERE_RIFIUTO', 'Path emendamenti lett.rifiuto', NULL) ON CONFLICT DO NOTHING;
 
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('9b88660b-9e5a-4198-9995-c791f98142b8'::uuid, NULL, '/ERASMUS/EMENDAMENTI/RICHIESTA_INTEGRAZIONE', 'VAR Richieste Integrazione', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('1c7f506d-d98a-4792-af36-8b1c935af52a'::uuid, NULL, '/ERASMUS/ERASMUS/EMENDAMENTI/IMPORTATI', 'Path emendamenti importati', NULL) ON CONFLICT DO NOTHING;
+
 /* CONFIGURAZIONE ALLEGATI SEZIONE CHECKLIST */
 INSERT INTO eplusop.apl_mtd_doc_tipidoc_path (id,id_path,id_tipo_documento) VALUES
 	 ('6c26d652-4d72-49cf-8bf9-58724432f3f5'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'6e527de4-f8aa-490a-a285-fdb587a933c3'::uuid),
