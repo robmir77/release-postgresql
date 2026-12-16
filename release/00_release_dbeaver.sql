@@ -2680,71 +2680,71 @@ VALUES('be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, '6221827b-9b0c-49ff-8c20-a2
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('9d032859-3636-2039-e5fa-1581e5ef153d'::uuid, '/api/emendamenti/allegati/get/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('9d032859-3636-2039-e5fa-1581e5ef153d'::uuid, '/api/emendamenti/allegati/get/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('d9aed370-2ff9-4dfc-97f8-c2e0fb1dd857'::uuid, '/api/emendamenti/checklist/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('d9aed370-2ff9-4dfc-97f8-c2e0fb1dd857'::uuid, '/api/emendamenti/checklist/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('06728511-51cc-d186-8a6c-79c68e99a2a9'::uuid, '/api/emendamenti/checklist/save/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('06728511-51cc-d186-8a6c-79c68e99a2a9'::uuid, '/api/emendamenti/checklist/save/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('81874741-f95c-4616-8d99-c32e0f7efcc6'::uuid, '/api/emendamenti/decreto', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('81874741-f95c-4616-8d99-c32e0f7efcc6'::uuid, '/api/emendamenti/decreto', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('72cec867-0078-46ce-8273-d560fdf240f8'::uuid, '/api/emendamenti/decreto/download/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('72cec867-0078-46ce-8273-d560fdf240f8'::uuid, '/api/emendamenti/decreto/download/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('6ccb5a03-f86c-4ee0-aab8-1373b6a4244d'::uuid, '/api/emendamenti/decreto/removeEmendamento/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('6ccb5a03-f86c-4ee0-aab8-1373b6a4244d'::uuid, '/api/emendamenti/decreto/removeEmendamento/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('1232b0fb-2f43-af5e-8691-3f4d58fbe682'::uuid, '/api/emendamenti/downloadAllegato', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('1232b0fb-2f43-af5e-8691-3f4d58fbe682'::uuid, '/api/emendamenti/downloadAllegato', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('26c9184c-1153-4fc0-a427-dccbdecd430f'::uuid, '/api/emendamenti/downloadEmendamento/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('26c9184c-1153-4fc0-a427-dccbdecd430f'::uuid, '/api/emendamenti/downloadEmendamento/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('80597869-f83e-44af-9b65-4f4cf08bc075'::uuid, '/api/emendamenti/emendamentoFile/get/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('80597869-f83e-44af-9b65-4f4cf08bc075'::uuid, '/api/emendamenti/emendamentoFile/get/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('917b42d0-106e-6375-c5f3-7afeea429e61'::uuid, '/api/emendamenti/findAn', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('917b42d0-106e-6375-c5f3-7afeea429e61'::uuid, '/api/emendamenti/findAn', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('3246c5eb-bb3a-4400-948e-4a8373977014'::uuid, '/api/emendamenti/findEmendamentiPerDecreto', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('3246c5eb-bb3a-4400-948e-4a8373977014'::uuid, '/api/emendamenti/findEmendamentiPerDecreto', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('71f54ad7-0b85-bd83-7a66-25671908dfb8'::uuid, '/api/emendamenti/getAllDecretiCalls', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('71f54ad7-0b85-bd83-7a66-25671908dfb8'::uuid, '/api/emendamenti/getAllDecretiCalls', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('8276345e-2738-a07d-ac80-600bab6ba974'::uuid, '/api/emendamenti/getAllDecretiRounds', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('8276345e-2738-a07d-ac80-600bab6ba974'::uuid, '/api/emendamenti/getAllDecretiRounds', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('f4fe27a6-3fb4-4ee3-bc4f-c0cf37b1a89f'::uuid, '/api/emendamenti/getAllKAs', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('f4fe27a6-3fb4-4ee3-bc4f-c0cf37b1a89f'::uuid, '/api/emendamenti/getAllKAs', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('a2bb8ea1-e8f3-3c7b-846d-4eea2551b1f6'::uuid, '/api/emendamenti/getAllNatureGiuridiche', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('a2bb8ea1-e8f3-3c7b-846d-4eea2551b1f6'::uuid, '/api/emendamenti/getAllNatureGiuridiche', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('9fd1e205-4e9c-4314-adba-4ff0db9f978c'::uuid, '/api/emendamenti/getAllProjectCallYear', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('9fd1e205-4e9c-4314-adba-4ff0db9f978c'::uuid, '/api/emendamenti/getAllProjectCallYear', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('4f69ae08-e255-4ecf-bb58-76c760ec7eef'::uuid, '/api/emendamenti/getAllRounds', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('4f69ae08-e255-4ecf-bb58-76c760ec7eef'::uuid, '/api/emendamenti/getAllRounds', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
@@ -2752,119 +2752,119 @@ VALUES('3f2392bf-e261-4965-af4d-aaacb97407e4'::uuid, '/api/emendamenti/getAllSet
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('108fabaa-5f91-433f-88d1-e435fe120e01'::uuid, '/api/emendamenti/getAllStatiProgetto', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('108fabaa-5f91-433f-88d1-e435fe120e01'::uuid, '/api/emendamenti/getAllStatiProgetto', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('ef0eaddf-3227-4055-b77d-d25195339689'::uuid, '/api/emendamenti/getAllUtentiAN', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('ef0eaddf-3227-4055-b77d-d25195339689'::uuid, '/api/emendamenti/getAllUtentiAN', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('ca579c31-2118-5a88-111b-57777eee6df0'::uuid, '/api/emendamenti/getStatiEmendamenti', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('ca579c31-2118-5a88-111b-57777eee6df0'::uuid, '/api/emendamenti/getStatiEmendamenti', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('890543cf-8430-2349-e12a-b74ea0663392'::uuid, '/api/emendamenti/getTipiEmendamenti', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('890543cf-8430-2349-e12a-b74ea0663392'::uuid, '/api/emendamenti/getTipiEmendamenti', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('3658871f-d861-526f-b22c-50cbea7f53d4'::uuid, '/api/emendamenti/progetti/find', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('3658871f-d861-526f-b22c-50cbea7f53d4'::uuid, '/api/emendamenti/progetti/find', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('b6f63d5e-0972-4441-820e-e35a1c013ec2'::uuid, '/api/emendamenti/progetto/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('b6f63d5e-0972-4441-820e-e35a1c013ec2'::uuid, '/api/emendamenti/progetto/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('e3bfa9d5-48d5-4faa-98d9-d07e5d71c0d8'::uuid, '/api/emendamenti/request-integration/**', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('e3bfa9d5-48d5-4faa-98d9-d07e5d71c0d8'::uuid, '/api/emendamenti/request-integration/**', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('950a8719-fc21-b2fd-0209-b065b8a74500'::uuid, '/api/emendamenti/stato/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('950a8719-fc21-b2fd-0209-b065b8a74500'::uuid, '/api/emendamenti/stato/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('eb8e7038-0e3b-be69-efec-9860de1f3da1'::uuid, '/api/emendamenti/take-in-charge/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('eb8e7038-0e3b-be69-efec-9860de1f3da1'::uuid, '/api/emendamenti/take-in-charge/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('348f7de9-a987-36da-baef-4c21a8a3493e'::uuid, '/api/emendamenti/valutazioni/conferma', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('348f7de9-a987-36da-baef-4c21a8a3493e'::uuid, '/api/emendamenti/valutazioni/conferma', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('f8140d44-2e9c-4d40-b691-195150556956'::uuid, '/api/emendamenti/valutazioni/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('f8140d44-2e9c-4d40-b691-195150556956'::uuid, '/api/emendamenti/valutazioni/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('544c0086-e99c-4d5c-80ad-30223d14f1b7'::uuid, '/api/emendamenti/valutazioni/reject', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('544c0086-e99c-4d5c-80ad-30223d14f1b7'::uuid, '/api/emendamenti/valutazioni/reject', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('377617c7-2f1c-419c-a40d-14ebec975679'::uuid, '/api/emendamenti/valutazioni/save', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('377617c7-2f1c-419c-a40d-14ebec975679'::uuid, '/api/emendamenti/valutazioni/save', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('8493963d-39d0-4bbb-82a8-d3e8279d29cd'::uuid, '/api/emendamenti/variazioni/allegati/form', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('8493963d-39d0-4bbb-82a8-d3e8279d29cd'::uuid, '/api/emendamenti/variazioni/allegati/form', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('2054c10a-450e-4d44-a04a-801be4cfd710'::uuid, '/api/emendamenti/variazioni/anteprimaEmendamento/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('2054c10a-450e-4d44-a04a-801be4cfd710'::uuid, '/api/emendamenti/variazioni/anteprimaEmendamento/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('b659ed2d-3db2-4585-b06a-690debe27327'::uuid, '/api/emendamenti/variazioni/anteprimaRichiesta/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('b659ed2d-3db2-4585-b06a-690debe27327'::uuid, '/api/emendamenti/variazioni/anteprimaRichiesta/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('0476086c-4d46-6c5b-d57b-6ce9189e13fc'::uuid, '/api/emendamenti/variazioni/attachments/upload', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('0476086c-4d46-6c5b-d57b-6ce9189e13fc'::uuid, '/api/emendamenti/variazioni/attachments/upload', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('c853f8ff-220b-d29e-5340-b9e4c520df96'::uuid, '/api/emendamenti/variazioni/campi/evaluate', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('c853f8ff-220b-d29e-5340-b9e4c520df96'::uuid, '/api/emendamenti/variazioni/campi/evaluate', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('9ef49df9-9aea-9eba-a73f-a897eb35d956'::uuid, '/api/emendamenti/variazioni/downloadAllegato', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('9ef49df9-9aea-9eba-a73f-a897eb35d956'::uuid, '/api/emendamenti/variazioni/downloadAllegato', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('ccf21e9e-2391-459f-976c-fbcc4d71aade'::uuid, '/api/emendamenti/variazioni/downloadRichiesta/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('ccf21e9e-2391-459f-976c-fbcc4d71aade'::uuid, '/api/emendamenti/variazioni/downloadRichiesta/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('d9d778b2-a05e-4e9a-0175-c7d1d4b75337'::uuid, '/api/emendamenti/variazioni/find', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('d9d778b2-a05e-4e9a-0175-c7d1d4b75337'::uuid, '/api/emendamenti/variazioni/find', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('cb4eda25-ac9a-4129-a7de-73a108d3bf55'::uuid, '/api/emendamenti/variazioni/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('cb4eda25-ac9a-4129-a7de-73a108d3bf55'::uuid, '/api/emendamenti/variazioni/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('fa4e2604-7eb5-0264-c895-f566a3caff08'::uuid, '/api/emendamenti/variazioni/getStatiVariazioni', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('fa4e2604-7eb5-0264-c895-f566a3caff08'::uuid, '/api/emendamenti/variazioni/getStatiVariazioni', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('34ba42ee-2488-c514-d912-d65d38b9bacc'::uuid, '/api/emendamenti/variazioni/getTipiVariazioni', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('34ba42ee-2488-c514-d912-d65d38b9bacc'::uuid, '/api/emendamenti/variazioni/getTipiVariazioni', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('d412d40e-42cf-44af-96b1-529c13a39ee4'::uuid, '/api/emendamenti/variazioni/importExcelInterimAmendmentKa121', 'BACKEND', 'NO', '1a881937-a048-4a23-8b44-a03a6ab8be31'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('d412d40e-42cf-44af-96b1-529c13a39ee4'::uuid, '/api/emendamenti/variazioni/importExcelInterimAmendmentKa121', 'BACKEND', 'NO', '1a881937-a048-4a23-8b44-a03a6ab8be31'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('7def6f45-f5d3-4697-acd0-d787df395aee'::uuid, '/api/emendamenti/variazioni/progetti/find', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('7def6f45-f5d3-4697-acd0-d787df395aee'::uuid, '/api/emendamenti/variazioni/progetti/find', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('cd089ac3-2e35-4f0d-becd-5c90fe2394c1'::uuid, '/api/emendamenti/variazioni/save', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('cd089ac3-2e35-4f0d-becd-5c90fe2394c1'::uuid, '/api/emendamenti/variazioni/save', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('98bd37bd-a06b-1cc5-cbfc-cbf0780cff27'::uuid, '/api/emendamenti/variazioni/submit', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('98bd37bd-a06b-1cc5-cbfc-cbf0780cff27'::uuid, '/api/emendamenti/variazioni/submit', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('ae3d9b0e-2890-e8e1-dcb9-f137ca31d17d'::uuid, '/api/emendamenti/variazioni/validate', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('ae3d9b0e-2890-e8e1-dcb9-f137ca31d17d'::uuid, '/api/emendamenti/variazioni/validate', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
@@ -2932,7 +2932,7 @@ VALUES('af80d12c-0e9f-9990-eff7-bfb34b82e0d2'::uuid, 'emendamenti-variazioni/cre
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('d505a2d4-8802-d3e9-6c6f-c61768535360'::uuid, '/api/emendamenti/variazioni/variazioneAn/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('d505a2d4-8802-d3e9-6c6f-c61768535360'::uuid, '/api/emendamenti/variazioni/variazioneAn/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_functions_roles
 (id_function, id_role)
@@ -3068,159 +3068,159 @@ VALUES('67461e0a-e688-4e82-b090-d78d88071ea0'::uuid, 'fpa/report-intermedi/repor
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('add2c36e-ae11-4ddc-994e-2f30fa699e62'::uuid, '/api/report-intermedi/fasceDurataProgetto', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('add2c36e-ae11-4ddc-994e-2f30fa699e62'::uuid, '/api/report-intermedi/fasceDurataProgetto', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('4881974c-1995-4a5e-83a3-2571f7077dd4'::uuid, '/api/report-intermedi/getAllNaturaGiuridica', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('4881974c-1995-4a5e-83a3-2571f7077dd4'::uuid, '/api/report-intermedi/getAllNaturaGiuridica', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('aba15f98-4ac8-4b19-867f-990b47e32261'::uuid, '/api/report-intermedi/getAllEsitoValutazioneReport', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('aba15f98-4ac8-4b19-867f-990b47e32261'::uuid, '/api/report-intermedi/getAllEsitoValutazioneReport', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('0a158aab-4b13-4e59-b156-2d047164931c'::uuid, '/api/report-intermedi/getAllStatiPMM', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('0a158aab-4b13-4e59-b156-2d047164931c'::uuid, '/api/report-intermedi/getAllStatiPMM', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('13d35965-57d7-4193-9f2f-6836d7eaee4e'::uuid, '/api/report-intermedi/getAllStatiReport', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('13d35965-57d7-4193-9f2f-6836d7eaee4e'::uuid, '/api/report-intermedi/getAllStatiReport', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('ea7f67a7-9204-439e-85e5-92b9ee0458ad'::uuid, '/api/report-intermedi/report/find', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('ea7f67a7-9204-439e-85e5-92b9ee0458ad'::uuid, '/api/report-intermedi/report/find', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('881f14c5-c0d0-4eed-8b8e-024cb0a5f43d'::uuid, '/api/report-intermedi/getAllStatiWP', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('881f14c5-c0d0-4eed-8b8e-024cb0a5f43d'::uuid, '/api/report-intermedi/getAllStatiWP', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('0c50cdd8-9e08-4b97-a745-b0187b2280fa'::uuid, '/api/report-intermedi/report/valutazione/get', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('0c50cdd8-9e08-4b97-a745-b0187b2280fa'::uuid, '/api/report-intermedi/report/valutazione/get', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('2d9a8569-8d15-43ae-aa0a-7fa0ee6b4771'::uuid, '/api/report-intermedi/getConfProjectCallYear', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('2d9a8569-8d15-43ae-aa0a-7fa0ee6b4771'::uuid, '/api/report-intermedi/getConfProjectCallYear', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('97c95968-cda7-482b-8423-1f9db558b587'::uuid, '/api/report-intermedi/getConfProjectRounds', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('97c95968-cda7-482b-8423-1f9db558b587'::uuid, '/api/report-intermedi/getConfProjectRounds', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('78b61f0b-fd33-4aa2-afbd-c104797fc5ee'::uuid, '/api/report-intermedi/getAllTipoReport', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('78b61f0b-fd33-4aa2-afbd-c104797fc5ee'::uuid, '/api/report-intermedi/getAllTipoReport', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('2b1d349a-a1b7-4db2-9aad-edf64d625deb'::uuid, '/api/report-intermedi/report/attachments/pmm/verificaPresenza/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('2b1d349a-a1b7-4db2-9aad-edf64d625deb'::uuid, '/api/report-intermedi/report/attachments/pmm/verificaPresenza/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('acf32e9e-0acd-4cda-a9b4-985ad055bc76'::uuid, '/api/report-intermedi/report/attachments/pmm/acquisisci', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('acf32e9e-0acd-4cda-a9b4-985ad055bc76'::uuid, '/api/report-intermedi/report/attachments/pmm/acquisisci', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('e016bc58-4bf0-4a73-8981-9f75eaf6b1ad'::uuid, '/api/report-intermedi/report/attachments/upload', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('e016bc58-4bf0-4a73-8981-9f75eaf6b1ad'::uuid, '/api/report-intermedi/report/attachments/upload', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('2e47b8dc-ad4f-4729-a233-6964583a6a20'::uuid, '/api/report-intermedi/report/attachments/download/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('2e47b8dc-ad4f-4729-a233-6964583a6a20'::uuid, '/api/report-intermedi/report/attachments/download/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('0e7fed3d-8911-41c6-b3c8-db5bfb35d220'::uuid, '/api/report-intermedi/report/attachments/pmm/download', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('0e7fed3d-8911-41c6-b3c8-db5bfb35d220'::uuid, '/api/report-intermedi/report/attachments/pmm/download', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('78b6aa75-9007-050c-7950-f295c1634ad1'::uuid, '/api/report-intermedi/report/richieste-integrazione/insert/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('78b6aa75-9007-050c-7950-f295c1634ad1'::uuid, '/api/report-intermedi/report/richieste-integrazione/insert/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('ecaeb1d1-2e58-9a45-984d-c267e2582f96'::uuid, '/api/report-intermedi/report/richieste-integrazione/tipo/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('ecaeb1d1-2e58-9a45-984d-c267e2582f96'::uuid, '/api/report-intermedi/report/richieste-integrazione/tipo/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('5d62be61-97c0-3295-57a3-0606dbc3c74c'::uuid, '/api/report-intermedi/report/richieste-integrazione/get/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('5d62be61-97c0-3295-57a3-0606dbc3c74c'::uuid, '/api/report-intermedi/report/richieste-integrazione/get/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('c58d1fca-25b6-5bd9-428a-598bbad0e56f'::uuid, '/api/report-intermedi/report/richieste-integrazione/anteprima/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('c58d1fca-25b6-5bd9-428a-598bbad0e56f'::uuid, '/api/report-intermedi/report/richieste-integrazione/anteprima/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('31704135-81e4-9c3c-013d-ed7fc6ded2fc'::uuid, '/api/report-intermedi/report/richieste-integrazione/download/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('31704135-81e4-9c3c-013d-ed7fc6ded2fc'::uuid, '/api/report-intermedi/report/richieste-integrazione/download/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('7b71fbb2-3a25-4a46-9c7d-28779b33676e'::uuid, '/api/report-intermedi/report/attachments/elimina/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('7b71fbb2-3a25-4a46-9c7d-28779b33676e'::uuid, '/api/report-intermedi/report/attachments/elimina/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('27c021f6-db68-5de5-8f1a-9a00d54ce30a'::uuid, '/api/report-intermedi/report/richieste-integrazione/allTipoRichieste/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('27c021f6-db68-5de5-8f1a-9a00d54ce30a'::uuid, '/api/report-intermedi/report/richieste-integrazione/allTipoRichieste/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('654fe7b8-93ec-407f-b46a-871aae72278c'::uuid, '/api/report-intermedi/report/valutazione/campi/evaluate', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('654fe7b8-93ec-407f-b46a-871aae72278c'::uuid, '/api/report-intermedi/report/valutazione/campi/evaluate', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('7cb724ea-0363-4ffa-a4a8-7b816811aa2e'::uuid, '/api/report-intermedi/report/valutazione/save', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('7cb724ea-0363-4ffa-a4a8-7b816811aa2e'::uuid, '/api/report-intermedi/report/valutazione/save', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('d3669075-0326-4084-8eca-077042d046ad'::uuid, '/api/report-intermedi/report/valutazione/validate', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('d3669075-0326-4084-8eca-077042d046ad'::uuid, '/api/report-intermedi/report/valutazione/validate', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('d045dbbd-555e-472a-8a9b-bef19913b698'::uuid, 'amministrazione/rip-conf-conferimento', 'FRONTEND', 'YES', '7d8e9efd-31ff-4b3a-9e08-d7b2bd09d867'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('d045dbbd-555e-472a-8a9b-bef19913b698'::uuid, 'amministrazione/rip-conf-conferimento', 'FRONTEND', 'YES', '7d8e9efd-31ff-4b3a-9e08-d7b2bd09d867'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('4a629ba6-883a-492b-bf87-48d518f4ffb3'::uuid, '/api/report-intermedi/getConfProjectKAs', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('4a629ba6-883a-492b-bf87-48d518f4ffb3'::uuid, '/api/report-intermedi/getConfProjectKAs', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('be2abfa6-8ccb-4791-a1ef-b96b9e655fef'::uuid, '/api/report-intermedi/getConfProjectSettoriUtente', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('be2abfa6-8ccb-4791-a1ef-b96b9e655fef'::uuid, '/api/report-intermedi/getConfProjectSettoriUtente', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('fc60031f-834f-e42d-bd28-c9abe62ae31f'::uuid, '/api/report-intermedi/report/chiusuraEsitoMassiva', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('fc60031f-834f-e42d-bd28-c9abe62ae31f'::uuid, '/api/report-intermedi/report/chiusuraEsitoMassiva', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('2cb7cc92-3f99-4505-a741-6e88cd67d47e'::uuid, '/api/report-intermedi/report/download/checklist/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('2cb7cc92-3f99-4505-a741-6e88cd67d47e'::uuid, '/api/report-intermedi/report/download/checklist/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('db65ba7c-17f4-406a-8589-5f278d840933'::uuid, '/api/report-intermedi/conferimento/find', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('db65ba7c-17f4-406a-8589-5f278d840933'::uuid, '/api/report-intermedi/conferimento/find', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('07474bcc-dadd-4f79-b767-12e409f26ee7'::uuid, '/api/report-intermedi/report/download/richiesta-integrazione/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('07474bcc-dadd-4f79-b767-12e409f26ee7'::uuid, '/api/report-intermedi/report/download/richiesta-integrazione/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('2dc94c84-ff91-411a-9fa6-0d8ae15200e9'::uuid, '/api/report-intermedi/conferimento/insert', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('2dc94c84-ff91-411a-9fa6-0d8ae15200e9'::uuid, '/api/report-intermedi/conferimento/insert', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('1bc3fa30-db03-46ab-a565-12c8e0a59ec5'::uuid, '/api/report-intermedi/conferimento/update', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('1bc3fa30-db03-46ab-a565-12c8e0a59ec5'::uuid, '/api/report-intermedi/conferimento/update', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('7d4923fe-137b-4d90-94f9-3319f88a4877'::uuid, '/api/report-intermedi/conferimento/delete/*', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('7d4923fe-137b-4d90-94f9-3319f88a4877'::uuid, '/api/report-intermedi/conferimento/delete/*', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('3fce7573-3c4e-447c-ac66-b79a24e8c38b'::uuid, '/api/report-intermedi/report/distinta/genera', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('3fce7573-3c4e-447c-ac66-b79a24e8c38b'::uuid, '/api/report-intermedi/report/distinta/genera', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('c60595af-ec40-454e-ab68-bce3d7a5dc3c'::uuid, '/api/report-intermedi/report/distinta/rimuovi/progetto/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('c60595af-ec40-454e-ab68-bce3d7a5dc3c'::uuid, '/api/report-intermedi/report/distinta/rimuovi/progetto/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('6c2eb9cf-3505-4252-9ea2-f7db9c349208'::uuid, '/api/report-intermedi/report/impostaStatoReportDaValutare/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('6c2eb9cf-3505-4252-9ea2-f7db9c349208'::uuid, '/api/report-intermedi/report/impostaStatoReportDaValutare/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
@@ -3236,7 +3236,7 @@ VALUES('35025753-3f8a-40cf-9a47-5d7291260387'::uuid, '/api/report-intermedi/getA
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('d8a6bd73-70bf-4a8d-84ce-01b96b60d8b4'::uuid, '/api/dossier-progetti/report-intermedi/elenco/valutazione/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('d8a6bd73-70bf-4a8d-84ce-01b96b60d8b4'::uuid, '/api/dossier-progetti/report-intermedi/elenco/valutazione/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
@@ -3244,16 +3244,16 @@ VALUES('7785d92d-4194-4899-92f4-8d893700bad4'::uuid, '/api/report-intermedi/repo
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('acd7e23a-61b8-40c8-8090-08c7f4029167'::uuid, '/api/report-intermedi/download/distinta/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('acd7e23a-61b8-40c8-8090-08c7f4029167'::uuid, '/api/report-intermedi/download/distinta/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 /* ROTTE ACCORDO DISMESSO */
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('8019a33e-20f3-4725-8da7-9068d6365a06'::uuid, '/api/contrattualizzazione/accordo/dismettiAccordoPerCambioConsorzio', 'BACKEND', 'NO', '360e0ab7-c853-4355-a647-8ffacc1f3e0d'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('8019a33e-20f3-4725-8da7-9068d6365a06'::uuid, '/api/contrattualizzazione/accordo/dismettiAccordoPerCambioConsorzio', 'BACKEND', 'NO', '360e0ab7-c853-4355-a647-8ffacc1f3e0d'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('dacb2d8c-1a25-4c7c-9a1e-1827efe3dd11'::uuid, '/api/contrattualizzazione/accordo/riassegnaModelloPerAccordoDismessoPerCambioConsorzio', 'BACKEND', 'NO', '360e0ab7-c853-4355-a647-8ffacc1f3e0d'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('dacb2d8c-1a25-4c7c-9a1e-1827efe3dd11'::uuid, '/api/contrattualizzazione/accordo/riassegnaModelloPerAccordoDismessoPerCambioConsorzio', 'BACKEND', 'NO', '360e0ab7-c853-4355-a647-8ffacc1f3e0d'::uuid, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 
 -- ============================================================
@@ -3771,116 +3771,116 @@ VALUES('6e9db05f-0d6b-442a-9bcd-ffb79ed7054b'::uuid, 'RIP_PRO_CHK_REPORT_ASSENTE
 
 /* SEZIONE CHECKLIST */
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('8ba27001-50db-439e-9acb-ba26d7d4bf77'::uuid, 'd5460044-d6e6-4890-a689-adcd0f7a817c'::uuid, 'RIP_ACC_PRG_CHK_ER_PLAN_UPDATE', 'Erasmus Plan Update', 20, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('8ba27001-50db-439e-9acb-ba26d7d4bf77'::uuid, 'd5460044-d6e6-4890-a689-adcd0f7a817c'::uuid, 'RIP_ACC_PRG_CHK_ER_PLAN_UPDATE', 'Erasmus Plan Update', 20, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('44c6d779-8fd8-4985-a531-523176ff1fbf'::uuid, '10f181d0-3da2-4066-a712-0ad52f2e1f15'::uuid, 'RIP_ACC_PRG_CHK_ESITO', 'Esito', 50, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('44c6d779-8fd8-4985-a531-523176ff1fbf'::uuid, '10f181d0-3da2-4066-a712-0ad52f2e1f15'::uuid, 'RIP_ACC_PRG_CHK_ESITO', 'Esito', 50, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('46afad09-629b-4d05-806a-a804124af40e'::uuid, '5e322bed-e9b7-4349-a18c-85457eebc98e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO', 'Giudizio', 40, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('46afad09-629b-4d05-806a-a804124af40e'::uuid, '5e322bed-e9b7-4349-a18c-85457eebc98e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO', 'Giudizio', 40, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('4516e7a8-362a-4d7c-9a0f-824a37656a0f'::uuid, '6653deef-66bb-4f0e-bb43-33c1c0734a15'::uuid, 'RIP_ACC_PRG_CHK_NOTE', 'Note', 30, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('4516e7a8-362a-4d7c-9a0f-824a37656a0f'::uuid, '6653deef-66bb-4f0e-bb43-33c1c0734a15'::uuid, 'RIP_ACC_PRG_CHK_NOTE', 'Note', 30, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, '61e146c3-fe21-48a0-bcdf-4806ab87a982'::uuid, 'RIP_ACC_PRG_CHK_REGOLARITA_FORMALE', 'Regolarità formale', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, '61e146c3-fe21-48a0-bcdf-4806ab87a982'::uuid, 'RIP_ACC_PRG_CHK_REGOLARITA_FORMALE', 'Regolarità formale', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('a6163e15-b30c-4da7-a670-c113d163ea08'::uuid, 'b8a910eb-315f-49de-9aae-fb8f03ff4e04'::uuid, 'RIP_ACC_PRG_CHK_REPORT_ASSENTE', 'Report assente', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'b87d8ec8-0523-4381-80ae-892a5bf766ca'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('a6163e15-b30c-4da7-a670-c113d163ea08'::uuid, 'b8a910eb-315f-49de-9aae-fb8f03ff4e04'::uuid, 'RIP_ACC_PRG_CHK_REPORT_ASSENTE', 'Report assente', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('476ff931-db24-430c-80b1-81357652802c'::uuid, '50789f0c-7e38-4cce-a0b8-e70cfaf27f0a'::uuid, 'RIP_CHK_FILE_ALLEGATI', 'File Allegati generici', 0, 'YES', 'NO', 'NO', NULL, '2026-05-11 12:30:21.400', NULL, NULL, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('476ff931-db24-430c-80b1-81357652802c'::uuid, '50789f0c-7e38-4cce-a0b8-e70cfaf27f0a'::uuid, 'RIP_CHK_FILE_ALLEGATI', 'File Allegati generici', 0, 'YES', 'NO', 'NO', NULL, '2026-05-11 12:30:21.400', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('e09ab244-f882-4707-af6f-43f655772653'::uuid, '1499a41c-96ce-4e05-8b37-716e697398c9'::uuid, 'RIP_PER_CHK_ESITO', 'Esito', 60, 'YES', 'NO', 'NO', NULL, '2026-04-15 17:31:24.629', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('e09ab244-f882-4707-af6f-43f655772653'::uuid, '1499a41c-96ce-4e05-8b37-716e697398c9'::uuid, 'RIP_PER_CHK_ESITO', 'Esito', 60, 'YES', 'NO', 'NO', NULL, '2026-04-15 17:31:24.629', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('2a291c1f-f926-474e-ac4e-cdc7bafd428c'::uuid, '8a4b1d17-b3ac-431d-9770-946ab69b1e7e'::uuid, 'RIP_PER_CHK_FILE_REPORT', 'File Report', 0, 'YES', 'NO', 'NO', NULL, '2026-05-11 12:30:21.400', NULL, NULL, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('2a291c1f-f926-474e-ac4e-cdc7bafd428c'::uuid, '8a4b1d17-b3ac-431d-9770-946ab69b1e7e'::uuid, 'RIP_PER_CHK_FILE_REPORT', 'File Report', 0, 'YES', 'NO', 'NO', NULL, '2026-05-11 12:30:21.400', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'd95ef973-7e4f-4d44-a0c7-35943b63b33b'::uuid, 'RIP_PER_CHK_KA171_BUDGET', 'Budget', 30, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'd95ef973-7e4f-4d44-a0c7-35943b63b33b'::uuid, 'RIP_PER_CHK_KA171_BUDGET', 'Budget', 30, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, '91d98149-ddfd-4292-91b3-91c6d2490f2c'::uuid, 'RIP_PER_CHK_KA171_HED_REGOLARITA_FORMALE', 'Regolarità formale', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, '91d98149-ddfd-4292-91b3-91c6d2490f2c'::uuid, 'RIP_PER_CHK_KA171_HED_REGOLARITA_FORMALE', 'Regolarità formale', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('946aae2e-deba-4be3-95c7-9344defef242'::uuid, '6f528851-fdbb-433a-9d22-c48cce927e1f'::uuid, 'RIP_PER_CHK_KA171_VERIFICA', 'Verifica', 30, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('946aae2e-deba-4be3-95c7-9344defef242'::uuid, '6f528851-fdbb-433a-9d22-c48cce927e1f'::uuid, 'RIP_PER_CHK_KA171_VERIFICA', 'Verifica', 30, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, '9fb5c3a7-4a64-4867-8fe5-3c69eb41a7d8'::uuid, 'RIP_PER_CHK_KA220_ADU_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, '9fb5c3a7-4a64-4867-8fe5-3c69eb41a7d8'::uuid, 'RIP_PER_CHK_KA220_ADU_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('d2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, '7b29df6a-5311-4b10-9abb-9a66d0eccdbd'::uuid, 'RIP_PER_CHK_KA220_BUDGET', 'Budget', 40, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('d2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, '7b29df6a-5311-4b10-9abb-9a66d0eccdbd'::uuid, 'RIP_PER_CHK_KA220_BUDGET', 'Budget', 40, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, '29c36308-4ce8-4356-b0a9-0a9ceb931da4'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO', 'Giudizio', 50, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, '29c36308-4ce8-4356-b0a9-0a9ceb931da4'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO', 'Giudizio', 50, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'b8538b76-044f-4e06-b1cf-4998b74dd46b'::uuid, 'RIP_PER_CHK_KA220_HED_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'b8538b76-044f-4e06-b1cf-4998b74dd46b'::uuid, 'RIP_PER_CHK_KA220_HED_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'b30d73cb-3ff8-4536-8efd-0f95dd8dae4c'::uuid, 'RIP_PER_CHK_KA220_SCH_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'b30d73cb-3ff8-4536-8efd-0f95dd8dae4c'::uuid, 'RIP_PER_CHK_KA220_SCH_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('ac4426c4-4ada-43db-89fe-db1ace7b86f5'::uuid, '3049c1fd-ff21-457d-8f9a-5ab1823c4814'::uuid, 'RIP_PER_CHK_NOTE', 'Note', 30, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('ac4426c4-4ada-43db-89fe-db1ace7b86f5'::uuid, '3049c1fd-ff21-457d-8f9a-5ab1823c4814'::uuid, 'RIP_PER_CHK_NOTE', 'Note', 30, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, '428a94f3-1131-4133-9514-b24af653bf31'::uuid, 'RIP_PER_CHK_REGOLARITA_FORMALE', 'Regolarità formale', 10, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, '428a94f3-1131-4133-9514-b24af653bf31'::uuid, 'RIP_PER_CHK_REGOLARITA_FORMALE', 'Regolarità formale', 10, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('f8d1ac50-cae0-4f61-b0ad-352fdd89ba43'::uuid, 'e4dd7dd9-5a7b-4ee3-9e22-9a6658eb3f4d'::uuid, 'RIP_PER_CHK_REPORT_ASSENTE', 'Report assente', 10, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', '02634f69-d27f-4686-a874-d4bd016eab28'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('f8d1ac50-cae0-4f61-b0ad-352fdd89ba43'::uuid, 'e4dd7dd9-5a7b-4ee3-9e22-9a6658eb3f4d'::uuid, 'RIP_PER_CHK_REPORT_ASSENTE', 'Report assente', 10, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('98b85833-a03b-45c6-885e-6ccd1ec89e70'::uuid, '8568c10a-3e3f-4c39-b9d4-e98fcb45e2c0'::uuid, 'RIP_PRO_CHK_ESITO', 'Esito', 50, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('98b85833-a03b-45c6-885e-6ccd1ec89e70'::uuid, '8568c10a-3e3f-4c39-b9d4-e98fcb45e2c0'::uuid, 'RIP_PRO_CHK_ESITO', 'Esito', 50, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'e6ff5ceb-8b54-41ed-947e-ffc23197d6ee'::uuid, 'RIP_PRO_CHK_GIUDIZIO', 'Giudizio', 40, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'e6ff5ceb-8b54-41ed-947e-ffc23197d6ee'::uuid, 'RIP_PRO_CHK_GIUDIZIO', 'Giudizio', 40, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, '4fd4e193-5378-4af6-905c-7e42f95d903f'::uuid, 'RIP_PRO_CHK_KA220_ADU_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, '4fd4e193-5378-4af6-905c-7e42f95d903f'::uuid, 'RIP_PRO_CHK_KA220_ADU_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, '5e0f4edd-6d2a-4000-9354-00f47aea9f59'::uuid, 'RIP_PRO_CHK_KA220_HED_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, '5e0f4edd-6d2a-4000-9354-00f47aea9f59'::uuid, 'RIP_PRO_CHK_KA220_HED_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('d84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, '256ef8d3-c4ac-45bc-b717-665976385a68'::uuid, 'RIP_PRO_CHK_KA220_SCH_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('d84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, '256ef8d3-c4ac-45bc-b717-665976385a68'::uuid, 'RIP_PRO_CHK_KA220_SCH_IMPL_PROGETTO', 'Implementazione del progetto', 20, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('4c6533d3-5b43-4d2e-8882-05fb95899e66'::uuid, 'b439f47b-f009-41e5-8eb2-d26fd20ee7fa'::uuid, 'RIP_PRO_CHK_NOTE', 'Note', 30, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('4c6533d3-5b43-4d2e-8882-05fb95899e66'::uuid, 'b439f47b-f009-41e5-8eb2-d26fd20ee7fa'::uuid, 'RIP_PRO_CHK_NOTE', 'Note', 30, 'YES', 'NO', 'NO', NULL, '2026-03-09 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'aeb6f2d5-5c5d-4106-be6f-4e38f05871d6'::uuid, 'RIP_PRO_CHK_REGOLARITA_FORMALE', 'Regolarità formale', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'aeb6f2d5-5c5d-4106-be6f-4e38f05871d6'::uuid, 'RIP_PRO_CHK_REGOLARITA_FORMALE', 'Regolarità formale', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-VALUES('a4908423-68fd-4952-be53-864648278a81'::uuid, '6e9db05f-0d6b-442a-9bcd-ffb79ed7054b'::uuid, 'RIP_PRO_CHK_REPORT_ASSENTE', 'Report assente', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '5f1474c6-a9ca-4c79-882b-d894400437b2'::uuid, 'NO') ON CONFLICT DO NOTHING;
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
+VALUES('a4908423-68fd-4952-be53-864648278a81'::uuid, '6e9db05f-0d6b-442a-9bcd-ffb79ed7054b'::uuid, 'RIP_PRO_CHK_REPORT_ASSENTE', 'Report assente', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', 'NO') ON CONFLICT DO NOTHING;
 
 /* ABILITAZIONI SEZIONE CHECKLIST */
 INSERT INTO eplusop.ops_chk_cfg_abilitazioni_sezione
@@ -9617,7 +9617,7 @@ ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('60650797-a202-401e-8357-96a2d1c80f97'::uuid, '22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INT_RIDUZIONE_BUDGET', 'Richiesta Riduzione Budget Impact', 20, 'YES', 'NO', 'YES', NULL, '2026-04-03 11:04:08.805', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -9639,7 +9639,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('d6576b62-f7cf-499f-889b-e85b1730cfd3'::uuid, '22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INT_EXP_ADD_GRANT_PROL', 'Explanation for prolongation and additional grant', 40, 'YES', 'NO', 'YES', NULL, '2026-04-03 11:04:08.826', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -9661,7 +9661,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('51351645-eafd-44e6-810a-a27541a851c6'::uuid, '33c46d56-011c-4c9b-8870-c5d8efa14e85'::uuid, 'EME_CHK_FORM_PROTOCOLLO', 'Verifica protocollazione', 30, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.150', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9683,7 +9683,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('55c7feac-0433-4e7f-bd68-65c5a29fc212'::uuid, 'afc03d09-56d0-43fd-9ba4-9e180732aabe'::uuid, 'EME_CHK_IMPATTO_FINANZIARIO', 'Valutazione impatto finanziario complessivo', 20, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.182', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9705,7 +9705,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('9644b1f2-718f-4dcc-885e-c9932ecb4970'::uuid, '932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_MANDATE', 'Verifica mandate e dichiarazioni', 50, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.211', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9727,7 +9727,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('9be25044-014d-4de4-941b-24e30641136b'::uuid, 'bffd11f5-5a0e-474e-a1f9-4dd02a7473e9'::uuid, 'EME_CHK_PARERE_FINALE', 'Parere finale istruttorio', 20, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.224', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9749,7 +9749,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('80ad86fc-8de8-4d39-a215-d4b2d50974bf'::uuid, '932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_PARTNER_SUBENTRANTE', 'Verifica partner entrante', 40, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.211', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9771,7 +9771,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('ca6207e7-bd87-43be-a7b2-750781ed0c90'::uuid, '932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_PARTNER_USCENTE', 'Verifica partner uscente', 20, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.211', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9793,7 +9793,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('328371c7-4171-4c05-bc2c-87f1384f3a55'::uuid, '22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INT_AMEND_OTHER_REQ', 'Other Requests', 50, 'YES', 'NO', 'YES', NULL, '2026-04-03 11:04:08.841', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -9815,7 +9815,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('fb81e64d-b1e0-4569-bc27-856612fa99d2'::uuid, '22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INT_AMEND_PROROGA', 'Proroga', 10, 'YES', 'NO', 'YES', NULL, '2026-04-03 11:04:08.826', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -9837,7 +9837,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('f151a33d-f8bb-4616-9256-c149d30fa84b'::uuid, '22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INT_AMEND_BUDGET', 'Richiesta Aumento Budget Impact', 30, 'YES', 'NO', 'YES', NULL, '2026-04-03 11:04:08.805', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -9859,7 +9859,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('64865367-2bec-47d1-a3b7-3e78752970bc'::uuid, '932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_COMUNICAZIONE_COORD', 'Verifica comunicazione coordinatore', 30, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.211', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9881,7 +9881,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('6d89bb3d-52b4-4a41-9652-0ad5c87d3ec1'::uuid, 'c8ae447f-4ee4-4bb0-95ed-f233144efefa'::uuid, 'EME_CHK_ALLEGATI_COMPLETEZZA', 'Completezza allegati richiesti', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.165', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9903,7 +9903,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('6b3a49aa-8b78-4faa-b3f4-7dfe5a2b4e13'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_CUP', 'Variazione CUP', 70, 'YES', 'NO', 'YES', NULL, '2026-03-10 16:22:56.694', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9925,7 +9925,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('7b8dadc0-115e-4360-b5b9-d9c2af5d8fb7'::uuid, '317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_CAMBIO_DATA', 'Verifica dati cambio data inizio attività', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:30:39.753', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9947,7 +9947,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('9cdbecc0-57c0-4970-8a6e-2a7590e9d013'::uuid, '21cbc379-c099-48e5-af93-3849bfd1950b'::uuid, 'EME_CHK_KA121_INT_AMEND', 'Verifica dati KA121 Interim Amendment', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 16:01:41.166', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9969,7 +9969,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('30120099-1cec-4772-a71e-2c95d26dcd72'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_CAMBIO_OID', 'Variazione OID Organizzazione', 20, 'YES', 'NO', 'YES', NULL, '2026-03-09 10:23:07.445', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -9991,7 +9991,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('beb7fdc9-bd4d-4d9a-a27d-e4ba676a0fd3'::uuid, 'c8ae447f-4ee4-4bb0-95ed-f233144efefa'::uuid, 'EME_CHK_ALLEGATI_CONFORMITA', 'Conformità tipo documento e contenuto', 20, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.165', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10013,7 +10013,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('72a7a99c-6a7b-43e7-a111-7a40ba72b71f'::uuid, 'c8ae447f-4ee4-4bb0-95ed-f233144efefa'::uuid, 'EME_CHK_ALLEGATI_FIRMA', 'Verifica firma digitale allegati', 30, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.165', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10035,7 +10035,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('a30ce0e2-1b74-4e8f-a76d-e32cc24193a2'::uuid, 'bffd11f5-5a0e-474e-a1f9-4dd02a7473e9'::uuid, 'EME_CHK_CRITICITA', 'Segnalazione criticità istruttorie', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.224', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10057,7 +10057,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('67e40bbb-224f-461e-be54-828153922afd'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_DATI_PROGETTO', 'Coerenza dati progetto aggiornati', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.197', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10079,7 +10079,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('3bc091f8-7602-417d-9648-c7d1460b19e8'::uuid, '33c46d56-011c-4c9b-8870-c5d8efa14e85'::uuid, 'EME_CHK_FORM_COMPLETEZZA', 'Completezza formale richiesta', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.150', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10101,7 +10101,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('0c40a956-272d-4be6-bf9d-49c5cac7e3b5'::uuid, '33c46d56-011c-4c9b-8870-c5d8efa14e85'::uuid, 'EME_CHK_FORM_FIRMA', 'Verifica firma digitale', 20, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.150', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10123,7 +10123,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('f87b4a3e-2c3a-4b07-a802-487832e16d39'::uuid, '7f0328ee-466e-4ae1-ba7f-0ad51f323dff'::uuid, 'EME_RV_REFERENTE_OLS', 'Cambio referente OLS (KA1)', 30, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.295', NULL, NULL, 'NO', '2da82202-d59b-4bcf-84d4-7a78f5f57a64'::uuid, 'NO')
 
@@ -10145,7 +10145,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('a4f9c4e3-9eaf-466d-a20f-5b72a5168f55'::uuid, 'ab132d4c-237b-49c2-897d-cfe1713f4672'::uuid, 'EME_RV_PARTNER_USCENTE', 'Partner uscente', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.313', NULL, NULL, 'YES', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES')
 
@@ -10167,7 +10167,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('57a1d956-27b2-4bc1-b1ff-e4d57fda60e2'::uuid, 'ab132d4c-237b-49c2-897d-cfe1713f4672'::uuid, 'EME_RV_PARTNER_ENTRANTE', 'Partner entrante', 40, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.313', NULL, NULL, 'YES', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES')
 
@@ -10189,7 +10189,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('d27a9d4b-c87a-4f88-b0ca-9638f84f6b07'::uuid, 'f423de10-56d6-42b2-aae7-f3c090544850'::uuid, 'EME_RV_ENTE_USCENTE', 'Organizzazione uscente', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.333', NULL, NULL, 'YES', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES')
 
@@ -10211,7 +10211,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('b22e6bc5-7e6c-4b7a-b35d-5a7e5f97a683'::uuid, 'f423de10-56d6-42b2-aae7-f3c090544850'::uuid, 'EME_RV_ENTE_ENTRANTE', 'Organizzazione entrante', 40, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.333', NULL, NULL, 'YES', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES')
 
@@ -10233,7 +10233,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('b35e98a6-7c6d-47f7-97ec-712b7a7a1d3d'::uuid, '7f0328ee-466e-4ae1-ba7f-0ad51f323dff'::uuid, 'EME_RV_REFERENTE_RL', 'Cambio Rappresentante Legale', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.295', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
 
@@ -10275,7 +10275,7 @@ dt_fine_validita = EXCLUDED.dt_fine_validita;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('0a35b992-ef18-4a56-82e7-cdf08dbd0a16'::uuid, '38c434a7-9613-4a9e-80b8-9ceba9068a8b'::uuid, 'EME_RV_KA210_MOTIVAZIONE', 'Motivazione conferma degli obiettivi previsti in candidatura', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.348', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -10297,7 +10297,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('be21a2e4-c07d-4a44-b6af-4667deae1b3f'::uuid, '38c434a7-9613-4a9e-80b8-9ceba9068a8b'::uuid, 'EME_RV_KA210_ACCORDO', 'Accordo tra i partner', 20, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.348', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -10319,7 +10319,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('899b2845-4f03-4017-a7a4-7db2aa5e6f15'::uuid, '18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_DATA_INIZIO', 'Cambio data inizio attività', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.377', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -10341,7 +10341,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('fdcebbda-0f35-4ff9-a1b8-4a26e10cb1e7'::uuid, '18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_EMENDAMENTO_UCRAINA', 'Emendamento Ucraina', 50, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.377', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'NO')
 
@@ -10363,7 +10363,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('f8a7ca4f-3f5d-4d30-be7d-f3d76560bacd'::uuid, 'd1b7d493-4616-4d7f-b5ea-d6d86b056bbd'::uuid, 'EME_RV_KA220_RIP_BUDGET', 'Ripartizione budget tra work-package', 30, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.362', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -10385,7 +10385,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('a4307430-1b06-4ccb-8786-94e449bbab16'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_VAR_DENOMINAZIONE', 'Variazione denominazione organizzazione', 10, 'YES', 'NO', 'YES', NULL, '2026-03-09 10:17:03.944', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10407,7 +10407,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('f7e3a9f6-9916-4c5d-9ec7-b1e4a4e5653b'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_CUP', 'Cambio CUP progetto', 70, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
 
@@ -10429,7 +10429,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('e04f9e9e-f587-4c7d-936a-b44ac4a1f2f7'::uuid, '7f0328ee-466e-4ae1-ba7f-0ad51f323dff'::uuid, 'EME_RV_REFERENTE_PC', 'Cambio persona di contatto', 20, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.295', NULL, NULL, 'NO', '2da82202-d59b-4bcf-84d4-7a78f5f57a64'::uuid, 'NO')
 
@@ -10451,7 +10451,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('23cf2c6a-328c-4646-a364-9d523866786d'::uuid, '935f79db-7f10-4b48-988b-c1fe1ec74fbd'::uuid, 'EME_CHK_SEZ_PARERE_FINALE', 'Parere finale', 99, 'YES', 'NO', 'YES', NULL, '2026-03-10 14:11:07.076', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10473,7 +10473,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('1fa6bf83-fddb-4336-bea4-cc8684fef747'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_INDIRIZZO_SEDE', 'Variazione indirizzo sede legale', 30, 'YES', 'NO', 'YES', NULL, '2026-03-10 15:33:45.608', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10495,7 +10495,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('7bf037d6-2c7a-4fc0-9fb5-0edee2c333c0'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_IBAN', 'Variazione Iban/TU', 60, 'YES', 'NO', 'YES', NULL, '2026-03-10 16:16:34.302', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10537,7 +10537,7 @@ dt_fine_validita = EXCLUDED.dt_fine_validita;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('b2e41fd7-6b6d-4663-b6e0-4977b33ecc8b'::uuid, '3f93d8ea-ec8f-4bd4-ba19-07abb0ab83bb'::uuid, 'EME_CHK_KA210', 'Verifica dati KA210', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:11:35.635', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10559,7 +10559,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('7a87e60c-b31e-4795-810f-ab18910e06a9'::uuid, '317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_SOSPENSIONE_PROGETTO', 'Verifica dati sospensione progetto', 30, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:30:39.795', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10581,7 +10581,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('1456dfdd-11d9-40e4-9809-54f9db6583e7'::uuid, '317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_FORZA_MAGGIORE', 'Verifica dati causa di forza maggiore', 40, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:30:39.810', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10603,7 +10603,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('8580d4b5-e3ba-44d6-9a7a-3bebc770b5e0'::uuid, '317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_EMENDAMENTO_UCRAINA', 'Verifica selezione progetto per Emendamento Ucraina', 50, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:55:49.801', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10625,7 +10625,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('8a3cb782-96ec-4776-a393-e49af9799416'::uuid, 'a43bc6e3-965a-42d6-9cc4-aca619824825'::uuid, 'EME_CHK_RAPPRESENTANTE_LEGALE', 'Verifica dati rappresentante legale ', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:59.197', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10647,7 +10647,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('57ffbdb1-b942-44d7-9521-e88cecf42a2a'::uuid, '932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_TIPO_RICHIESTA', 'Tipologia richiesta coordinatore', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.211', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10669,7 +10669,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('a57b0dcf-2a38-4e07-ab39-89d1b9580975'::uuid, 'afc03d09-56d0-43fd-9ba4-9e180732aabe'::uuid, 'EME_CHK_ELEGGIBILITA_BUDGET', 'Eleggibilità e coerenza variazione budget', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.182', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10691,7 +10691,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('5f3e4b84-07e5-42d4-b793-414de804e366'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_CAMBIO_ASSETTO', 'Variazione cambio assetto', 40, 'YES', 'NO', 'YES', NULL, '2026-03-10 15:58:52.271', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10713,7 +10713,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('b7efdb18-eeb3-441f-9d99-31b7e87b8a39'::uuid, '18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_FORZA_MAGGIORE', 'Forza maggiore', 40, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.377', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES')
 
@@ -10735,7 +10735,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('c2c1e1ae-87ae-4d2b-9c70-9c84321b7d3f'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_DENOMINAZIONE', 'Cambio Denominazione', 10, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
 
@@ -10757,7 +10757,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('e0d9484c-62b7-4845-9f4f-cf2b2438e893'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_INDIRIZZO_SEDE', 'Cambio Indirizzo sede legale', 30, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
 
@@ -10779,7 +10779,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('a1f27c10-1821-4f44-8fa9-2bc8e7e0a507'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_ASSETTO_CF', 'Cambio Assetto (accorpamenti)', 40, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -10801,7 +10801,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('7d9f2f1c-b6f3-4b2a-967e-08a5f5931583'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_PEC', 'Cambio indirizzo PEC', 50, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
 
@@ -10823,7 +10823,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('8e8f6740-3d96-4a2b-88ae-c39a499f939b'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_IBAN', 'Cambio coordinate bancarie', 60, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
 
@@ -10845,7 +10845,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('e55d6c40-2b18-4f70-8f97-8ed9b8e6dbbc'::uuid, 'd1b7d493-4616-4d7f-b5ea-d6d86b056bbd'::uuid, 'EME_RV_KA220_MOTIVAZIONE', 'Motivazione conferma degli obiettivi previsti in candidatura', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.362', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -10867,7 +10867,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('76a7eb17-0e9d-4a7c-bf5f-232c7df0b0a1'::uuid, 'd1b7d493-4616-4d7f-b5ea-d6d86b056bbd'::uuid, 'EME_RV_KA220_ACCORDO', 'Accordo tra i partner', 20, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.362', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -10889,7 +10889,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('0ed70b4f-9b1e-4370-8f8a-3a28bcf95627'::uuid, '18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_PROROGA_DURATA_PROGETTO', 'Proroga Durata Progetto', 80, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.377', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -10911,7 +10911,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('e6c34c59-2ec8-441b-b2ff-6e1c82c97f91'::uuid, '18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_SOSPENSIONE_DURATA_PROGETTO', 'Sospensione Durata Progetto', 30, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.377', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
 
@@ -10933,7 +10933,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('3182be25-0eb2-4eaf-8e67-acba9a952d60'::uuid, 'a43bc6e3-965a-42d6-9cc4-aca619824825'::uuid, 'EME_CHK_PERSONA_DI_CONTATTO', 'Verifica dati persona di contatto', 20, 'YES', 'NO', 'YES', NULL, '2026-03-11 11:18:45.729', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10955,7 +10955,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('1974bf0b-58d9-4f28-9489-8e861480a866'::uuid, 'a43bc6e3-965a-42d6-9cc4-aca619824825'::uuid, 'EME_CHK_OLS_KA1', 'Verifica dati persona di contatto OLS (KA1)', 30, 'YES', 'NO', 'YES', NULL, '2026-03-11 11:18:45.749', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10977,7 +10977,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('eef53a64-6230-431d-a191-bd6c0e1a307c'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_PEC', 'Variazione indirizzo PEC', 50, 'YES', 'NO', 'YES', NULL, '2026-03-10 16:04:47.930', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -10999,7 +10999,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('7654523b-676f-415e-8608-4992a5362f3c'::uuid, '48969747-29ae-4d77-8c31-22dbf0efce5b'::uuid, 'EME_CHK_PARTNER_USCENTE_CONSORZIO', 'Verifica dati partner uscente', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 14:25:28.154', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -11021,7 +11021,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('5f31790e-8859-47ef-b8a6-b93f97dc8bfb'::uuid, '48969747-29ae-4d77-8c31-22dbf0efce5b'::uuid, 'EME_CHK_PARTNER_ENTRANTE_CONSORZIO', 'Verifica dati partner entrante', 20, 'YES', 'NO', 'YES', NULL, '2026-03-11 14:37:39.487', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -11043,7 +11043,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('ab37f546-282d-4251-810a-a0128e53a156'::uuid, '3276469b-3e86-4d05-ad29-3cc91cf3e780'::uuid, 'EME_CHK_ORGANIZZAZIONE_USCENTE', 'Verifica dati organizzazione uscente', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 14:53:27.392', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -11065,7 +11065,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('4c975136-e001-4256-b0ea-8294a7bd5d3f'::uuid, '3276469b-3e86-4d05-ad29-3cc91cf3e780'::uuid, 'EME_CHK_ORGANIZZAZIONE_SUBENTRANTE', 'Verifica dati organizzazione entrante', 20, 'YES', 'NO', 'YES', NULL, '2026-03-11 14:53:27.410', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -11087,7 +11087,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('dcd9ecf2-117d-430a-a64d-6d91b49bbfb9'::uuid, '0e97fb20-95d6-4f9d-978b-c836d10f9ab7'::uuid, 'EME_CHK_KA220', 'Verifica dati KA220', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:11:35.655', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
@@ -11109,7 +11109,7 @@ fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
+(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, fl_abilita_reject)
 
 VALUES('620ecf4b-b840-4b18-95d1-581419a0c7f0'::uuid, '317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_PROROGA_PROGETTO', 'Verifica dati proroga progetto', 20, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:30:39.774', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
 
