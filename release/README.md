@@ -29,6 +29,14 @@ Entry point disponibili:
 4. Le migrazioni di dati pregressi non sono incluse nel master automatico.
 5. Le verifiche post-flight sono diagnostiche: il confronto puntuale con la baseline Docker e il test di riesecuzione restano da eseguire.
 
+### Regola vincolante sugli UUID
+
+- **Non inventare, generare o sostituire UUID** per risolvere errori di chiave esterna o riferimenti mancanti.
+- Prima di aggiungere o correggere un record, recuperare l'UUID già definito negli script SQL sorgente, nelle configurazioni originali o nella baseline di riferimento.
+- Mantenere lo stesso UUID in tutti gli script modulari e nello script consolidato `00_release_dbeaver.sql`.
+- Se l'UUID o il record padre non è rintracciabile nelle fonti disponibili, fermarsi e segnalare la mancanza: non introdurre identificativi arbitrari né modificare i riferimenti per aggirare il vincolo.
+- Ogni correzione deve preservare l'identità e la coerenza dei dati tra script sorgenti, master e release DBeaver.
+
 ## Regole di sicurezza
 
 - Nessun `DROP TABLE` viene eseguito dal nuovo DDL.
