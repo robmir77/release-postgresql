@@ -735,6 +735,26 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 id_tipo = EXCLUDED.id_tipo;
 
+-- Gruppo checklist EME_CHK relativo agli aspetti finanziari e di budget.
+-- UUID recuperato dalla configurazione originale REL10.0 - Emendamenti/02_dml/5 - Gruppi.sql.
+INSERT INTO eplusop.ops_chk_mtd_gruppo
+(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
+VALUES('afc03d09-56d0-43fd-9ba4-9e180732aabe'::uuid, 'EME_CHK_FIN', 'Aspetti finanziari e budget', '<p>Verifiche su impatti finanziari e variazioni di budget.</p>', 'NO', NULL, NULL, NULL, NULL, 30, 'YES', '2026-02-20 14:25:58.301', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid)
+ON CONFLICT (id) DO UPDATE SET
+    cd_gruppo = EXCLUDED.cd_gruppo,
+    dl_gruppo = EXCLUDED.dl_gruppo,
+    nt_html_info = EXCLUDED.nt_html_info,
+    fl_propagabile_multi_progetto = EXCLUDED.fl_propagabile_multi_progetto,
+    yr_call = EXCLUDED.yr_call,
+    cd_round = EXCLUDED.cd_round,
+    cd_settore = EXCLUDED.cd_settore,
+    cd_ka = EXCLUDED.cd_ka,
+    nr_ordine = EXCLUDED.nr_ordine,
+    fl_attiva = EXCLUDED.fl_attiva,
+    dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+    dt_fine_validita = EXCLUDED.dt_fine_validita,
+    id_tipo = EXCLUDED.id_tipo;
+
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
 (id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
