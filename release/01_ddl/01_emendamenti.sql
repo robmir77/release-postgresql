@@ -399,7 +399,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_stato (
     CONSTRAINT ops_chk_mtd_stato_tp_ck
         CHECK (
             tp_tipo IS NULL
-            OR tp_tipo IN ('EMENDAMENTO','CHECKLIST')
+            OR tp_tipo IN ('EMENDAMENTO','CHECKLIST','RIP')
         )
 );
 
