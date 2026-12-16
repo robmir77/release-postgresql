@@ -305,6 +305,8 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo (
 	id_richiesta_integrazione uuid NULL, -- Riferimento alla tipologia di richiesta di integrazione (ops_pic_cfg_tipo_richieste)
 	fl_da_confermare varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se il campo deve essere confermato esplicitamente
 	fl_da_visualizzare varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- YES/NO: indica se il campo deve essere visualizzato
+	fl_multiriga varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se il campo supporta contenuti su più righe
+	nr_max_caratteri int4 NULL, -- Numero massimo di caratteri ammessi
 	CONSTRAINT ops_chk_mtd_campo_fl_attivo_ck CHECK (((fl_attivo)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_chk_mtd_campo_fl_da_conf_ck CHECK (((fl_da_confermare)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
 	CONSTRAINT ops_chk_mtd_campo_fl_obbl_ck CHECK (((fl_obbligatorio)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
