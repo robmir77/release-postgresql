@@ -304,6 +304,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo (
 	fl_richiesta_integrazione varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- Flag richiesta di integrazione (YES/NO)
 	id_richiesta_integrazione uuid NULL, -- Riferimento alla tipologia di richiesta di integrazione (ops_pic_cfg_tipo_richieste)
 	fl_da_confermare varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se il campo deve essere confermato esplicitamente
+	fl_da_visualizzare varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- YES/NO: indica se il campo deve essere visualizzato
 	CONSTRAINT ops_chk_mtd_campo_fl_attivo_ck CHECK (((fl_attivo)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_chk_mtd_campo_fl_da_conf_ck CHECK (((fl_da_confermare)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
 	CONSTRAINT ops_chk_mtd_campo_fl_obbl_ck CHECK (((fl_obbligatorio)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
@@ -313,6 +314,9 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo (
 	CONSTRAINT ops_chk_mtd_campo_uk UNIQUE (id_sezione, cd_campo),
 	CONSTRAINT ops_chk_mtd_campo_validita_ck CHECK (((dt_fine_validita IS NULL) OR (dt_fine_validita >= dt_inizio_validita)))
 );
+
+-- Allineamento incrementale per database in cui la tabella esiste già.
+ALTER TABLE eplusop.ops_chk_mtd_campo ADD COLUMN IF NOT EXISTS fl_da_visualizzare varchar(3) DEFAULT 'YES'::character varying NOT NULL;
 CREATE INDEX IF NOT EXISTS ops_chk_mtd_campo_attivo_idx ON eplusop.ops_chk_mtd_campo USING btree (fl_attivo);
 CREATE INDEX IF NOT EXISTS ops_chk_mtd_campo_obbl_idx ON eplusop.ops_chk_mtd_campo USING btree (fl_obbligatorio);
 CREATE INDEX IF NOT EXISTS ops_chk_mtd_campo_ordine_idx ON eplusop.ops_chk_mtd_campo USING btree (id_sezione, nr_ordine);
