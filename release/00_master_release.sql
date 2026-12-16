@@ -20,6 +20,7 @@
 \ir 06_sicurezza_navigazione/01_report_funzioni_menu_rotte.sql
 \ir 03_emendamenti/01_rotte_backend.sql
 \ir 02_configurazioni_condivise/01_checklist_report.sql
+\ir 02_configurazioni_condivise/02_ambiti_macroambiti_testi.sql
 \ir 04_report/01_configurazioni_report.sql
 \ir 03_emendamenti/02_configurazioni_emendamenti.sql
 \ir 99_verifiche/02_postflight.sql
