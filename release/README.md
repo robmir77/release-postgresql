@@ -81,3 +81,9 @@ La versione di produzione di riferimento resta PostgreSQL 12.4. Il pre-flight am
 - **FK `fk_ops_chk_mtd_sezione_gruppo` / gruppo `EME_CHK_CRIT`:** il gruppo `Criticità istruttorie e richieste integrazione` (UUID `bffd11f5-5a0e-474e-a1f9-4dd02a7473e9`) era già presente nel modulo Emendamenti, ma mancava nel consolidato DBeaver. Sincronizzato l'intero blocco Emendamenti dal modulo al consolidato; verificata la presenza del gruppo prima della sezione `EME_CHK_PARERE_FINALE`.
 - **Commit consolidato DBeaver:** `363d099ec5b9bb4f1588a61bb20a3134b1c31c29`.
 - **Verifica ancora necessaria:** eseguire nuovamente `release/00_release_dbeaver.sql` sulla replica Docker. L'audit conferma la coerenza statica tra gli script, ma non sostituisce il test effettivo sul database.
+
+
+- **Errore SQL 42P01 / tabella `ops_chk_mtd_campo_calcolo`:** individuata l'origine nello script storico `REL10.0 - Emendamenti/02_dml/101 - ops_chk_mtd_campo_calcolo..sql`. La tabella era prevista nel rilascio Emendamenti ma il relativo DDL mancava dal pacchetto. Aggiunta la creazione idempotente (`CREATE TABLE IF NOT EXISTS`), i commenti originali e la FK `fk_campo_calcolato` con controllo di esistenza nel modulo `01_ddl/03_incrementali_emendamenti.sql`, dopo la creazione della tabella `ops_chk_mtd_campo` e prima delle configurazioni Emendamenti. Sincronizzato il modulo nel consolidato `00_release_dbeaver.sql`.
+- **Verifica statica:** tabella creata una sola volta nel modulo incrementale e nel consolidato; la tabella padre `ops_chk_mtd_campo` viene creata prima; il DDL e la FK precedono gli INSERT di configurazione. Il test effettivo resta da eseguire su Docker.
+- **Commit DDL modulare:** `4dae04b01dd78ffb81b004e6748e588243469326`.
+- **Commit consolidato DBeaver:** `81a463e004305d6c74116177d6d2658d9ddd1dcf`.
