@@ -586,6 +586,28 @@ ON CONFLICT (id) DO NOTHING;
 -- ============================================================
 -- Gruppo richiesto dalle sezioni KA121 Interim Amendment
 
+-- Tipo checklist istruttoria per Variazioni ed Emendamenti.
+-- Deve precedere tutti i gruppi EME_CHK che lo referenziano.
+INSERT INTO eplusop.ops_chk_mtd_tipo
+(id, cd_tipo, dl_descrizione, tp_tipo, fl_richiede_allegati_destinatario, fl_richiede_protocollo, fl_minor_change, fl_richiede_emendamento, tp_invio_tipo_mail, id_tipo_doc_principale, id_oggetto, id_route, nr_ordine_visualizzazione, fl_disabilitato, ts_disabilitato, task_name)
+VALUES('2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'CHECKLIST_EMENDAMENTO', 'Checklist istruttoria per Variazioni ed Emendamenti', 'CHECKLIST', 'NO', 'NO', 'NO', 'NO', 'NESSUNA', NULL, NULL, NULL, 1000, 'NO', NULL, NULL)
+ON CONFLICT (id) DO UPDATE SET
+    cd_tipo = EXCLUDED.cd_tipo,
+    dl_descrizione = EXCLUDED.dl_descrizione,
+    tp_tipo = EXCLUDED.tp_tipo,
+    fl_richiede_allegati_destinatario = EXCLUDED.fl_richiede_allegati_destinatario,
+    fl_richiede_protocollo = EXCLUDED.fl_richiede_protocollo,
+    fl_minor_change = EXCLUDED.fl_minor_change,
+    fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
+    tp_invio_tipo_mail = EXCLUDED.tp_invio_tipo_mail,
+    id_tipo_doc_principale = EXCLUDED.id_tipo_doc_principale,
+    id_oggetto = EXCLUDED.id_oggetto,
+    id_route = EXCLUDED.id_route,
+    nr_ordine_visualizzazione = EXCLUDED.nr_ordine_visualizzazione,
+    fl_disabilitato = EXCLUDED.fl_disabilitato,
+    ts_disabilitato = EXCLUDED.ts_disabilitato,
+    task_name = EXCLUDED.task_name;
+
 -- Tipologie Emendamenti: devono precedere i gruppi che le referenziano.
 INSERT INTO eplusop.ops_chk_mtd_tipo
 (id, cd_tipo, dl_descrizione, tp_tipo, fl_richiede_allegati_destinatario, fl_richiede_protocollo, fl_minor_change, fl_richiede_emendamento, tp_invio_tipo_mail, id_tipo_doc_principale, id_oggetto, id_route, nr_ordine_visualizzazione, fl_disabilitato, ts_disabilitato, task_name)
