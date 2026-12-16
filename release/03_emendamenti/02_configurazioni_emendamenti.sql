@@ -585,6 +585,62 @@ ON CONFLICT (id) DO NOTHING;
 
 -- ============================================================
 -- Gruppo richiesto dalle sezioni KA121 Interim Amendment
+
+-- Tipologie Emendamenti: devono precedere i gruppi che le referenziano.
+INSERT INTO eplusop.ops_chk_mtd_tipo
+(id, cd_tipo, dl_descrizione, tp_tipo, fl_richiede_allegati_destinatario, fl_richiede_protocollo, fl_minor_change, fl_richiede_emendamento, tp_invio_tipo_mail, id_tipo_doc_principale, id_oggetto, id_route, nr_ordine_visualizzazione, fl_disabilitato, ts_disabilitato, task_name)
+VALUES('febdd8e3-a71f-4380-aecf-55f9ea44e023'::uuid, 'PRO_RIP_PROGRESS_REPORT', 'Progress report', 'CHECKLIST', 'NO', 'NO', 'NO', 'NO', 'NESSUNA', NULL, NULL, NULL, 100, 'NO', NULL, 'PRO_CHECK_PROGRESS_REPORT')
+ON CONFLICT (id) DO UPDATE SET
+    cd_tipo = EXCLUDED.cd_tipo,
+    dl_descrizione = EXCLUDED.dl_descrizione,
+    tp_tipo = EXCLUDED.tp_tipo,
+    fl_richiede_allegati_destinatario = EXCLUDED.fl_richiede_allegati_destinatario,
+    fl_richiede_protocollo = EXCLUDED.fl_richiede_protocollo,
+    fl_minor_change = EXCLUDED.fl_minor_change,
+    fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
+    tp_invio_tipo_mail = EXCLUDED.tp_invio_tipo_mail,
+    id_tipo_doc_principale = EXCLUDED.id_tipo_doc_principale,
+    id_oggetto = EXCLUDED.id_oggetto,
+    id_route = EXCLUDED.id_route,
+    nr_ordine_visualizzazione = EXCLUDED.nr_ordine_visualizzazione,
+    fl_disabilitato = EXCLUDED.fl_disabilitato,
+    ts_disabilitato = EXCLUDED.ts_disabilitato,
+    task_name = EXCLUDED.task_name;
+
+-- Tipo documento richiesto dal tipo checklist BILAT_FIRMA_DG.
+-- Anticipato qui perché il tipo checklist viene caricato prima del modulo emendamenti.
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, 'EME_UNILATERALE', 'EME - Emendamento Unilaterale', 'Emendamento unilaterale', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_tipo
+(id, cd_tipo, dl_descrizione, tp_tipo, fl_richiede_allegati_destinatario, fl_richiede_protocollo, fl_minor_change, fl_richiede_emendamento, tp_invio_tipo_mail, id_tipo_doc_principale, id_oggetto, id_route, nr_ordine_visualizzazione, fl_disabilitato, ts_disabilitato, task_name)
+VALUES('5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'BILAT_FIRMA_DG', 'Bilaterale con firma DG', 'EMENDAMENTO', 'NO', 'YES', 'NO', 'YES', 'PEC', '88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, NULL, NULL, 200, 'NO', NULL, NULL)
+ON CONFLICT (id) DO UPDATE SET
+    cd_tipo = EXCLUDED.cd_tipo,
+    dl_descrizione = EXCLUDED.dl_descrizione,
+    tp_tipo = EXCLUDED.tp_tipo,
+    fl_richiede_allegati_destinatario = EXCLUDED.fl_richiede_allegati_destinatario,
+    fl_richiede_protocollo = EXCLUDED.fl_richiede_protocollo,
+    fl_minor_change = EXCLUDED.fl_minor_change,
+    fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
+    tp_invio_tipo_mail = EXCLUDED.tp_invio_tipo_mail,
+    id_tipo_doc_principale = EXCLUDED.id_tipo_doc_principale,
+    id_oggetto = EXCLUDED.id_oggetto,
+    id_route = EXCLUDED.id_route,
+    nr_ordine_visualizzazione = EXCLUDED.nr_ordine_visualizzazione,
+    fl_disabilitato = EXCLUDED.fl_disabilitato,
+    ts_disabilitato = EXCLUDED.ts_disabilitato,
+    task_name = EXCLUDED.task_name;
+
+
+id_tipo = EXCLUDED.id_tipo;
+
+-- INSERT per ops_chk_mtd_sezione
+-- ============================================================
+
+-- Tutti i gruppi devono esistere prima delle sezioni.
 INSERT INTO eplusop.ops_chk_mtd_gruppo
 (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
 VALUES('22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INTERIM_AMENDMENT', 'KA121 Interim Amendment – Proroga e Importo massimo della sovvenzione ', NULL, 'NO', NULL, NULL, NULL, 'KA121', 80, 'YES', '2026-04-03 10:48:37.056', NULL, '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid)
@@ -601,10 +657,46 @@ nr_ordine = EXCLUDED.nr_ordine,
 fl_attiva = EXCLUDED.fl_attiva,
 dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita;
-id_tipo = EXCLUDED.id_tipo;
 
--- INSERT per ops_chk_mtd_sezione
--- ============================================================
+INSERT INTO eplusop.ops_chk_mtd_gruppo
+
+(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita)
+
+VALUES('38c434a7-9613-4a9e-80b8-9ceba9068a8b'::uuid, 'EME_RV_KA210_RIDISTRIBUZIONE_ATTIVITA', 'KA210 – Ridistribuzione attività tra i partner e variazione importi relativi alle attività', '', 'NO', NULL, NULL, NULL, 'KA210', 50, 'YES', '2026-02-24 22:16:58.226', NULL)
+
+ON CONFLICT (id) DO UPDATE SET
+cd_gruppo = EXCLUDED.cd_gruppo,
+dl_gruppo = EXCLUDED.dl_gruppo,
+nt_html_info = EXCLUDED.nt_html_info,
+fl_propagabile_multi_progetto = EXCLUDED.fl_propagabile_multi_progetto,
+yr_call = EXCLUDED.yr_call,
+cd_round = EXCLUDED.cd_round,
+cd_settore = EXCLUDED.cd_settore,
+cd_ka = EXCLUDED.cd_ka,
+nr_ordine = EXCLUDED.nr_ordine,
+fl_attiva = EXCLUDED.fl_attiva,
+dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+dt_fine_validita = EXCLUDED.dt_fine_validita;
+
+INSERT INTO eplusop.ops_chk_mtd_gruppo
+
+(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita)
+
+VALUES('3f93d8ea-ec8f-4bd4-ba19-07abb0ab83bb'::uuid, 'EME_CHK_KA210', 'Verifica dati Ridistribuzione attività tra i partner e variazione importi relativi alle attività KA210', NULL, 'NO', NULL, NULL, NULL, NULL, 80, 'YES', '2026-03-11 15:09:03.192', NULL)
+
+ON CONFLICT (id) DO UPDATE SET
+cd_gruppo = EXCLUDED.cd_gruppo,
+dl_gruppo = EXCLUDED.dl_gruppo,
+nt_html_info = EXCLUDED.nt_html_info,
+fl_propagabile_multi_progetto = EXCLUDED.fl_propagabile_multi_progetto,
+yr_call = EXCLUDED.yr_call,
+cd_round = EXCLUDED.cd_round,
+cd_settore = EXCLUDED.cd_settore,
+cd_ka = EXCLUDED.cd_ka,
+nr_ordine = EXCLUDED.nr_ordine,
+fl_attiva = EXCLUDED.fl_attiva,
+dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+dt_fine_validita = EXCLUDED.dt_fine_validita;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
@@ -1244,25 +1336,7 @@ fl_duplicabile = EXCLUDED.fl_duplicabile,
 id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
 
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita)
-
-VALUES('38c434a7-9613-4a9e-80b8-9ceba9068a8b'::uuid, 'EME_RV_KA210_RIDISTRIBUZIONE_ATTIVITA', 'KA210 – Ridistribuzione attività tra i partner e variazione importi relativi alle attività', '', 'NO', NULL, NULL, NULL, 'KA210', 50, 'YES', '2026-02-24 22:16:58.226', NULL)
-
-ON CONFLICT (id) DO UPDATE SET
-cd_gruppo = EXCLUDED.cd_gruppo,
-dl_gruppo = EXCLUDED.dl_gruppo,
-nt_html_info = EXCLUDED.nt_html_info,
-fl_propagabile_multi_progetto = EXCLUDED.fl_propagabile_multi_progetto,
-yr_call = EXCLUDED.yr_call,
-cd_round = EXCLUDED.cd_round,
-cd_settore = EXCLUDED.cd_settore,
-cd_ka = EXCLUDED.cd_ka,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
@@ -1506,25 +1580,7 @@ fl_duplicabile = EXCLUDED.fl_duplicabile,
 id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
 
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita)
-
-VALUES('3f93d8ea-ec8f-4bd4-ba19-07abb0ab83bb'::uuid, 'EME_CHK_KA210', 'Verifica dati Ridistribuzione attività tra i partner e variazione importi relativi alle attività KA210', NULL, 'NO', NULL, NULL, NULL, NULL, 80, 'YES', '2026-03-11 15:09:03.192', NULL)
-
-ON CONFLICT (id) DO UPDATE SET
-cd_gruppo = EXCLUDED.cd_gruppo,
-dl_gruppo = EXCLUDED.dl_gruppo,
-nt_html_info = EXCLUDED.nt_html_info,
-fl_propagabile_multi_progetto = EXCLUDED.fl_propagabile_multi_progetto,
-yr_call = EXCLUDED.yr_call,
-cd_round = EXCLUDED.cd_round,
-cd_settore = EXCLUDED.cd_settore,
-cd_ka = EXCLUDED.cd_ka,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
