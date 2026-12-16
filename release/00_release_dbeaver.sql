@@ -6949,6 +6949,54 @@ Gentile Beneficiario,<br/>
 -- Sono inclusi solo gli INSERT. Gli UPDATE/DELETE storici sono esclusi.
 -- INSERT resi ripetibili con ON CONFLICT DO NOTHING.
 
+/* Tipi documento checklist/emendamenti referenziati prima della loro definizione originale.
+   Anticipati per rispettare la FK di apl_mtd_doc_tipidoc_path.
+   Le INSERT originali restano nel modulo documenti; ON CONFLICT mantiene la ripetibilità. */
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('0a54272f-5461-465b-82e7-a4e21de9566f'::uuid, 'EME_MANDATE', 'EME - Allegare mandate', 'Documento mandate', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('0c825716-513a-4c09-9a1f-a98437a9ad23'::uuid, 'EME_RINUN_PART_USC', 'EME - Allegare rinuncia partner uscente', 'Rinuncia formale del partner uscente ', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('1a382cf9-1477-44cd-9f5a-f2f320aae435'::uuid, 'EME_DECRETO', 'EME - Decreto', 'Documento di decreto', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('1cde0f71-649f-4777-a339-6b2d0753ede0'::uuid, 'EME_IMPORTATO', 'EME - Emendamento Importato', 'Emendamento importato da URBI', 'NO', 'NO', 'YES', 'YES', 'YES', 0, 'NO', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('526a27fd-e2ae-464c-bea1-670fcddc7d8d'::uuid, 'EME_SPESE_PART_USC', 'EME - Spese sostenute dal partner uscente', 'Eventuali spese già sostenute dal partner uscente', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('bed596fe-2d81-4ba3-8421-a2d71dace226'::uuid, 'EME_RIPART_ATT', 'EME - Ripartizione attività (KA2)', 'Ripartizione attività (KA2)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('eba7493c-6868-4ff6-86c0-d98d1b806b07'::uuid, 'EME_RICH_VAR_PDF', 'EME - Richiesta Variazione Non Firmata', 'Richiesta di variazione non firmata', 'NO', 'YES', 'NO', 'NO', 'NO', 0, 'NO', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('f782a9ca-19c2-4968-a515-a258eb04f109'::uuid, 'EME_PRES_NUOVO_PART', 'EME - Presentazione del nuovo partner', 'Presentazione del nuovo partner (background, competenze, esperienza)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('f9fe7389-f712-4f54-a154-e552c0ba7ec8'::uuid, 'EME_DELEGA', 'EME - Delega', 'Delega', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+
 /* CONFIGURAZIONE CAMPI SEZIONE CHECKLIST */
 -- Allegati checklist: inseriti dopo la definizione delle sezioni referenziate.
 
