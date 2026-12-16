@@ -37,6 +37,11 @@ Entry point disponibili:
 - Gli UPDATE storici non sono stati convertiti automaticamente in UPSERT: prima va verificato il valore funzionale atteso.
 - Il pacchetto non è ancora validato su PostgreSQL Docker e non deve essere considerato pronto per la produzione.
 
+## Avanzamento collaudo Docker
+
+- **FK `fk_ops_chk_mtd_gruppo_tipo` / tipo `CHECKLIST_EMENDAMENTO`:** corretta la release. Il tipo `CHECKLIST_EMENDAMENTO` (UUID `2f9c03c3-5744-4eb8-bd32-63a4164ed3be`) è ora inserito nel modulo `03_emendamenti/02_configurazioni_emendamenti.sql` prima dei gruppi `EME_CHK`; la stessa modifica è riportata nello script unico DBeaver.
+- **Verifica ancora necessaria:** rieseguire `00_release_dbeaver.sql` sulla replica Docker e verificare il successivo eventuale errore. Il fix è verificato sul contenuto Git, non ancora sul database.
+
 ## Esecuzione di prova
 
 Per `psql`:
