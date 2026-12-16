@@ -2,37 +2,49 @@
 
 Target di compatibilità: PostgreSQL 12.4.
 
-## Stato
+## Stato del pacchetto
 
-Il pacchetto è in fase di consolidamento. Il repository contiene gli script storici REL10 Emendamenti e REL11 Report, la documentazione funzionale Emendamenti e la baseline tecnica della replica Docker.
+È stata preparata una prima release candidate modulare, da eseguire e correggere sulla replica Docker prima di qualsiasi rilascio in produzione.
 
-Il master attuale è un **entry point iniziale**, non ancora il rilascio completo. Al momento richiama il pre-flight e la nuova rotta backend per l'eliminazione degli allegati delle variazioni.
+Entry point disponibili:
+- `00_master_release.sql`: master per `psql`, con inclusioni `\\ir`.
+- `00_release_dbeaver.sql`: script SQL unico consolidato per DBeaver.
 
-## Struttura prevista
+## Moduli inclusi
 
-- `00_master_release.sql`: entry point per psql.
-- `01_ddl/`: DDL incrementale e non distruttivo.
-- `02_configurazioni_condivise/`: configurazioni realmente condivise.
-- `03_emendamenti/`: configurazioni Emendamenti e rotte dedicate.
-- `04_report/`: configurazioni Report.
-- `05_documenti_template/`: documenti, percorsi SharePoint e template.
-- `06_sicurezza_navigazione/`: ruoli, funzioni applicative, menu e rotte.
-- `07_viste_funzioni/`: viste e funzioni.
-- `08_migrazioni/`: migrazioni pregresse esplicite, non incluse automaticamente.
-- `99_verifiche/`: pre-flight e verifiche post-rilascio.
+- `01_ddl/`: DDL Emendamenti e Report, con `CREATE TABLE IF NOT EXISTS`, indici ripetibili e aggiunta condizionale dei vincoli.
+- `02_configurazioni_condivise/`: configurazioni checklist Report, ambiti/macroambiti/testi e registro richieste.
+- `03_emendamenti/`: rotta backend richiesta e INSERT di configurazione estratti dagli script REL10 102/103.
+- `04_report/`: configurazioni Report, campi, regole, stati, configurazioni intermedie, giudizi e PMM.
+- `05_documenti_template/`: tipi documento e percorsi SharePoint Report; template Report/email.
+- `06_sicurezza_navigazione/`: funzioni, ruoli, menu e rotte Emendamenti/Report.
+- `07_viste_funzioni/`: viste Emendamenti selezionate dalle definizioni più recenti disponibili.
+- `99_verifiche/`: pre-flight e post-flight.
 
-## Regole di consolidamento
+## Esclusioni intenzionali / attività da chiudere
 
-1. Non trasferire i `DROP TABLE` del DDL storico.
-2. Non eseguire cancellazioni di dati operativi come parte della configurazione standard.
-3. Preservare gli identificativi UUID e le chiavi funzionali.
-4. Rendere ripetibili gli script, verificando i vincoli univoci effettivi prima di definire gli UPSERT.
-5. Separare DDL, configurazioni, template e migrazioni dati.
-6. Non considerare automaticamente idempotente un `CREATE TABLE IF NOT EXISTS`: le colonne, i vincoli e gli indici vanno verificati separatamente.
-7. Testare il pacchetto sulla replica Docker prima di qualsiasi rilascio.
+1. Gli UPDATE e DELETE storici dei file REL10 102/103 e degli altri script non sono stati trasferiti automaticamente. Vanno classificati uno per uno, in particolare le cancellazioni da `ops_chk_ist_valore`.
+2. I template Report REL11 sono inclusi con `ON CONFLICT DO NOTHING`. I template Emendamenti sono esclusi dal master finché non viene completato il confronto tra insert/update storici e MD5 della baseline Docker.
+3. Alcune modifiche storiche a constraint condivisi nel DDL Report prevedevano DROP + ricreazione. Nel DDL conservativo il DROP è stato rimosso; occorre verificare sulla baseline Docker se le definizioni già presenti siano aggiornate e, se necessario, introdurre migrazioni esplicite.
+4. Le migrazioni di dati pregressi non sono incluse nel master automatico.
+5. Le verifiche post-flight sono diagnostiche: il confronto puntuale con la baseline Docker e il test di riesecuzione restano da eseguire.
 
-## Esecuzione
+## Regole di sicurezza
 
-Il master usa i meta-comandi `\\ir` di psql e non è eseguibile come SQL puro da DBeaver. A consolidamento completato verrà generato anche un unico file SQL appiattito per DBeaver.
+- Nessun `DROP TABLE` viene eseguito dal nuovo DDL.
+- Nessun DELETE storico è incluso nei moduli di configurazione.
+- Gli INSERT senza clausola di conflitto nei sorgenti selezionati sono stati resi ripetibili con `ON CONFLICT DO NOTHING`.
+- Gli UPDATE storici non sono stati convertiti automaticamente in UPSERT: prima va verificato il valore funzionale atteso.
+- Il pacchetto non è ancora validato su PostgreSQL Docker e non deve essere considerato pronto per la produzione.
 
-Il file `99_verifiche/01_preflight_postgresql_12.sql` è di sola lettura e verifica versione PostgreSQL, schema e presenza delle principali tabelle.
+## Esecuzione di prova
+
+Per `psql`:
+
+```bash
+psql -v ON_ERROR_STOP=1 -d <database> -f release/00_master_release.sql
+```
+
+Per DBeaver, aprire ed eseguire `release/00_release_dbeaver.sql` come script.
+
+Eseguire prima su una copia Docker ripristinabile. Dopo il primo passaggio, rieseguire lo stesso pacchetto per verificare l'idempotenza e raccogliere eventuali errori. Il test di riesecuzione è indispensabile perché alcuni vincoli già esistenti potrebbero avere definizioni precedenti.
