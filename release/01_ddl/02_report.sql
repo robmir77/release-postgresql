@@ -447,13 +447,12 @@ $release$;
 
 /* TABELLA ops_chk_mtd_tipo AGGIUNTA COLONNA task_name */
 --ALTER TABLE eplusop.ops_chk_mtd_tipo ADD task_name varchar(50) NULL;
-DO $release$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ops_chk_mtd_tipo_tp_ck' AND conrelid = 'eplusop.ops_chk_mtd_tipo'::regclass) THEN
-        EXECUTE $ddl$ALTER TABLE eplusop.ops_chk_mtd_tipo ADD CONSTRAINT ops_chk_mtd_tipo_tp_ck CHECK (((tp_tipo)::text = ANY ((ARRAY['EMENDAMENTO'::character varying, 'CHECKLIST'::character varying, 'RIP'::character varying])::text[])));$ddl$;
-    END IF;
-END
-$release$;
+ALTER TABLE eplusop.ops_chk_mtd_tipo
+    DROP CONSTRAINT IF EXISTS ops_chk_mtd_tipo_tp_ck;
+
+ALTER TABLE eplusop.ops_chk_mtd_tipo
+    ADD CONSTRAINT ops_chk_mtd_tipo_tp_ck
+    CHECK (tp_tipo::text = ANY (ARRAY['EMENDAMENTO', 'CHECKLIST', 'RIP']::text[]));
 
 /* TABELLA ops_chk_mtd_campo COLONNA dl_print_label */
 ALTER TABLE eplusop.ops_chk_mtd_campo ALTER COLUMN dl_print_label TYPE varchar(2000) USING dl_print_label::varchar(2000);
