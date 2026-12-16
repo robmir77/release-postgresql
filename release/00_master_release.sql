@@ -1,0 +1,28 @@
+-- ============================================================
+-- MASTER RELEASE EPLUSOP
+-- Target: PostgreSQL 12.4
+-- Esecuzione: psql -v ON_ERROR_STOP=1 -d <database> -f release/00_master_release.sql
+--
+-- ATTENZIONE:
+-- Questo master è il punto di ingresso del pacchetto in costruzione.
+-- Include soltanto i moduli già consolidati e non sostituisce ancora
+-- il rilascio completo REL10/REL11.
+-- Non eseguire in produzione finché il consolidamento non è completato
+-- e il pacchetto non è stato provato sulla replica Docker.
+-- ============================================================
+
+\set ON_ERROR_STOP on
+
+\ir 99_verifiche/01_preflight_postgresql_12.sql
+\ir 03_emendamenti/01_rotte_backend.sql
+
+-- Moduli da integrare dopo il consolidamento e la verifica:
+-- 01_ddl/
+-- 02_configurazioni_condivise/
+-- 03_emendamenti/
+-- 04_report/
+-- 05_documenti_template/
+-- 06_sicurezza_navigazione/
+-- 07_viste_funzioni/
+-- 08_migrazioni/
+-- 99_verifiche/
