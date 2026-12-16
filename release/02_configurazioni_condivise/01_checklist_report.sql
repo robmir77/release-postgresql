@@ -255,7 +255,7 @@ ON CONFLICT DO NOTHING;
 -- Tipo checklist utilizzato dalle sezioni di emendamento.
 INSERT INTO eplusop.ops_chk_mtd_tipo
 (id, cd_tipo, dl_descrizione, tp_tipo, fl_richiede_allegati_destinatario, fl_richiede_protocollo, fl_minor_change, fl_richiede_emendamento, tp_invio_tipo_mail, id_tipo_doc_principale, id_oggetto, id_route, nr_ordine_visualizzazione, fl_disabilitato, ts_disabilitato, task_name)
-VALUES('5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'BILAT_FIRMA_DG', 'Firma DG', 'EMENDAMENTO', 'NO', 'YES', 'NO', 'YES', 'NESSUNA', '88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, NULL, NULL, 300, 'NO', NULL, NULL)
+VALUES('5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'BILAT_FIRMA_DG', 'Bilaterale con firma DG', 'EMENDAMENTO', 'NO', 'YES', 'NO', 'YES', 'PEC', '88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, NULL, NULL, 200, 'NO', NULL, NULL)
 ON CONFLICT (id) DO UPDATE SET
     cd_tipo = EXCLUDED.cd_tipo,
     dl_descrizione = EXCLUDED.dl_descrizione,
