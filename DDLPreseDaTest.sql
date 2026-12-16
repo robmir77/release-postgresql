@@ -1,0 +1,920 @@
+-- eplusop.ops_chk_mtd_gruppo definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_mtd_gruppo;
+
+CREATE TABLE eplusop.ops_chk_mtd_gruppo (
+	id uuid NOT NULL,
+	cd_gruppo varchar(50) NOT NULL, -- Codice tecnico univoco della categoria
+	dl_gruppo varchar(255) NOT NULL, -- Descrizione leggibile della categoria
+	nt_html_info text NULL, -- Contenuto informativo HTML per FE
+	fl_propagabile_multi_progetto varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- Abilita propagazione multi progetto
+	yr_call int4 NULL, -- Anno di call
+	cd_round varchar(3) NULL, -- Round applicativo
+	cd_settore varchar(3) NULL, -- Settore applicativo
+	cd_ka varchar(5) NULL, -- Key Action
+	nr_ordine int4 NOT NULL, -- Ordine visualizzazione
+	fl_attiva varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- Categoria attiva
+	dt_inizio_validita timestamp DEFAULT now() NOT NULL,
+	dt_fine_validita timestamp NULL,
+	CONSTRAINT ops_chk_mtd_gruppo_cd_uk UNIQUE (cd_gruppo),
+	CONSTRAINT ops_chk_mtd_gruppo_fl_ck CHECK ((((fl_attiva)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_propagabile_multi_progetto)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))),
+	CONSTRAINT ops_chk_mtd_gruppo_pk PRIMARY KEY (id),
+	CONSTRAINT ops_chk_mtd_gruppo_validita_ck CHECK (((dt_fine_validita IS NULL) OR (dt_fine_validita >= dt_inizio_validita)))
+);
+CREATE INDEX ops_chk_mtd_gruppo_ambito_idx ON eplusop.ops_chk_mtd_gruppo USING btree (yr_call, cd_round, cd_settore, cd_ka);
+CREATE INDEX ops_chk_mtd_gruppo_attive_ord_idx ON eplusop.ops_chk_mtd_gruppo USING btree (fl_attiva, nr_ordine);
+CREATE INDEX ops_chk_mtd_gruppo_prop_idx ON eplusop.ops_chk_mtd_gruppo USING btree (fl_propagabile_multi_progetto) WHERE ((fl_attiva)::text = 'YES'::text);
+COMMENT ON TABLE eplusop.ops_chk_mtd_gruppo IS 'Categorie di variazione/checklist con ambito applicativo e regole di propagazione.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.cd_gruppo IS 'Codice tecnico univoco della categoria';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.dl_gruppo IS 'Descrizione leggibile della categoria';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.nt_html_info IS 'Contenuto informativo HTML per FE';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.fl_propagabile_multi_progetto IS 'Abilita propagazione multi progetto';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.yr_call IS 'Anno di call';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.cd_round IS 'Round applicativo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.cd_settore IS 'Settore applicativo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.cd_ka IS 'Key Action';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.nr_ordine IS 'Ordine visualizzazione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.fl_attiva IS 'Categoria attiva';
+
+
+-- eplusop.ops_chk_mtd_stato definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_mtd_stato;
+
+CREATE TABLE eplusop.ops_chk_mtd_stato (
+	id uuid NOT NULL,
+	cd_stato varchar(30) NOT NULL, -- Codice tecnico univoco dello stato
+	dl_stato varchar(100) NOT NULL, -- Descrizione leggibile dello stato
+	tp_tipo varchar(30) NULL, -- Tipo struttura a cui lo stato si applica (NULL = valido per tutti)
+	nr_ordine int4 NOT NULL, -- Ordine logico dello stato nel flusso
+	fl_stato_chiusura varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se lo stato è finale
+	fl_disabilitato varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: stato disabilitato
+	CONSTRAINT ops_chk_mtd_stato_cd_uk UNIQUE (cd_stato),
+	CONSTRAINT ops_chk_mtd_stato_fl_ck CHECK ((((fl_disabilitato)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_stato_chiusura)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))),
+	CONSTRAINT ops_chk_mtd_stato_pk PRIMARY KEY (id),
+	CONSTRAINT ops_chk_mtd_stato_tp_ck CHECK (((tp_tipo IS NULL) OR ((tp_tipo)::text = ANY (ARRAY[('EMENDAMENTO'::character varying)::text, ('CHECKLIST'::character varying)::text, ('RIP'::character varying)::text]))))
+);
+CREATE INDEX ops_chk_mtd_stato_attivi_idx ON eplusop.ops_chk_mtd_stato USING btree (fl_disabilitato) WHERE ((fl_disabilitato)::text = 'NO'::text);
+CREATE INDEX ops_chk_mtd_stato_tipo_ord_idx ON eplusop.ops_chk_mtd_stato USING btree (tp_tipo, nr_ordine);
+COMMENT ON TABLE eplusop.ops_chk_mtd_stato IS 'Metadati degli stati possibili per istanze di emendamento, checklist. Utilizzato per workflow e stato corrente.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_mtd_stato.cd_stato IS 'Codice tecnico univoco dello stato';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_stato.dl_stato IS 'Descrizione leggibile dello stato';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_stato.tp_tipo IS 'Tipo struttura a cui lo stato si applica (NULL = valido per tutti)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_stato.nr_ordine IS 'Ordine logico dello stato nel flusso';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_stato.fl_stato_chiusura IS 'YES/NO: indica se lo stato è finale';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_stato.fl_disabilitato IS 'YES/NO: stato disabilitato';
+
+
+-- eplusop.ops_chk_cfg_abilitazioni_sezione definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_cfg_abilitazioni_sezione;
+
+CREATE TABLE eplusop.ops_chk_cfg_abilitazioni_sezione (
+	id uuid NOT NULL,
+	id_sezione uuid NOT NULL, -- Sezione (OpsChkMtdSezione) a cui si applica la regola di abilitazione FE.
+	yr_call int4 NULL, -- Call di riferimento. Se NULL la regola è valida per tutte le call.
+	cd_round varchar(3) NULL, -- Round di riferimento. Se NULL la regola è valida per tutti i round.
+	cd_settore varchar(3) NULL, -- Settore di riferimento. Se NULL la regola è valida per tutti i settori.
+	cd_ka varchar(5) NULL, -- Key Action (KA) di riferimento. Se NULL la regola è valida per tutte le KA.
+	fl_abilitato varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- YES/NO: indica se la sezione è abilitata alla visualizzazione FE nel contesto specificato.
+	dt_inizio_validita timestamp NOT NULL, -- Data di inizio validità della regola di abilitazione.
+	dt_fine_validita timestamp NULL, -- Data di fine validità della regola di abilitazione. Se NULL la regola è valida senza scadenza.
+	CONSTRAINT ops_chk_cfg_abil_sezione_fl_ck CHECK (((fl_abilitato)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_chk_cfg_abil_sezione_pk PRIMARY KEY (id)
+);
+CREATE INDEX ops_chk_cfg_abil_sezione_contesto_idx ON eplusop.ops_chk_cfg_abilitazioni_sezione USING btree (id_sezione, fl_abilitato, yr_call, cd_round, cd_settore, cd_ka);
+CREATE INDEX ops_chk_cfg_abil_sezione_sezione_idx ON eplusop.ops_chk_cfg_abilitazioni_sezione USING btree (id_sezione);
+CREATE INDEX ops_chk_cfg_abil_sezione_validita_idx ON eplusop.ops_chk_cfg_abilitazioni_sezione USING btree (dt_inizio_validita, dt_fine_validita);
+COMMENT ON TABLE eplusop.ops_chk_cfg_abilitazioni_sezione IS 'Configurazione di abilitazione FE delle sezioni (variazioni). Definisce se una sezione è visualizzabile in base al contesto progetto (call, round, settore, KA) e al periodo di validità.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_cfg_abilitazioni_sezione.id_sezione IS 'Sezione (OpsChkMtdSezione) a cui si applica la regola di abilitazione FE.';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_abilitazioni_sezione.yr_call IS 'Call di riferimento. Se NULL la regola è valida per tutte le call.';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_abilitazioni_sezione.cd_round IS 'Round di riferimento. Se NULL la regola è valida per tutti i round.';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_abilitazioni_sezione.cd_settore IS 'Settore di riferimento. Se NULL la regola è valida per tutti i settori.';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_abilitazioni_sezione.cd_ka IS 'Key Action (KA) di riferimento. Se NULL la regola è valida per tutte le KA.';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_abilitazioni_sezione.fl_abilitato IS 'YES/NO: indica se la sezione è abilitata alla visualizzazione FE nel contesto specificato.';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_abilitazioni_sezione.dt_inizio_validita IS 'Data di inizio validità della regola di abilitazione.';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_abilitazioni_sezione.dt_fine_validita IS 'Data di fine validità della regola di abilitazione. Se NULL la regola è valida senza scadenza.';
+
+
+-- eplusop.ops_chk_cfg_tipo_sezione definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_cfg_tipo_sezione;
+
+CREATE TABLE eplusop.ops_chk_cfg_tipo_sezione (
+	id uuid NOT NULL, -- Identificativo univoco della configurazione
+	id_tipo uuid NOT NULL, -- Riferimento al tipo di checklist / tipo variazione (ops_chk_mtd_tipo)
+	id_sezione uuid NOT NULL, -- Riferimento alla sezione della checklist (ops_chk_mtd_sezione)
+	fl_attiva varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- Flag che indica se la configurazione è attiva (YES/NO)
+	CONSTRAINT chk_ops_chk_cfg_tipo_sezione_fl_attiva CHECK (((fl_attiva)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_chk_cfg_tipo_sezione_pkey PRIMARY KEY (id),
+	CONSTRAINT uk_ops_chk_cfg_tipo_sezione UNIQUE (id_tipo, id_sezione)
+);
+CREATE INDEX idx_ops_chk_cfg_tipo_sezione_tipo ON eplusop.ops_chk_cfg_tipo_sezione USING btree (id_tipo);
+COMMENT ON TABLE eplusop.ops_chk_cfg_tipo_sezione IS 'Configurazione delle sezioni di checklist attive per ciascun tipo di variazione.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_cfg_tipo_sezione.id IS 'Identificativo univoco della configurazione';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_tipo_sezione.id_tipo IS 'Riferimento al tipo di checklist / tipo variazione (ops_chk_mtd_tipo)';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_tipo_sezione.id_sezione IS 'Riferimento alla sezione della checklist (ops_chk_mtd_sezione)';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_tipo_sezione.fl_attiva IS 'Flag che indica se la configurazione è attiva (YES/NO)';
+
+
+-- eplusop.ops_chk_cfg_variazione_sezione definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_cfg_variazione_sezione;
+
+CREATE TABLE eplusop.ops_chk_cfg_variazione_sezione (
+	id uuid DEFAULT gen_random_uuid() NOT NULL, -- Identificativo univoco della configurazione
+	id_variazione uuid NOT NULL, -- Riferimento al campo della checklist che rappresenta la variazione selezionata
+	id_sezione uuid NOT NULL, -- Sezione della checklist da attivare quando viene selezionata la variazione
+	fl_attiva varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- Flag di attivazione della configurazione (YES/NO)
+	CONSTRAINT pk_ops_chk_cfg_variazione_sezione PRIMARY KEY (id),
+	CONSTRAINT uk_cfg_variazione_sezione UNIQUE (id_variazione, id_sezione)
+);
+COMMENT ON TABLE eplusop.ops_chk_cfg_variazione_sezione IS 'Configurazione delle sezioni checklist attivate in funzione della variazione selezionata';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_cfg_variazione_sezione.id IS 'Identificativo univoco della configurazione';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_variazione_sezione.id_variazione IS 'Riferimento al campo della checklist che rappresenta la variazione selezionata';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_variazione_sezione.id_sezione IS 'Sezione della checklist da attivare quando viene selezionata la variazione';
+COMMENT ON COLUMN eplusop.ops_chk_cfg_variazione_sezione.fl_attiva IS 'Flag di attivazione della configurazione (YES/NO)';
+
+
+-- eplusop.ops_chk_ist definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_ist;
+
+CREATE TABLE eplusop.ops_chk_ist (
+	id uuid DEFAULT gen_random_uuid() NOT NULL, -- Identificativo univoco dell’istanza
+	id_tipo uuid NOT NULL, -- Tipo di struttura (FK ops_chk_mtd_tipo: CHECKLIST, EMENDAMENTO, ecc.)
+	id_entita uuid NULL, -- Identificativo dell’entità di contesto a cui l’istanza è associata (può riferirsi a eu_project, ops_chk_ist o altre entità). Può essere NULL.
+	cd_project_code varchar(50) NULL, -- Project Code associato all’entità, se applicabile. Può essere NULL.
+	yr_call int4 NULL,
+	cd_round varchar(3) NULL,
+	cd_settore varchar(3) NULL,
+	cd_ka varchar(5) NULL,
+	ts_creazione timestamp DEFAULT now() NOT NULL, -- Timestamp di creazione dell’istanza
+	id_utente_creazione uuid NOT NULL, -- Utente che ha creato l’istanza
+	ts_ultimo_aggiornamento timestamp DEFAULT now() NOT NULL, -- Timestamp dell’ultimo aggiornamento dell’istanza
+	id_utente_ultimo_aggiornamento uuid NOT NULL, -- Utente che ha effettuato l’ultimo aggiornamento
+	ts_chiusura timestamp NULL, -- Timestamp di chiusura logica dell’istanza
+	fl_annullata varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se l’istanza è annullata logicamente
+	nt_note text NULL, -- Note libere associate all’istanza
+	id_stato_corrente uuid NOT NULL, -- Stato corrente dell’istanza (FK ops_chk_mtd_stato). Ogni variazione genera una riga storico in ops_chk_ist_stato.
+	CONSTRAINT ops_chk_ist_fl_annullata_ck CHECK (((fl_annullata)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_ist_pk PRIMARY KEY (id)
+);
+CREATE INDEX ops_chk_ist_attive_idx ON eplusop.ops_chk_ist USING btree (fl_annullata) WHERE ((fl_annullata)::text = 'NO'::text);
+CREATE INDEX ops_chk_ist_progetto_idx ON eplusop.ops_chk_ist USING btree (id_entita);
+CREATE INDEX ops_chk_ist_project_code_idx ON eplusop.ops_chk_ist USING btree (cd_project_code);
+CREATE INDEX ops_chk_ist_stato_corr_idx ON eplusop.ops_chk_ist USING btree (id_stato_corrente);
+CREATE INDEX ops_chk_ist_tipo_idx ON eplusop.ops_chk_ist USING btree (id_tipo);
+COMMENT ON TABLE eplusop.ops_chk_ist IS 'Istanza generica di checklist/emendamento. Contiene il lifecycle comune, il riferimento all’entità di contesto (id_entita) e lo stato corrente. Lo storico degli stati è gestito nella tabella ops_chk_ist_stato tramite trigger.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_ist.id IS 'Identificativo univoco dell’istanza';
+COMMENT ON COLUMN eplusop.ops_chk_ist.id_tipo IS 'Tipo di struttura (FK ops_chk_mtd_tipo: CHECKLIST, EMENDAMENTO, ecc.)';
+COMMENT ON COLUMN eplusop.ops_chk_ist.id_entita IS 'Identificativo dell’entità di contesto a cui l’istanza è associata (può riferirsi a eu_project, ops_chk_ist o altre entità). Può essere NULL.';
+COMMENT ON COLUMN eplusop.ops_chk_ist.cd_project_code IS 'Project Code associato all’entità, se applicabile. Può essere NULL.';
+COMMENT ON COLUMN eplusop.ops_chk_ist.ts_creazione IS 'Timestamp di creazione dell’istanza';
+COMMENT ON COLUMN eplusop.ops_chk_ist.id_utente_creazione IS 'Utente che ha creato l’istanza';
+COMMENT ON COLUMN eplusop.ops_chk_ist.ts_ultimo_aggiornamento IS 'Timestamp dell’ultimo aggiornamento dell’istanza';
+COMMENT ON COLUMN eplusop.ops_chk_ist.id_utente_ultimo_aggiornamento IS 'Utente che ha effettuato l’ultimo aggiornamento';
+COMMENT ON COLUMN eplusop.ops_chk_ist.ts_chiusura IS 'Timestamp di chiusura logica dell’istanza';
+COMMENT ON COLUMN eplusop.ops_chk_ist.fl_annullata IS 'YES/NO: indica se l’istanza è annullata logicamente';
+COMMENT ON COLUMN eplusop.ops_chk_ist.nt_note IS 'Note libere associate all’istanza';
+COMMENT ON COLUMN eplusop.ops_chk_ist.id_stato_corrente IS 'Stato corrente dell’istanza (FK ops_chk_mtd_stato). Ogni variazione genera una riga storico in ops_chk_ist_stato.';
+
+-- Table Triggers
+
+create trigger trg_ops_chk_ist_stato_audit after
+insert
+    or
+update
+    on
+    eplusop.ops_chk_ist for each row execute function fn_ops_chk_ist_stato_audit();
+
+
+-- eplusop.ops_chk_ist_allegato definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_ist_allegato;
+
+CREATE TABLE eplusop.ops_chk_ist_allegato (
+	id uuid DEFAULT gen_random_uuid() NOT NULL, -- Identificativo univoco dell’istanza di allegato.
+	id_chk_ist uuid NOT NULL, -- Riferimento all’istanza di checklist/emendamento a cui l’allegato appartiene.
+	id_sezione uuid NOT NULL, -- Sezione funzionale della checklist/emendamento che richiede l’allegato.
+	id_tipo_documento uuid NOT NULL, -- Tipo documento richiesto, definito nei metadati generici dei documenti (apl_mtd_doc_tipi_documento).
+	id_registro_documenti uuid NULL, -- Documento caricato dall’utente. NULL finché il file non viene effettivamente caricato.
+	fl_obbligatorio varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- YES/NO: indica se l’allegato è obbligatorio per la sezione e per il workflow corrente.
+	fl_presente varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se il documento è stato caricato (id_registro_documenti valorizzato).
+	fl_valido varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se il documento caricato ha superato i controlli di validità (firma, formato, regole di tipo documento).
+	ts_creazione timestamp DEFAULT now() NOT NULL, -- Timestamp di creazione dell’istanza di allegato.
+	ts_ultimo_aggiornamento timestamp DEFAULT now() NOT NULL, -- Timestamp dell’ultimo aggiornamento dell’istanza di allegato.
+	id_utente_ultimo_aggiornamento uuid NULL, -- Utente che ha effettuato l’ultima operazione sull’allegato (upload, sostituzione, validazione).
+	progressivo int4 DEFAULT 1 NOT NULL,
+	CONSTRAINT ops_chk_ist_allegato_fl_ck CHECK ((((fl_obbligatorio)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_presente)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_valido)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))),
+	CONSTRAINT ops_chk_ist_allegato_pk PRIMARY KEY (id),
+	CONSTRAINT ops_chk_ist_allegato_uk UNIQUE (id_chk_ist, id_sezione, id_tipo_documento, progressivo)
+);
+CREATE INDEX ops_chk_ist_allegato_doc_idx ON eplusop.ops_chk_ist_allegato USING btree (id_registro_documenti);
+CREATE INDEX ops_chk_ist_allegato_ist_idx ON eplusop.ops_chk_ist_allegato USING btree (id_chk_ist);
+CREATE INDEX ops_chk_ist_allegato_obbl_idx ON eplusop.ops_chk_ist_allegato USING btree (fl_obbligatorio) WHERE ((fl_obbligatorio)::text = 'YES'::text);
+CREATE INDEX ops_chk_ist_allegato_sezione_idx ON eplusop.ops_chk_ist_allegato USING btree (id_sezione);
+CREATE INDEX ops_chk_ist_allegato_tipo_doc_idx ON eplusop.ops_chk_ist_allegato USING btree (id_tipo_documento);
+COMMENT ON TABLE eplusop.ops_chk_ist_allegato IS 'Istanze operative degli allegati richiesti per una checklist o un emendamento. Le righe sono create preventivamente sulla base dei metadati di sezione e tipo documento; il documento effettivo viene associato successivamente tramite upload. Utilizzata per validazioni di workflow, firma e audit.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.id IS 'Identificativo univoco dell’istanza di allegato.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.id_chk_ist IS 'Riferimento all’istanza di checklist/emendamento a cui l’allegato appartiene.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.id_sezione IS 'Sezione funzionale della checklist/emendamento che richiede l’allegato.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.id_tipo_documento IS 'Tipo documento richiesto, definito nei metadati generici dei documenti (apl_mtd_doc_tipi_documento).';
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.id_registro_documenti IS 'Documento caricato dall’utente. NULL finché il file non viene effettivamente caricato.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.fl_obbligatorio IS 'YES/NO: indica se l’allegato è obbligatorio per la sezione e per il workflow corrente.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.fl_presente IS 'YES/NO: indica se il documento è stato caricato (id_registro_documenti valorizzato).';
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.fl_valido IS 'YES/NO: indica se il documento caricato ha superato i controlli di validità (firma, formato, regole di tipo documento).';
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.ts_creazione IS 'Timestamp di creazione dell’istanza di allegato.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.ts_ultimo_aggiornamento IS 'Timestamp dell’ultimo aggiornamento dell’istanza di allegato.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_allegato.id_utente_ultimo_aggiornamento IS 'Utente che ha effettuato l’ultima operazione sull’allegato (upload, sostituzione, validazione).';
+
+
+-- eplusop.ops_chk_ist_checklist definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_ist_checklist;
+
+CREATE TABLE eplusop.ops_chk_ist_checklist (
+	id_chk_ist uuid NOT NULL, -- Identificativo dell’istanza checklist (1–1 con ops_chk_ist).
+	cd_project_code varchar(50) NOT NULL, -- Project Code AN associato alla checklist. Denormalizzato per query e reporting.
+	cd_entita_riferimento varchar(50) NOT NULL, -- Codice dell’entità applicativa a cui la checklist è associata (es. PROJECT, CONTRACT, REPORT).
+	id_entita_riferimento uuid NOT NULL, -- Identificativo dell’entità applicativa a cui la checklist è associata.
+	dl_entita_riferimento varchar(200) NULL, -- Descrizione denormalizzata dell’entità di riferimento.
+	yr_call int4 NULL,
+	cd_round varchar(3) NULL,
+	cd_settore varchar(3) NULL,
+	cd_ka varchar(5) NULL,
+	fl_completata varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se la checklist è stata completata.
+	ts_completamento timestamp NULL, -- Timestamp di completamento della checklist.
+	id_utente_completamento uuid NULL, -- Utente che ha completato la checklist.
+	nt_note text NULL, -- Note libere associate alla checklist.
+	CONSTRAINT ops_chk_ist_checklist_fl_ck CHECK (((fl_completata)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_chk_ist_checklist_pk PRIMARY KEY (id_chk_ist)
+);
+CREATE INDEX ops_chk_ist_checklist_ambito_idx ON eplusop.ops_chk_ist_checklist USING btree (yr_call, cd_round, cd_settore, cd_ka);
+CREATE INDEX ops_chk_ist_checklist_completata_idx ON eplusop.ops_chk_ist_checklist USING btree (fl_completata);
+CREATE INDEX ops_chk_ist_checklist_entita_idx ON eplusop.ops_chk_ist_checklist USING btree (cd_entita_riferimento, id_entita_riferimento);
+CREATE INDEX ops_chk_ist_checklist_project_code_idx ON eplusop.ops_chk_ist_checklist USING btree (cd_project_code);
+COMMENT ON TABLE eplusop.ops_chk_ist_checklist IS 'Specializzazione di ops_chk_ist per checklist generiche. Supporta associazione a entità esterne, ambiti wildcard (call/round/settore/KA) e stato di completamento. Utilizzabile sia in contesto progetto che trasversale.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_ist_checklist.id_chk_ist IS 'Identificativo dell’istanza checklist (1–1 con ops_chk_ist).';
+COMMENT ON COLUMN eplusop.ops_chk_ist_checklist.cd_project_code IS 'Project Code AN associato alla checklist. Denormalizzato per query e reporting.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_checklist.cd_entita_riferimento IS 'Codice dell’entità applicativa a cui la checklist è associata (es. PROJECT, CONTRACT, REPORT).';
+COMMENT ON COLUMN eplusop.ops_chk_ist_checklist.id_entita_riferimento IS 'Identificativo dell’entità applicativa a cui la checklist è associata.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_checklist.dl_entita_riferimento IS 'Descrizione denormalizzata dell’entità di riferimento.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_checklist.fl_completata IS 'YES/NO: indica se la checklist è stata completata.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_checklist.ts_completamento IS 'Timestamp di completamento della checklist.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_checklist.id_utente_completamento IS 'Utente che ha completato la checklist.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_checklist.nt_note IS 'Note libere associate alla checklist.';
+
+
+-- eplusop.ops_chk_ist_propagazione definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_ist_propagazione;
+
+CREATE TABLE eplusop.ops_chk_ist_propagazione (
+	id uuid DEFAULT gen_random_uuid() NOT NULL, -- Identificativo univoco della propagazione di istanza.
+	id_chk_ist uuid NOT NULL, -- Identificativo dell’istanza ops_chk_ist da cui ha origine la propagazione.
+	cd_project_code_target varchar(50) NOT NULL, -- Project Code del progetto target su cui la variazione/emendamento viene propagata.
+	ts_creazione timestamp DEFAULT now() NOT NULL, -- Timestamp di creazione della propagazione.
+	id_utente uuid NOT NULL, -- Identificativo dell’utente che ha configurato la propagazione.
+	CONSTRAINT ops_chk_ist_propagazione_pk PRIMARY KEY (id),
+	CONSTRAINT ops_chk_ist_propagazione_uk UNIQUE (id_chk_ist, cd_project_code_target)
+);
+CREATE INDEX ops_chk_ist_prop_chk_ist_idx ON eplusop.ops_chk_ist_propagazione USING btree (id_chk_ist);
+CREATE INDEX ops_chk_ist_prop_project_code_idx ON eplusop.ops_chk_ist_propagazione USING btree (cd_project_code_target);
+COMMENT ON TABLE eplusop.ops_chk_ist_propagazione IS 'Propagazioni operative di un’istanza ops_chk_ist verso altri Project Code target. La propagazione è configurata in fase di lavorazione (BOZZA) e applicata prima dell’invio definitivo. Non rappresenta uno storico di dominio.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_ist_propagazione.id IS 'Identificativo univoco della propagazione di istanza.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_propagazione.id_chk_ist IS 'Identificativo dell’istanza ops_chk_ist da cui ha origine la propagazione.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_propagazione.cd_project_code_target IS 'Project Code del progetto target su cui la variazione/emendamento viene propagata.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_propagazione.ts_creazione IS 'Timestamp di creazione della propagazione.';
+COMMENT ON COLUMN eplusop.ops_chk_ist_propagazione.id_utente IS 'Identificativo dell’utente che ha configurato la propagazione.';
+
+
+-- eplusop.ops_chk_ist_stato definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_ist_stato;
+
+CREATE TABLE eplusop.ops_chk_ist_stato (
+	id uuid DEFAULT gen_random_uuid() NOT NULL,
+	id_ist uuid NOT NULL, -- Riferimento all’istanza di checklist/emendamento
+	id_stato uuid NOT NULL, -- Stato assunto (metadato)
+	ts_stato timestamp DEFAULT now() NOT NULL, -- Timestamp di assunzione dello stato
+	id_utente uuid NOT NULL, -- Utente che ha effettuato il cambio di stato
+	id_ruolo uuid NULL, -- Ruolo dell’utente al momento del cambio stato
+	nt_note text NULL, -- Note associate al cambio di stato
+	CONSTRAINT ops_chk_ist_stato_pk PRIMARY KEY (id)
+);
+CREATE INDEX ops_chk_ist_stato_corrente_idx ON eplusop.ops_chk_ist_stato USING btree (id_ist, ts_stato DESC);
+CREATE INDEX ops_chk_ist_stato_stato_idx ON eplusop.ops_chk_ist_stato USING btree (id_stato);
+CREATE INDEX ops_chk_ist_stato_utente_idx ON eplusop.ops_chk_ist_stato USING btree (id_utente);
+COMMENT ON TABLE eplusop.ops_chk_ist_stato IS 'Storico degli stati assunti da una istanza di checklist/emendamento. Ogni cambio di stato genera una nuova riga.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_ist_stato.id_ist IS 'Riferimento all’istanza di checklist/emendamento';
+COMMENT ON COLUMN eplusop.ops_chk_ist_stato.id_stato IS 'Stato assunto (metadato)';
+COMMENT ON COLUMN eplusop.ops_chk_ist_stato.ts_stato IS 'Timestamp di assunzione dello stato';
+COMMENT ON COLUMN eplusop.ops_chk_ist_stato.id_utente IS 'Utente che ha effettuato il cambio di stato';
+COMMENT ON COLUMN eplusop.ops_chk_ist_stato.id_ruolo IS 'Ruolo dell’utente al momento del cambio stato';
+COMMENT ON COLUMN eplusop.ops_chk_ist_stato.nt_note IS 'Note associate al cambio di stato';
+
+
+-- eplusop.ops_chk_ist_valore definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_ist_valore;
+
+CREATE TABLE eplusop.ops_chk_ist_valore (
+	id uuid DEFAULT gen_random_uuid() NOT NULL,
+	id_ist uuid NOT NULL, -- FK verso ops_chk_ist: istanza a cui appartiene il valore
+	id_campo uuid NULL, -- FK verso ops_chk_mtd_campo: definizione del campo (mutualmente esclusivo con id_checklist_item)
+	id_checklist_item uuid NULL, -- FK verso ops_chk_mtd_checklist_item: definizione del check (mutualmente esclusivo con id_campo)
+	vl_valore_iniziale text NULL, -- Valore iniziale del campo/check al momento della creazione dell’istanza
+	vl_valore text NULL, -- Valore corrente del campo o esito del check
+	ts_aggiornamento timestamp DEFAULT now() NOT NULL, -- Timestamp ultimo aggiornamento del valore
+	id_utente_aggiornamento uuid NOT NULL, -- Utente che ha effettuato l’ultimo aggiornamento del valore
+	esito_an varchar(20) NULL,
+	note_an varchar(500) NULL,
+	nr_indice_sezione int4 DEFAULT 0 NOT NULL,
+	CONSTRAINT chk_esito_an CHECK (((esito_an)::text = ANY (ARRAY[('CONFERMATA'::character varying)::text, ('PRESA_VISIONE'::character varying)::text, ('RIFIUTATA'::character varying)::text]))),
+	CONSTRAINT chk_ist_valore_xor CHECK ((((id_campo IS NOT NULL) AND (id_checklist_item IS NULL)) OR ((id_campo IS NULL) AND (id_checklist_item IS NOT NULL)))),
+	CONSTRAINT ops_chk_ist_valore_pkey PRIMARY KEY (id),
+	CONSTRAINT ops_chk_ist_valore_un_campo_idx UNIQUE (id_ist, id_campo, nr_indice_sezione),
+	CONSTRAINT ops_chk_ist_valore_un_check_idx UNIQUE (id_ist, id_checklist_item, nr_indice_sezione)
+);
+CREATE INDEX idx_chk_valore_check_lookup ON eplusop.ops_chk_ist_valore USING btree (id_ist, id_checklist_item, nr_indice_sezione);
+CREATE INDEX idx_chk_valore_lookup ON eplusop.ops_chk_ist_valore USING btree (id_ist, id_campo, nr_indice_sezione);
+COMMENT ON TABLE eplusop.ops_chk_ist_valore IS 'Valori runtime associati a un’istanza di checklist/emendamento. Può contenere valore di campo o esito di checklist item.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_ist_valore.id_ist IS 'FK verso ops_chk_ist: istanza a cui appartiene il valore';
+COMMENT ON COLUMN eplusop.ops_chk_ist_valore.id_campo IS 'FK verso ops_chk_mtd_campo: definizione del campo (mutualmente esclusivo con id_checklist_item)';
+COMMENT ON COLUMN eplusop.ops_chk_ist_valore.id_checklist_item IS 'FK verso ops_chk_mtd_checklist_item: definizione del check (mutualmente esclusivo con id_campo)';
+COMMENT ON COLUMN eplusop.ops_chk_ist_valore.vl_valore_iniziale IS 'Valore iniziale del campo/check al momento della creazione dell’istanza';
+COMMENT ON COLUMN eplusop.ops_chk_ist_valore.vl_valore IS 'Valore corrente del campo o esito del check';
+COMMENT ON COLUMN eplusop.ops_chk_ist_valore.ts_aggiornamento IS 'Timestamp ultimo aggiornamento del valore';
+COMMENT ON COLUMN eplusop.ops_chk_ist_valore.id_utente_aggiornamento IS 'Utente che ha effettuato l’ultimo aggiornamento del valore';
+
+
+-- eplusop.ops_chk_mtd_campo definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_mtd_campo;
+
+CREATE TABLE eplusop.ops_chk_mtd_campo (
+	id uuid DEFAULT gen_random_uuid() NOT NULL, -- Identificativo univoco del campo metadato
+	id_sezione uuid NOT NULL, -- Sezione di appartenenza
+	cd_campo varchar(50) NOT NULL, -- Codice logico del campo (univoco nella sezione)
+	dl_label varchar(255) NOT NULL,
+	dl_print_label varchar(2000) NULL,
+	tp_dato varchar(20) NOT NULL, -- Tipo dato del campo: TEXT, BOOLEAN, DATE, NUMBER, DECIMAL, SELECT_QUERY
+	fl_obbligatorio varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: campo obbligatorio
+	nr_ordine int4 NOT NULL, -- Ordine di visualizzazione nella sezione
+	ds_query_sql text NULL, -- Query SQL per popolare valori selezionabili (SELECT_QUERY)
+	ds_value_query_sql text NULL, -- Query SQL per recuperare valore iniziale del campo
+	vl_default text NULL, -- Valore di default del campo
+	vl_regex varchar(500) NULL, -- Espressione regolare per validazione
+	ds_error_message varchar(255) NULL, -- Messaggio di errore in caso di validazione fallita
+	fl_attivo varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- YES/NO: campo attivo
+	dt_inizio_validita timestamp DEFAULT now() NOT NULL, -- Data inizio validità del campo
+	dt_fine_validita timestamp NULL, -- Data fine validità del campo
+	fl_richiesta_integrazione varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- Flag richiesta di integrazione (YES/NO)
+	id_richiesta_integrazione uuid NULL, -- Riferimento alla tipologia di richiesta di integrazione (ops_pic_cfg_tipo_richieste)
+	fl_da_confermare varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se il campo deve essere confermato esplicitamente
+	fl_da_visualizzare varchar(3) DEFAULT 'YES'::character varying NOT NULL,
+	fl_multiriga varchar(3) DEFAULT 'NO'::character varying NOT NULL,
+	nr_max_caratteri int4 NULL,
+	CONSTRAINT ops_chk_mtd_campo_fl_attivo_ck CHECK (((fl_attivo)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_campo_fl_da_conf_ck CHECK (((fl_da_confermare)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_campo_fl_da_vis_ck CHECK (((fl_da_visualizzare)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_campo_fl_multiriga_ck CHECK (((fl_multiriga)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_campo_fl_obbl_ck CHECK (((fl_obbligatorio)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_campo_fl_rich_int_ck CHECK (((fl_richiesta_integrazione)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_campo_max_car_ck CHECK (((nr_max_caratteri IS NULL) OR (nr_max_caratteri > 0))),
+	CONSTRAINT ops_chk_mtd_campo_pk PRIMARY KEY (id),
+	CONSTRAINT ops_chk_mtd_campo_tp_dato_ck CHECK (((tp_dato)::text = ANY (ARRAY[('TEXT'::character varying)::text, ('BOOLEAN'::character varying)::text, ('DATE'::character varying)::text, ('NUMBER'::character varying)::text, ('DECIMAL'::character varying)::text, ('SELECT_QUERY'::character varying)::text, ('HIDDEN_TEXT'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_campo_uk UNIQUE (id_sezione, cd_campo),
+	CONSTRAINT ops_chk_mtd_campo_validita_ck CHECK (((dt_fine_validita IS NULL) OR (dt_fine_validita >= dt_inizio_validita)))
+);
+CREATE INDEX ops_chk_mtd_campo_attivo_idx ON eplusop.ops_chk_mtd_campo USING btree (fl_attivo);
+CREATE INDEX ops_chk_mtd_campo_obbl_idx ON eplusop.ops_chk_mtd_campo USING btree (fl_obbligatorio);
+CREATE INDEX ops_chk_mtd_campo_ordine_idx ON eplusop.ops_chk_mtd_campo USING btree (id_sezione, nr_ordine);
+CREATE INDEX ops_chk_mtd_campo_rich_int_idx ON eplusop.ops_chk_mtd_campo USING btree (id_richiesta_integrazione);
+CREATE INDEX ops_chk_mtd_campo_sezione_idx ON eplusop.ops_chk_mtd_campo USING btree (id_sezione);
+COMMENT ON TABLE eplusop.ops_chk_mtd_campo IS 'Metadati dei campi associati alle sezioni di checklist/emendamento. Unifica campi e checklist item.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.id IS 'Identificativo univoco del campo metadato';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.id_sezione IS 'Sezione di appartenenza';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.cd_campo IS 'Codice logico del campo (univoco nella sezione)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.tp_dato IS 'Tipo dato del campo: TEXT, BOOLEAN, DATE, NUMBER, DECIMAL, SELECT_QUERY';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.fl_obbligatorio IS 'YES/NO: campo obbligatorio';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.nr_ordine IS 'Ordine di visualizzazione nella sezione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.ds_query_sql IS 'Query SQL per popolare valori selezionabili (SELECT_QUERY)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.ds_value_query_sql IS 'Query SQL per recuperare valore iniziale del campo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.vl_default IS 'Valore di default del campo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.vl_regex IS 'Espressione regolare per validazione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.ds_error_message IS 'Messaggio di errore in caso di validazione fallita';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.fl_attivo IS 'YES/NO: campo attivo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.dt_inizio_validita IS 'Data inizio validità del campo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.dt_fine_validita IS 'Data fine validità del campo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.fl_richiesta_integrazione IS 'Flag richiesta di integrazione (YES/NO)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.id_richiesta_integrazione IS 'Riferimento alla tipologia di richiesta di integrazione (ops_pic_cfg_tipo_richieste)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo.fl_da_confermare IS 'YES/NO: indica se il campo deve essere confermato esplicitamente';
+
+
+-- eplusop.ops_chk_mtd_campo_calcolo definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_mtd_campo_calcolo;
+
+CREATE TABLE eplusop.ops_chk_mtd_campo_calcolo (
+	id uuid DEFAULT gen_random_uuid() NOT NULL, -- Identificativo univoco del calcolo
+	id_campo_calcolato uuid NOT NULL, -- ID del campo target su cui applicare il calcolo (es. EME_RV_MAP_CDIA_MESI)
+	cd_campo_trigger varchar(50) NOT NULL, -- Codice del campo che triggera il calcolo quando viene modificato (es. EME_RV_MAP_CDIA_DATA_INIZIO)
+	tp_calcolo varchar(20) NOT NULL, -- Tipo di calcolo: SQL_QUERY (query SQL con placeholder) o JAVA_FORMULA (formula Java predefinita)
+	ds_calcolo_sql text NULL, -- Query SQL per il calcolo, supporta placeholder come :projectCode, :nuovaDataInizio, ecc.
+	cd_formula varchar(100) NULL, -- Codice della formula Java da eseguire (se tp_calcolo = JAVA_FORMULA)
+	nr_priorita int4 DEFAULT 1 NOT NULL, -- Priorità di esecuzione del calcolo (minore = prima esecuzione)
+	dt_inizio_validita timestamp NOT NULL, -- Data di inizio validità della configurazione
+	dt_fine_validita timestamp NULL, -- Data di fine validità della configurazione (null = sempre valida)
+	CONSTRAINT ops_chk_mtd_campo_calcolo_pkey PRIMARY KEY (id)
+);
+COMMENT ON TABLE eplusop.ops_chk_mtd_campo_calcolo IS 'Configurazione dei calcoli automatici per i campi delle variazioni';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_calcolo.id IS 'Identificativo univoco del calcolo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_calcolo.id_campo_calcolato IS 'ID del campo target su cui applicare il calcolo (es. EME_RV_MAP_CDIA_MESI)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_calcolo.cd_campo_trigger IS 'Codice del campo che triggera il calcolo quando viene modificato (es. EME_RV_MAP_CDIA_DATA_INIZIO)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_calcolo.tp_calcolo IS 'Tipo di calcolo: SQL_QUERY (query SQL con placeholder) o JAVA_FORMULA (formula Java predefinita)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_calcolo.ds_calcolo_sql IS 'Query SQL per il calcolo, supporta placeholder come :projectCode, :nuovaDataInizio, ecc.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_calcolo.cd_formula IS 'Codice della formula Java da eseguire (se tp_calcolo = JAVA_FORMULA)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_calcolo.nr_priorita IS 'Priorità di esecuzione del calcolo (minore = prima esecuzione)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_calcolo.dt_inizio_validita IS 'Data di inizio validità della configurazione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_calcolo.dt_fine_validita IS 'Data di fine validità della configurazione (null = sempre valida)';
+
+
+-- eplusop.ops_chk_mtd_campo_rule definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_mtd_campo_rule;
+
+CREATE TABLE eplusop.ops_chk_mtd_campo_rule (
+	id uuid DEFAULT gen_random_uuid() NOT NULL, -- Identificativo univoco della regola
+	id_campo uuid NULL, -- Campo target a cui si applica la regola
+	cd_campo_condizione varchar(50) NULL, -- Codice del campo che funge da condizione
+	vl_condizione varchar(255) NOT NULL, -- Valore che attiva la regola (match testuale)
+	tp_dato_risultante varchar(20) NOT NULL, -- Tipo dato risultante del campo quando la regola è attiva
+	ds_query_sql_risultante text NULL, -- Query SQL alternativa per popolare i valori del campo
+	fl_obbligatorio_risultante varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: obbligatorietà del campo quando la regola è attiva
+	nr_priorita int4 NOT NULL, -- Priorità di applicazione della regola (valore più basso = precedenza)
+	dt_inizio_validita timestamp DEFAULT now() NOT NULL, -- Data di inizio validità della regola
+	dt_fine_validita timestamp NULL, -- Data di fine validità della regola
+	id_sezione uuid NULL, -- Sezione a cui si applica la regola (NULL se la regola è a livello campo). Usato per regole cross-campo che coinvolgono più campi della stessa sezione.
+	CONSTRAINT ops_chk_mtd_campo_rule_fl_obbl_ck CHECK (((fl_obbligatorio_risultante)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_chk_mtd_campo_rule_pk PRIMARY KEY (id),
+	CONSTRAINT ops_chk_mtd_campo_rule_tp_dato_ck CHECK (((tp_dato_risultante)::text = ANY ((ARRAY['TEXT'::character varying, 'BOOLEAN'::character varying, 'DATE'::character varying, 'NUMBER'::character varying, 'DECIMAL'::character varying, 'HIDDEN_TEXT'::character varying, 'SELECT_QUERY'::character varying])::text[]))),
+	CONSTRAINT ops_chk_mtd_campo_rule_validita_ck CHECK (((dt_fine_validita IS NULL) OR (dt_fine_validita >= dt_inizio_validita)))
+);
+CREATE INDEX idx_campo_rule_sezione ON eplusop.ops_chk_mtd_campo_rule USING btree (id_sezione);
+CREATE INDEX ops_chk_mtd_campo_rule_campo_idx ON eplusop.ops_chk_mtd_campo_rule USING btree (id_campo);
+CREATE INDEX ops_chk_mtd_campo_rule_priorita_idx ON eplusop.ops_chk_mtd_campo_rule USING btree (id_campo, nr_priorita);
+COMMENT ON TABLE eplusop.ops_chk_mtd_campo_rule IS 'Regole di abilitazione e trasformazione dinamica dei campi di checklist/emendamento. Permette di modificare tipo dato, obbligatorietà o sorgente valori in base al valore di un altro campo.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.id IS 'Identificativo univoco della regola';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.id_campo IS 'Campo target a cui si applica la regola';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.cd_campo_condizione IS 'Codice del campo che funge da condizione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.vl_condizione IS 'Valore che attiva la regola (match testuale)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.tp_dato_risultante IS 'Tipo dato risultante del campo quando la regola è attiva';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.ds_query_sql_risultante IS 'Query SQL alternativa per popolare i valori del campo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.fl_obbligatorio_risultante IS 'YES/NO: obbligatorietà del campo quando la regola è attiva';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.nr_priorita IS 'Priorità di applicazione della regola (valore più basso = precedenza)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.dt_inizio_validita IS 'Data di inizio validità della regola';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.dt_fine_validita IS 'Data di fine validità della regola';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_campo_rule.id_sezione IS 'Sezione a cui si applica la regola (NULL se la regola è a livello campo). Usato per regole cross-campo che coinvolgono più campi della stessa sezione.';
+
+
+-- eplusop.ops_chk_mtd_sezione definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_mtd_sezione;
+
+CREATE TABLE eplusop.ops_chk_mtd_sezione (
+	id uuid DEFAULT gen_random_uuid() NOT NULL, -- Identificativo univoco della sezione (UUID)
+	id_gruppo uuid NOT NULL, -- Riferimento al gruppo di appartenenza della sezione
+	cd_sezione varchar(50) NOT NULL, -- Codice funzionale univoco della sezione
+	dl_descrizione varchar(200) NOT NULL, -- Descrizione leggibile della sezione
+	nr_ordine int4 NOT NULL, -- Ordine visualizzazione
+	fl_attiva varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- YES/NO: indica se la sezione è attiva
+	fl_minor_change varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se la sezione rappresenta una minor change
+	fl_richiede_emendamento varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- YES/NO: indica se la sezione richiede emendamento formale
+	nt_note text NULL, -- Note descrittive o operative sulla sezione
+	dt_inizio_validita timestamp DEFAULT now() NOT NULL, -- Data di inizio validità della sezione
+	dt_fine_validita timestamp NULL, -- Data di fine validità della sezione
+	ts_disabilitazione timestamp NULL, -- Timestamp di disabilitazione logica
+	fl_duplicabile varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se la sezione è duplicabile
+	id_tipo uuid NULL, -- Tipo associato (FK ops_chk_mtd_tipo)
+	fl_abilita_reject varchar(3) DEFAULT 'NO'::character varying NOT NULL,
+	CONSTRAINT ops_chk_mtd_sezione_cd_uk UNIQUE (cd_sezione),
+	CONSTRAINT ops_chk_mtd_sezione_fl_abilita_reject_check CHECK (((fl_abilita_reject)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_chk_mtd_sezione_fl_attiva_ck CHECK (((fl_attiva)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_sezione_fl_dup_ck CHECK (((fl_duplicabile)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_sezione_fl_em_ck CHECK (((fl_richiede_emendamento)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_sezione_fl_minor_ck CHECK (((fl_minor_change)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_sezione_pk PRIMARY KEY (id),
+	CONSTRAINT ops_chk_mtd_sezione_validita_ck CHECK (((dt_fine_validita IS NULL) OR (dt_fine_validita >= dt_inizio_validita)))
+);
+CREATE INDEX ops_chk_mtd_sezione_attive_ord_idx ON eplusop.ops_chk_mtd_sezione USING btree (fl_attiva, nr_ordine);
+CREATE INDEX ops_chk_mtd_sezione_fl_attiva_idx ON eplusop.ops_chk_mtd_sezione USING btree (fl_attiva);
+CREATE INDEX ops_chk_mtd_sezione_fl_minor_change_idx ON eplusop.ops_chk_mtd_sezione USING btree (fl_minor_change);
+CREATE INDEX ops_chk_mtd_sezione_gruppo_idx ON eplusop.ops_chk_mtd_sezione USING btree (id_gruppo);
+COMMENT ON TABLE eplusop.ops_chk_mtd_sezione IS 'Definisce le sezioni (variazioni) appartenenti a un gruppo di checklist/emendamento. Ogni sezione governa campi, allegati e regole di istruttoria.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.id IS 'Identificativo univoco della sezione (UUID)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.id_gruppo IS 'Riferimento al gruppo di appartenenza della sezione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.cd_sezione IS 'Codice funzionale univoco della sezione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.dl_descrizione IS 'Descrizione leggibile della sezione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.nr_ordine IS 'Ordine visualizzazione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.fl_attiva IS 'YES/NO: indica se la sezione è attiva';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.fl_minor_change IS 'YES/NO: indica se la sezione rappresenta una minor change';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.fl_richiede_emendamento IS 'YES/NO: indica se la sezione richiede emendamento formale';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.nt_note IS 'Note descrittive o operative sulla sezione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.dt_inizio_validita IS 'Data di inizio validità della sezione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.dt_fine_validita IS 'Data di fine validità della sezione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.ts_disabilitazione IS 'Timestamp di disabilitazione logica';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.fl_duplicabile IS 'YES/NO: indica se la sezione è duplicabile';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione.id_tipo IS 'Tipo associato (FK ops_chk_mtd_tipo)';
+
+
+-- eplusop.ops_chk_mtd_sezione_allegato definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_mtd_sezione_allegato;
+
+CREATE TABLE eplusop.ops_chk_mtd_sezione_allegato (
+	id uuid DEFAULT gen_random_uuid() NOT NULL, -- Identificativo univoco del metadato di allegato di sezione.
+	id_sezione uuid NOT NULL, -- Riferimento alla sezione (variazione/checklist) a cui l’allegato è associato.
+	id_tipo_documento uuid NOT NULL, -- Tipo documento richiesto, definito nei metadati generici dei documenti di progetto.
+	fl_obbligatorio varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- YES/NO: indica se l’allegato è obbligatorio per la sezione. La mancanza blocca il completamento o le transizioni di stato.
+	fl_richiede_firma varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se il documento deve essere firmato digitalmente per essere considerato valido.
+	fl_sostituibile varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- YES/NO: indica se il documento può essere sostituito dopo il primo upload.
+	nr_ordine int4 NOT NULL, -- Ordine di visualizzazione dell’allegato all’interno della sezione.
+	nt_note text NULL, -- Note descrittive o operative sull’allegato, utilizzabili dal frontend o dall’istruttoria.
+	dt_inizio_validita timestamp DEFAULT now() NOT NULL, -- Data di inizio validità della richiesta di allegato.
+	dt_fine_validita timestamp NULL, -- Data di fine validità della richiesta di allegato.
+	CONSTRAINT ops_chk_mtd_sez_all_fl_ck CHECK ((((fl_obbligatorio)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_richiede_firma)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_sostituibile)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))),
+	CONSTRAINT ops_chk_mtd_sez_all_pk PRIMARY KEY (id),
+	CONSTRAINT ops_chk_mtd_sez_all_uk UNIQUE (id_sezione, id_tipo_documento),
+	CONSTRAINT ops_chk_mtd_sez_all_validita_ck CHECK (((dt_fine_validita IS NULL) OR (dt_fine_validita >= dt_inizio_validita)))
+);
+CREATE INDEX ops_chk_mtd_sez_all_obbl_idx ON eplusop.ops_chk_mtd_sezione_allegato USING btree (fl_obbligatorio) WHERE ((fl_obbligatorio)::text = 'YES'::text);
+CREATE INDEX ops_chk_mtd_sez_all_sezione_idx ON eplusop.ops_chk_mtd_sezione_allegato USING btree (id_sezione);
+CREATE INDEX ops_chk_mtd_sez_all_tipo_doc_idx ON eplusop.ops_chk_mtd_sezione_allegato USING btree (id_tipo_documento);
+CREATE INDEX ops_chk_mtd_sez_all_validi_idx ON eplusop.ops_chk_mtd_sezione_allegato USING btree (dt_inizio_validita, dt_fine_validita);
+COMMENT ON TABLE eplusop.ops_chk_mtd_sezione_allegato IS 'Metadati degli allegati richiesti per una sezione di checklist/emendamento. Definisce quali tipi documento sono attesi, se obbligatori, se richiedono firma e il loro ordine di presentazione. Utilizzata per la generazione preventiva delle istanze di allegato a runtime.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione_allegato.id IS 'Identificativo univoco del metadato di allegato di sezione.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione_allegato.id_sezione IS 'Riferimento alla sezione (variazione/checklist) a cui l’allegato è associato.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione_allegato.id_tipo_documento IS 'Tipo documento richiesto, definito nei metadati generici dei documenti di progetto.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione_allegato.fl_obbligatorio IS 'YES/NO: indica se l’allegato è obbligatorio per la sezione. La mancanza blocca il completamento o le transizioni di stato.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione_allegato.fl_richiede_firma IS 'YES/NO: indica se il documento deve essere firmato digitalmente per essere considerato valido.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione_allegato.fl_sostituibile IS 'YES/NO: indica se il documento può essere sostituito dopo il primo upload.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione_allegato.nr_ordine IS 'Ordine di visualizzazione dell’allegato all’interno della sezione.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione_allegato.nt_note IS 'Note descrittive o operative sull’allegato, utilizzabili dal frontend o dall’istruttoria.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione_allegato.dt_inizio_validita IS 'Data di inizio validità della richiesta di allegato.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_sezione_allegato.dt_fine_validita IS 'Data di fine validità della richiesta di allegato.';
+
+
+-- eplusop.ops_chk_mtd_tipo definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_mtd_tipo;
+
+CREATE TABLE eplusop.ops_chk_mtd_tipo (
+	id uuid NOT NULL,
+	cd_tipo varchar(50) NOT NULL, -- Codice tecnico univoco del tipo
+	dl_descrizione varchar(200) NOT NULL, -- Descrizione leggibile del tipo
+	tp_tipo varchar(30) NOT NULL, -- Tipo logico della struttura: EMENDAMENTO, CHECKLIST
+	fl_richiede_allegati_destinatario varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- Indica se sono richiesti allegati dal destinatario
+	fl_richiede_protocollo varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- Indica se è richiesta protocollazione
+	fl_minor_change varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- Indica se la variazione è minor change
+	fl_richiede_emendamento varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- Valido solo per tp_tipo = EMENDAMENTO
+	tp_invio_tipo_mail varchar(50) NULL, -- Tipo invio mail (PEC/PEO/NESSUNA)
+	id_tipo_doc_principale uuid NULL, -- Tipo documento principale associato al tipo (es. documento base richiesto per checklist/emendamento).
+	id_oggetto uuid NULL,
+	id_route uuid NULL,
+	nr_ordine_visualizzazione int4 NULL, -- Ordine di visualizzazione FE
+	fl_disabilitato varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- Flag di disabilitazione
+	ts_disabilitato timestamp NULL, -- Timestamp di disabilitazione
+	task_name varchar(50) NULL,
+	CONSTRAINT ops_chk_mtd_tipo_cd_uk UNIQUE (cd_tipo),
+	CONSTRAINT ops_chk_mtd_tipo_emendamento_ck CHECK ((((tp_tipo)::text = 'EMENDAMENTO'::text) OR ((fl_richiede_emendamento)::text = 'NO'::text))),
+	CONSTRAINT ops_chk_mtd_tipo_fl_ck CHECK ((((fl_richiede_allegati_destinatario)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text])) AND ((fl_richiede_protocollo)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text])) AND ((fl_minor_change)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text])) AND ((fl_richiede_emendamento)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text])) AND ((fl_disabilitato)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text])))),
+	CONSTRAINT ops_chk_mtd_tipo_mail_ck CHECK (((tp_invio_tipo_mail IS NULL) OR ((tp_invio_tipo_mail)::text = ANY (ARRAY[('PEC'::character varying)::text, ('PEO'::character varying)::text, ('NESSUNA'::character varying)::text])))),
+	CONSTRAINT ops_chk_mtd_tipo_pk PRIMARY KEY (id),
+	CONSTRAINT ops_chk_mtd_tipo_tp_ck CHECK (((tp_tipo)::text = ANY (ARRAY[('EMENDAMENTO'::character varying)::text, ('CHECKLIST'::character varying)::text, ('RIP'::character varying)::text])))
+);
+CREATE INDEX ops_chk_tipo_tipo_doc_principale_idx ON eplusop.ops_chk_mtd_tipo USING btree (id_tipo_doc_principale);
+COMMENT ON TABLE eplusop.ops_chk_mtd_tipo IS 'Definisce il tipo di struttura dinamica (emendamento, checklist), con attributi comuni e specifici per dominio.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.cd_tipo IS 'Codice tecnico univoco del tipo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.dl_descrizione IS 'Descrizione leggibile del tipo';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.tp_tipo IS 'Tipo logico della struttura: EMENDAMENTO, CHECKLIST';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.fl_richiede_allegati_destinatario IS 'Indica se sono richiesti allegati dal destinatario';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.fl_richiede_protocollo IS 'Indica se è richiesta protocollazione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.fl_minor_change IS 'Indica se la variazione è minor change';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.fl_richiede_emendamento IS 'Valido solo per tp_tipo = EMENDAMENTO';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.tp_invio_tipo_mail IS 'Tipo invio mail (PEC/PEO/NESSUNA)';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.id_tipo_doc_principale IS 'Tipo documento principale associato al tipo (es. documento base richiesto per checklist/emendamento).';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.nr_ordine_visualizzazione IS 'Ordine di visualizzazione FE';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.fl_disabilitato IS 'Flag di disabilitazione';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_tipo.ts_disabilitato IS 'Timestamp di disabilitazione';
+
+
+-- eplusop.ops_chk_mtd_workflow definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_chk_mtd_workflow;
+
+CREATE TABLE eplusop.ops_chk_mtd_workflow (
+	id uuid DEFAULT gen_random_uuid() NOT NULL, -- Identificativo univoco della transizione di workflow.
+	id_tipo uuid NOT NULL, -- Tipo di struttura a cui la transizione si applica (FK ops_chk_mtd_tipo: EMENDAMENTO, CHECKLIST).
+	id_stato_from uuid NOT NULL, -- Stato di partenza della transizione (FK ops_chk_mtd_stato).
+	id_stato_to uuid NOT NULL, -- Stato di arrivo della transizione (FK ops_chk_mtd_stato).
+	fl_richiede_checklist varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se la transizione è consentita solo in presenza di checklist esistente e completata.
+	fl_richiede_firma varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se la transizione richiede la formalizzazione e firma dell’atto associato.
+	id_ruolo uuid NULL, -- Ruolo autorizzato a eseguire la transizione. Se NULL, la transizione è valida per tutti i ruoli ammessi dal contesto applicativo.
+	nr_priorita int4 DEFAULT 1 NOT NULL, -- Priorità di applicazione della transizione in caso di più regole valide (valore più basso = maggiore priorità).
+	fl_attiva varchar(3) DEFAULT 'YES'::character varying NOT NULL, -- YES/NO: indica se la transizione è attualmente attiva e utilizzabile dal motore di workflow.
+	dt_inizio_validita timestamp DEFAULT now() NOT NULL, -- Data di inizio validità della regola di transizione.
+	dt_fine_validita timestamp NULL, -- Data di fine validità della regola di transizione.
+	CONSTRAINT ops_chk_mtd_workflow_fl_ck CHECK ((((fl_richiede_checklist)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_richiede_firma)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_attiva)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))),
+	CONSTRAINT ops_chk_mtd_workflow_pk PRIMARY KEY (id),
+	CONSTRAINT ops_chk_mtd_workflow_validita_ck CHECK (((dt_fine_validita IS NULL) OR (dt_fine_validita >= dt_inizio_validita)))
+);
+CREATE INDEX ops_chk_mtd_workflow_attive_idx ON eplusop.ops_chk_mtd_workflow USING btree (fl_attiva) WHERE ((fl_attiva)::text = 'YES'::text);
+CREATE INDEX ops_chk_mtd_workflow_from_to_idx ON eplusop.ops_chk_mtd_workflow USING btree (id_stato_from, id_stato_to);
+CREATE INDEX ops_chk_mtd_workflow_ruolo_idx ON eplusop.ops_chk_mtd_workflow USING btree (id_ruolo);
+CREATE INDEX ops_chk_mtd_workflow_tipo_idx ON eplusop.ops_chk_mtd_workflow USING btree (id_tipo);
+COMMENT ON TABLE eplusop.ops_chk_mtd_workflow IS 'Definisce le transizioni configurabili tra stati per emendamenti, checklist. Ogni riga rappresenta una transizione ammessa con vincoli su checklist, firma e ruolo.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.id IS 'Identificativo univoco della transizione di workflow.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.id_tipo IS 'Tipo di struttura a cui la transizione si applica (FK ops_chk_mtd_tipo: EMENDAMENTO, CHECKLIST).';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.id_stato_from IS 'Stato di partenza della transizione (FK ops_chk_mtd_stato).';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.id_stato_to IS 'Stato di arrivo della transizione (FK ops_chk_mtd_stato).';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.fl_richiede_checklist IS 'YES/NO: indica se la transizione è consentita solo in presenza di checklist esistente e completata.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.fl_richiede_firma IS 'YES/NO: indica se la transizione richiede la formalizzazione e firma dell’atto associato.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.id_ruolo IS 'Ruolo autorizzato a eseguire la transizione. Se NULL, la transizione è valida per tutti i ruoli ammessi dal contesto applicativo.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.nr_priorita IS 'Priorità di applicazione della transizione in caso di più regole valide (valore più basso = maggiore priorità).';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.fl_attiva IS 'YES/NO: indica se la transizione è attualmente attiva e utilizzabile dal motore di workflow.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.dt_inizio_validita IS 'Data di inizio validità della regola di transizione.';
+COMMENT ON COLUMN eplusop.ops_chk_mtd_workflow.dt_fine_validita IS 'Data di fine validità della regola di transizione.';
+
+
+-- eplusop.ops_prg_eme_emendamento definition
+
+-- Drop table
+
+-- DROP TABLE eplusop.ops_prg_eme_emendamento;
+
+CREATE TABLE eplusop.ops_prg_eme_emendamento (
+	id_chk_ist uuid NOT NULL, -- Identificativo dell’istanza di emendamento. Coincide con la PK di ops_chk_ist (relazione 1–1).
+	yr_anno_emendamento int4 NULL, -- Anno di riferimento dell’emendamento, utilizzato per la numerazione progressiva.
+	pg_progressivo_anno_emendamento int4 NULL, -- Numero progressivo dell’emendamento all’interno dell’anno.
+	ts_data_richiesta timestamp NOT NULL, -- Timestamp di invio della richiesta di emendamento da parte del beneficiario.
+	id_utente_richiesta uuid NOT NULL, -- Utente che ha inviato la richiesta di emendamento (beneficiario).
+	id_ruolo_utente_richiesta uuid NOT NULL, -- Ruolo dell’utente che ha inviato la richiesta di emendamento.
+	nt_note_richiesta text NULL, -- Note opzionali inserite dall’utente al momento dell’invio della richiesta.
+	id_tipo_emendamento uuid NOT NULL, -- Tipo di emendamento applicato (FK ops_chk_mtd_tipo, solo tp_tipo = EMENDAMENTO).
+	id_programma_eu uuid NOT NULL, -- Programma europeo di riferimento dell’emendamento.
+	cd_project_code varchar(50) NOT NULL, -- Project Code AN associato all’emendamento. Ridondato rispetto a ops_chk_ist per ottimizzare query e reporting.
+	id_record uuid NULL, -- Riferimento opzionale a un record esterno o dominio applicativo collegato all’emendamento.
+	id_comunicazione uuid NULL, -- Riferimento alla comunicazione associata alla richiesta di emendamento.
+	va_numero_protocollo varchar NULL, -- Numero di protocollo assegnato all’emendamento, se protocollato.
+	ts_data_protocollo timestamp NULL, -- Timestamp di protocollazione dell’emendamento.
+	tp_invio_tipo_mail varchar(20) NOT NULL, -- Tipo di invio della comunicazione di emendamento (PEC, PEO, NESSUNA).
+	dl_indirizzi_mail_destinatari varchar(500) NULL, -- Elenco degli indirizzi email destinatari dell’invio, separati da virgola.
+	id_utente_in_carico uuid NULL, -- Utente dell’amministrazione che ha preso in carico l’emendamento.
+	ts_presa_in_carico timestamp NULL, -- Timestamp di presa in carico dell’emendamento.
+	fl_has_emendamenti_relati varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se esistono altri emendamenti collegati alla presente richiesta.
+	fl_richiede_allegati_destinatario varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se sono richiesti allegati ai destinatari dell’emendamento.
+	id_decreto uuid NULL,
+	fl_interim_variazione_budget varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se esistono variazioni di budget associate alle KA121 Interim
+	CONSTRAINT ops_prg_eme_emendamento_all_dest_ck CHECK (((fl_richiede_allegati_destinatario)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_prg_eme_emendamento_interim_budget_ck CHECK (((fl_interim_variazione_budget)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_prg_eme_emendamento_mail_ck CHECK (((tp_invio_tipo_mail)::text = ANY (ARRAY[('PEC'::character varying)::text, ('PEO'::character varying)::text, ('NESSUNA'::character varying)::text]))),
+	CONSTRAINT ops_prg_eme_emendamento_pk PRIMARY KEY (id_chk_ist),
+	CONSTRAINT ops_prg_eme_emendamento_relati_ck CHECK (((fl_has_emendamenti_relati)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text])))
+);
+CREATE INDEX ix_eme_progressivo_lookup ON eplusop.ops_prg_eme_emendamento USING btree (yr_anno_emendamento, pg_progressivo_anno_emendamento);
+CREATE INDEX ops_prg_eme_emendamento_anno_idx ON eplusop.ops_prg_eme_emendamento USING btree (yr_anno_emendamento);
+CREATE INDEX ops_prg_eme_emendamento_project_code_idx ON eplusop.ops_prg_eme_emendamento USING btree (cd_project_code);
+CREATE INDEX ops_prg_eme_emendamento_protocollo_idx ON eplusop.ops_prg_eme_emendamento USING btree (va_numero_protocollo);
+CREATE INDEX ops_prg_eme_emendamento_tipo_idx ON eplusop.ops_prg_eme_emendamento USING btree (id_tipo_emendamento);
+CREATE INDEX ops_prg_eme_emendamento_usr_carico_idx ON eplusop.ops_prg_eme_emendamento USING btree (id_utente_in_carico);
+CREATE UNIQUE INDEX ux_eme_progressivo_annuale ON eplusop.ops_prg_eme_emendamento USING btree (yr_anno_emendamento, cd_project_code, pg_progressivo_anno_emendamento) WHERE (pg_progressivo_anno_emendamento IS NOT NULL);
+COMMENT ON TABLE eplusop.ops_prg_eme_emendamento IS 'Specializzazione di ops_chk_ist per il dominio emendamento. Contiene i dati specifici della richiesta di emendamento (numerazione, invio, protocollazione, presa in carico), separati dal lifecycle generico e dalla gestione degli stati.';
+
+-- Column comments
+
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.id_chk_ist IS 'Identificativo dell’istanza di emendamento. Coincide con la PK di ops_chk_ist (relazione 1–1).';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.yr_anno_emendamento IS 'Anno di riferimento dell’emendamento, utilizzato per la numerazione progressiva.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.pg_progressivo_anno_emendamento IS 'Numero progressivo dell’emendamento all’interno dell’anno.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.ts_data_richiesta IS 'Timestamp di invio della richiesta di emendamento da parte del beneficiario.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.id_utente_richiesta IS 'Utente che ha inviato la richiesta di emendamento (beneficiario).';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.id_ruolo_utente_richiesta IS 'Ruolo dell’utente che ha inviato la richiesta di emendamento.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.nt_note_richiesta IS 'Note opzionali inserite dall’utente al momento dell’invio della richiesta.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.id_tipo_emendamento IS 'Tipo di emendamento applicato (FK ops_chk_mtd_tipo, solo tp_tipo = EMENDAMENTO).';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.id_programma_eu IS 'Programma europeo di riferimento dell’emendamento.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.cd_project_code IS 'Project Code AN associato all’emendamento. Ridondato rispetto a ops_chk_ist per ottimizzare query e reporting.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.id_record IS 'Riferimento opzionale a un record esterno o dominio applicativo collegato all’emendamento.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.id_comunicazione IS 'Riferimento alla comunicazione associata alla richiesta di emendamento.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.va_numero_protocollo IS 'Numero di protocollo assegnato all’emendamento, se protocollato.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.ts_data_protocollo IS 'Timestamp di protocollazione dell’emendamento.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.tp_invio_tipo_mail IS 'Tipo di invio della comunicazione di emendamento (PEC, PEO, NESSUNA).';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.dl_indirizzi_mail_destinatari IS 'Elenco degli indirizzi email destinatari dell’invio, separati da virgola.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.id_utente_in_carico IS 'Utente dell’amministrazione che ha preso in carico l’emendamento.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.ts_presa_in_carico IS 'Timestamp di presa in carico dell’emendamento.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.fl_has_emendamenti_relati IS 'YES/NO: indica se esistono altri emendamenti collegati alla presente richiesta.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.fl_richiede_allegati_destinatario IS 'YES/NO: indica se sono richiesti allegati ai destinatari dell’emendamento.';
+COMMENT ON COLUMN eplusop.ops_prg_eme_emendamento.fl_interim_variazione_budget IS 'YES/NO: indica se esistono variazioni di budget associate alle KA121 Interim';
+
+
+-- eplusop.ops_chk_cfg_abilitazioni_sezione foreign keys
+
+ALTER TABLE eplusop.ops_chk_cfg_abilitazioni_sezione ADD CONSTRAINT fk_chk_cfg_abil_sezione FOREIGN KEY (id_sezione) REFERENCES eplusop.ops_chk_mtd_sezione(id) ON DELETE CASCADE;
+
+
+-- eplusop.ops_chk_cfg_tipo_sezione foreign keys
+
+ALTER TABLE eplusop.ops_chk_cfg_tipo_sezione ADD CONSTRAINT fk_ops_chk_cfg_tipo_sezione_sezione FOREIGN KEY (id_sezione) REFERENCES eplusop.ops_chk_mtd_sezione(id);
+ALTER TABLE eplusop.ops_chk_cfg_tipo_sezione ADD CONSTRAINT fk_ops_chk_cfg_tipo_sezione_tipo FOREIGN KEY (id_tipo) REFERENCES eplusop.ops_chk_mtd_tipo(id);
+
+
+-- eplusop.ops_chk_cfg_variazione_sezione foreign keys
+
+ALTER TABLE eplusop.ops_chk_cfg_variazione_sezione ADD CONSTRAINT fk_cfg_var_sezione_sezione FOREIGN KEY (id_sezione) REFERENCES eplusop.ops_chk_mtd_sezione(id);
+ALTER TABLE eplusop.ops_chk_cfg_variazione_sezione ADD CONSTRAINT fk_cfg_var_sezione_variazione FOREIGN KEY (id_variazione) REFERENCES eplusop.ops_chk_mtd_campo(id);
+
+
+-- eplusop.ops_chk_ist foreign keys
+
+ALTER TABLE eplusop.ops_chk_ist ADD CONSTRAINT fk_ops_chk_ist_stato_corrente FOREIGN KEY (id_stato_corrente) REFERENCES eplusop.ops_chk_mtd_stato(id);
+ALTER TABLE eplusop.ops_chk_ist ADD CONSTRAINT fk_ops_chk_ist_tipo FOREIGN KEY (id_tipo) REFERENCES eplusop.ops_chk_mtd_tipo(id);
+ALTER TABLE eplusop.ops_chk_ist ADD CONSTRAINT fk_ops_chk_ist_usr_creazione FOREIGN KEY (id_utente_creazione) REFERENCES eplusop.lgn_ist_usr_users(id);
+ALTER TABLE eplusop.ops_chk_ist ADD CONSTRAINT fk_ops_chk_ist_usr_update FOREIGN KEY (id_utente_ultimo_aggiornamento) REFERENCES eplusop.lgn_ist_usr_users(id);
+
+
+-- eplusop.ops_chk_ist_allegato foreign keys
+
+ALTER TABLE eplusop.ops_chk_ist_allegato ADD CONSTRAINT fk_chk_ist_allegato_documento FOREIGN KEY (id_registro_documenti) REFERENCES eplusop.ops_ist_doc_registro_documenti(id);
+ALTER TABLE eplusop.ops_chk_ist_allegato ADD CONSTRAINT fk_chk_ist_allegato_ist FOREIGN KEY (id_chk_ist) REFERENCES eplusop.ops_chk_ist(id) ON DELETE CASCADE;
+ALTER TABLE eplusop.ops_chk_ist_allegato ADD CONSTRAINT fk_chk_ist_allegato_sezione FOREIGN KEY (id_sezione) REFERENCES eplusop.ops_chk_mtd_sezione(id);
+ALTER TABLE eplusop.ops_chk_ist_allegato ADD CONSTRAINT fk_chk_ist_allegato_tipo_doc FOREIGN KEY (id_tipo_documento) REFERENCES eplusop.apl_mtd_doc_tipi_documento(id);
+ALTER TABLE eplusop.ops_chk_ist_allegato ADD CONSTRAINT fk_chk_ist_allegato_usr_upd FOREIGN KEY (id_utente_ultimo_aggiornamento) REFERENCES eplusop.lgn_ist_usr_users(id);
+
+
+-- eplusop.ops_chk_ist_checklist foreign keys
+
+ALTER TABLE eplusop.ops_chk_ist_checklist ADD CONSTRAINT fk_chklist_chk_ist FOREIGN KEY (id_chk_ist) REFERENCES eplusop.ops_chk_ist(id) ON DELETE CASCADE;
+ALTER TABLE eplusop.ops_chk_ist_checklist ADD CONSTRAINT fk_chklist_usr_comp FOREIGN KEY (id_utente_completamento) REFERENCES eplusop.lgn_ist_usr_users(id);
+
+
+-- eplusop.ops_chk_ist_propagazione foreign keys
+
+ALTER TABLE eplusop.ops_chk_ist_propagazione ADD CONSTRAINT fk_chk_ist_propagazione_chk_ist FOREIGN KEY (id_chk_ist) REFERENCES eplusop.ops_chk_ist(id) ON DELETE CASCADE;
+ALTER TABLE eplusop.ops_chk_ist_propagazione ADD CONSTRAINT fk_chk_ist_propagazione_usr FOREIGN KEY (id_utente) REFERENCES eplusop.lgn_ist_usr_users(id);
+
+
+-- eplusop.ops_chk_ist_stato foreign keys
+
+ALTER TABLE eplusop.ops_chk_ist_stato ADD CONSTRAINT fk_ops_chk_ist_stato_ist FOREIGN KEY (id_ist) REFERENCES eplusop.ops_chk_ist(id);
+ALTER TABLE eplusop.ops_chk_ist_stato ADD CONSTRAINT fk_ops_chk_ist_stato_mtd FOREIGN KEY (id_stato) REFERENCES eplusop.ops_chk_mtd_stato(id);
+
+
+-- eplusop.ops_chk_ist_valore foreign keys
+
+ALTER TABLE eplusop.ops_chk_ist_valore ADD CONSTRAINT fk_chk_ist_valore_campo FOREIGN KEY (id_campo) REFERENCES eplusop.ops_chk_mtd_campo(id);
+ALTER TABLE eplusop.ops_chk_ist_valore ADD CONSTRAINT fk_chk_ist_valore_ist FOREIGN KEY (id_ist) REFERENCES eplusop.ops_chk_ist(id) ON DELETE CASCADE;
+ALTER TABLE eplusop.ops_chk_ist_valore ADD CONSTRAINT fk_chk_ist_valore_utente FOREIGN KEY (id_utente_aggiornamento) REFERENCES eplusop.lgn_ist_usr_users(id);
+
+
+-- eplusop.ops_chk_mtd_campo foreign keys
+
+ALTER TABLE eplusop.ops_chk_mtd_campo ADD CONSTRAINT fk_ops_chk_mtd_campo_richiesta_integrazione FOREIGN KEY (id_richiesta_integrazione) REFERENCES eplusop.ops_pic_cfg_tipo_richieste(id);
+ALTER TABLE eplusop.ops_chk_mtd_campo ADD CONSTRAINT fk_ops_chk_mtd_campo_sezione FOREIGN KEY (id_sezione) REFERENCES eplusop.ops_chk_mtd_sezione(id);
+
+
+-- eplusop.ops_chk_mtd_campo_calcolo foreign keys
+
+ALTER TABLE eplusop.ops_chk_mtd_campo_calcolo ADD CONSTRAINT fk_campo_calcolato FOREIGN KEY (id_campo_calcolato) REFERENCES eplusop.ops_chk_mtd_campo(id);
+
+
+-- eplusop.ops_chk_mtd_campo_rule foreign keys
+
+ALTER TABLE eplusop.ops_chk_mtd_campo_rule ADD CONSTRAINT fk_campo_rule_sezione FOREIGN KEY (id_sezione) REFERENCES eplusop.ops_chk_mtd_sezione(id);
+ALTER TABLE eplusop.ops_chk_mtd_campo_rule ADD CONSTRAINT fk_ops_chk_mtd_campo_rule_campo FOREIGN KEY (id_campo) REFERENCES eplusop.ops_chk_mtd_campo(id);
+
+
+-- eplusop.ops_chk_mtd_sezione foreign keys
+
+ALTER TABLE eplusop.ops_chk_mtd_sezione ADD CONSTRAINT fk_ops_chk_mtd_sezione_gruppo FOREIGN KEY (id_gruppo) REFERENCES eplusop.ops_chk_mtd_gruppo(id);
+ALTER TABLE eplusop.ops_chk_mtd_sezione ADD CONSTRAINT fk_ops_chk_mtd_sezione_tipo FOREIGN KEY (id_tipo) REFERENCES eplusop.ops_chk_mtd_tipo(id);
+
+
+-- eplusop.ops_chk_mtd_sezione_allegato foreign keys
+
+ALTER TABLE eplusop.ops_chk_mtd_sezione_allegato ADD CONSTRAINT fk_chk_mtd_sez_all_sezione FOREIGN KEY (id_sezione) REFERENCES eplusop.ops_chk_mtd_sezione(id) ON DELETE CASCADE;
+ALTER TABLE eplusop.ops_chk_mtd_sezione_allegato ADD CONSTRAINT fk_chk_mtd_sez_all_tipo_doc FOREIGN KEY (id_tipo_documento) REFERENCES eplusop.apl_mtd_doc_tipi_documento(id);
+
+
+-- eplusop.ops_chk_mtd_tipo foreign keys
+
+ALTER TABLE eplusop.ops_chk_mtd_tipo ADD CONSTRAINT fk_ops_chk_tipo_tipo_doc_principale FOREIGN KEY (id_tipo_doc_principale) REFERENCES eplusop.apl_mtd_doc_tipi_documento(id);
+
+
+-- eplusop.ops_chk_mtd_workflow foreign keys
+
+ALTER TABLE eplusop.ops_chk_mtd_workflow ADD CONSTRAINT fk_wf_ruolo FOREIGN KEY (id_ruolo) REFERENCES eplusop.rol_mtd_usr_roles(id);
+ALTER TABLE eplusop.ops_chk_mtd_workflow ADD CONSTRAINT fk_wf_stato_from FOREIGN KEY (id_stato_from) REFERENCES eplusop.ops_chk_mtd_stato(id);
+ALTER TABLE eplusop.ops_chk_mtd_workflow ADD CONSTRAINT fk_wf_stato_to FOREIGN KEY (id_stato_to) REFERENCES eplusop.ops_chk_mtd_stato(id);
+ALTER TABLE eplusop.ops_chk_mtd_workflow ADD CONSTRAINT fk_wf_tipo FOREIGN KEY (id_tipo) REFERENCES eplusop.ops_chk_mtd_tipo(id);
+
+
+-- eplusop.ops_prg_eme_emendamento foreign keys
+
+ALTER TABLE eplusop.ops_prg_eme_emendamento ADD CONSTRAINT fk_eme_chk_ist FOREIGN KEY (id_chk_ist) REFERENCES eplusop.ops_chk_ist(id) ON DELETE CASCADE;
+ALTER TABLE eplusop.ops_prg_eme_emendamento ADD CONSTRAINT fk_eme_comunicazione FOREIGN KEY (id_comunicazione) REFERENCES eplusop.com_ist_reg_registro_comunicazioni(id);
+ALTER TABLE eplusop.ops_prg_eme_emendamento ADD CONSTRAINT fk_eme_decreto FOREIGN KEY (id_decreto) REFERENCES eplusop.ops_prg_eme_decreti(id);
+ALTER TABLE eplusop.ops_prg_eme_emendamento ADD CONSTRAINT fk_eme_programma FOREIGN KEY (id_programma_eu) REFERENCES eplusop.ops_mtd_cfg_programma_europeo(id);
+ALTER TABLE eplusop.ops_prg_eme_emendamento ADD CONSTRAINT fk_eme_ruolo_richiesta FOREIGN KEY (id_ruolo_utente_richiesta) REFERENCES eplusop.rol_mtd_usr_roles(id);
+ALTER TABLE eplusop.ops_prg_eme_emendamento ADD CONSTRAINT fk_eme_tipo FOREIGN KEY (id_tipo_emendamento) REFERENCES eplusop.ops_chk_mtd_tipo(id);
+ALTER TABLE eplusop.ops_prg_eme_emendamento ADD CONSTRAINT fk_eme_usr_carico FOREIGN KEY (id_utente_in_carico) REFERENCES eplusop.lgn_ist_usr_users(id);
+ALTER TABLE eplusop.ops_prg_eme_emendamento ADD CONSTRAINT fk_eme_usr_richiesta FOREIGN KEY (id_utente_richiesta) REFERENCES eplusop.lgn_ist_usr_users(id);
