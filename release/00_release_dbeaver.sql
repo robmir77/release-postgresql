@@ -3987,6 +3987,18 @@ INSERT INTO eplusop.ops_chk_cfg_abilitazioni_sezione
 (id, id_sezione, yr_call, cd_round, cd_settore, cd_ka, fl_abilitato, dt_inizio_validita, dt_fine_validita)
 VALUES('18164497-7f84-463e-9e67-1f834ba96534'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, NULL, NULL, 'HED', 'KA171', 'YES', '2026-01-23 17:36:14.968', NULL) ON CONFLICT DO NOTHING;
 
+/* TIPI DOCUMENTO REPORT NECESSARI AGLI ALLEGATI CHECKLIST
+   Inseriti qui perché gli allegati hanno una FK verso apl_mtd_doc_tipi_documento.
+   Le stesse configurazioni sono presenti anche nel modulo documenti/report:
+   ON CONFLICT DO NOTHING rende sicura la ripetizione. */
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid, 'RIP_FILE_REPORT', 'Caricamento file report intermedio', 'File PDF del report intermedio caricato manualmente o acquisito da PMM', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'RIP_CHKLIST_FILE', 'Checklist valutazione report', 'File checklist Myerasmus del report', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
 /* CONFIGURAZIONE ALLEGATI SEZIONE CHECKLIST */
 INSERT INTO eplusop.ops_chk_mtd_sezione_allegato
 (id, id_sezione, id_tipo_documento, fl_obbligatorio, fl_richiede_firma, fl_sostituibile, nr_ordine, nt_note, dt_inizio_validita, dt_fine_validita)
