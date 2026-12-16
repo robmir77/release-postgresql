@@ -2952,6 +2952,13 @@ VALUES('be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, '6221827b-9b0c-49ff-8c20-a2
 -- Sorgenti REL11: funzioni, associazioni funzioni/ruoli, menu e rotte.
 -- Sono inclusi solo gli INSERT, resi ripetibili con ON CONFLICT DO NOTHING.
 
+/* PREREQUISITO: macroarea referenziata dalle funzioni Report Intermedi.
+   Ripetuto anche nel modulo condiviso; qui viene anticipato per rispettare la FK. */
+INSERT INTO eplusop.rol_mtd_pfl_macroareas
+(id, cd_macroarea, db_macroarea)
+VALUES('92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid, 'MA_RPT_INTERMEDI', 'Report Intermedi')
+ON CONFLICT DO NOTHING;
+
 /* FUNCTIONS */
 INSERT INTO eplusop.rol_mtd_pfl_functions
 (id, dl_function, nt_notes, id_macroarea)
