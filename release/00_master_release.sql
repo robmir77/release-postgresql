@@ -14,6 +14,9 @@
 \set ON_ERROR_STOP on
 
 \ir 99_verifiche/01_preflight_postgresql_12.sql
+\ir 01_ddl/01_emendamenti.sql
+\ir 01_ddl/03_incrementali_emendamenti.sql
+\ir 01_ddl/02_report.sql
 \ir 03_emendamenti/01_rotte_backend.sql
 
 -- Moduli da integrare dopo il consolidamento e la verifica:
