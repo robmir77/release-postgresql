@@ -4018,6 +4018,87 @@ INSERT INTO eplusop.apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
 VALUES('7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'RIP_CHKLIST_FILE', 'Checklist valutazione report', 'File checklist Myerasmus del report', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 
+/* Dipendenze della configurazione allegati emendamenti.
+   Anticipate rispetto alle associazioni apl_mtd_doc_tipidoc_path,
+   che hanno una FK verso apl_mtd_doc_tipi_documento e apl_mtd_doc_path_sharepoint.
+   Le INSERT originali restano nel modulo emendamenti; ON CONFLICT rende sicura la ripetizione. */
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('6e527de4-f8aa-490a-a285-fdb587a933c3'::uuid, 'EME_ALTRO', 'EME - Altro', 'Altri tipi di file', 'YES', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('b719d179-61c9-4550-9dc7-0945e7c15954'::uuid, 'EME_CERT_CF_PIVA', 'EME - Certificato CF / Partita IVA', 'Certificato attribuzione codice fiscale o partita IVA', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('cc9295bb-aeac-422b-aff2-dca82089fc1d'::uuid, 'EME_DECRETO_RL', 'EME - Decreto Rappresentante Legale', 'Documento di decreto del rappresentante legale', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('792f0eb7-550a-4dc2-b76b-96c9b919aaf6'::uuid, 'EME_FORZA_MAGGIORE', 'EME - Allegati Forza Maggiore', 'Documentazione a supporto della causa di forza maggiore', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('a582a6c9-9fb6-4149-9748-a84aa18ad086'::uuid, 'EME_RICH_VAR', 'EME - Richiesta Variazione', 'Richiesta di variazione', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('80f12589-d32c-43a2-b281-3df83afa992d'::uuid, 'EME_RINUNCIA_PARTNER', 'EME - Rinuncia Partner Uscente', 'Rinuncia formale del partner uscente', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('ab02eb75-f299-4066-aa37-5d51fe75603c'::uuid, 'EME_RIPART_BUDGET', 'EME - Nuova Ripartizione Budget', 'Nuova ripartizione budget (se applicabile)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('f172191d-3bd9-4a41-915d-07665e5fafcd'::uuid, 'EME_RIPART_KA2', 'EME - Ripartizione KA2', 'Documento di ripartizione KA2', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('e4e7187f-f989-47b6-a086-156e57d3534d'::uuid, 'EME_VERB_NOMINA', 'EME - Verbale di nomina', 'Verbale di nomina', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('fb37773f-a23f-4bab-91aa-a1365e0923b8'::uuid, 'EME_VISURA_CAM', 'EME - Visura Camerale', 'Visura camerale aggiornata', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('e8a564fa-f322-44bf-a1dc-3ef03a7d738b'::uuid, 'EME_PRESA_VISIONE', 'EME - Documento di presa visione', 'Presa visione', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, 'EME_UNILATERALE', 'EME - Emendamento Unilaterale', 'Emendamento unilaterale', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('dccdba7c-1718-44cb-b81f-b9d16f90a079'::uuid, 'EME_BILATERALE', 'EME - Emendamento Bilaterale', 'Emendamento bilaterane', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('637c7abb-1373-4c41-879f-1d288e745a59'::uuid, 'EME_LETTERA_RIFIUTO', 'EME - Lettera di Rifiuto Richista di variazione', 'Lettera di Rifiuto Richista di variazione da parte di AN', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+------------------------------------------------------------------------------------------------------------
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint (id,id_unsr,pt_path,db_path,id_settore) VALUES
+	 ('c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,NULL,'/ERASMUS/EMENDAMENTI/RICHIESTA_DI_VARIAZIONE','Path emendamenti variaz.',NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('05643f45-1503-4a4b-a7bd-8e17d851189e'::uuid, NULL, '/ERASMUS/EMENDAMENTI/PRESA_VISIONE', 'Path emendamenti lett.presa v.', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('27fcdd0d-c901-4c95-ac70-446f81229f3f'::uuid, NULL, '/ERASMUS/EMENDAMENTI/BILATERALE', 'Path emendamenti bilaterali', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('c236f4f8-ec4c-4fe6-a0f8-e9677ede6d4f'::uuid, NULL, '/ERASMUS/EMENDAMENTI/UNILATERALE', 'Path emendamenti unilaterale', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('b3fbcaa1-b766-4740-a0c9-9b9d0e32870a'::uuid, NULL, '/ERASMUS/EMENDAMENTI/LETTERE_RIFIUTO', 'Path emendamenti lett.rifiuto', NULL) ON CONFLICT DO NOTHING;
+
 /* CONFIGURAZIONE ALLEGATI SEZIONE CHECKLIST */
 INSERT INTO eplusop.apl_mtd_doc_tipidoc_path (id,id_path,id_tipo_documento) VALUES
 	 ('6c26d652-4d72-49cf-8bf9-58724432f3f5'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'6e527de4-f8aa-490a-a285-fdb587a933c3'::uuid),
