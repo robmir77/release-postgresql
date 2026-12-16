@@ -25,6 +25,7 @@
 \ir 02_configurazioni_condivise/02_ambiti_macroambiti_testi.sql
 \ir 02_configurazioni_condivise/03_registro_richieste.sql
 \ir 05_documenti_template/01_documenti_percorsi_report.sql
+\ir 05_documenti_template/02_template_report_email.sql
 \ir 04_report/01_configurazioni_report.sql
 \ir 04_report/02_configurazioni_pmm.sql
 \ir 03_emendamenti/02_configurazioni_emendamenti.sql
