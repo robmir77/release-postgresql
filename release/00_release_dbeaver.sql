@@ -11158,7 +11158,7 @@ ON CONFLICT (id) DO NOTHING;
 
 
 -- ============================================================
--- MODULO 10: release/02_configurazioni_condivise/01_checklist_report.sql
+-- MODULO 10: release/04_report/00_checklist_report.sql
 -- ============================================================
 
 -- CONFIGURAZIONI CHECKLIST REPORT
