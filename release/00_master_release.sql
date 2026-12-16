@@ -18,6 +18,7 @@
 \ir 01_ddl/03_incrementali_emendamenti.sql
 \ir 01_ddl/02_report.sql
 \ir 06_sicurezza_navigazione/01_report_funzioni_menu_rotte.sql
+\ir 07_viste_funzioni/01_viste_emendamenti.sql
 \ir 03_emendamenti/01_rotte_backend.sql
 \ir 02_configurazioni_condivise/01_checklist_report.sql
 \ir 02_configurazioni_condivise/02_ambiti_macroambiti_testi.sql
