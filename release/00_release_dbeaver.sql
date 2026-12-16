@@ -3279,7 +3279,8 @@ AS SELECT DISTINCT chk_checklist.id_chk_ist AS id_ist,
      JOIN ops_chk_cfg_variazione_sezione vs ON vs.id_variazione = v.id_campo AND vs.fl_attiva::text = 'YES'::text
      JOIN ops_chk_mtd_sezione s ON s.id = vs.id_sezione
      JOIN ops_chk_ist_checklist chk_checklist ON chk_checklist.id_entita_riferimento = chk_emendamento.id
-     JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo AND t.tp_tipo::text = 'CHECKLIST'::text;
+     JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo
+     JOIN ops_chk_mtd_tipo t ON t.id = g.id_tipo AND t.tp_tipo::text = 'CHECKLIST'::text;
 
 -- eplusop.vw_ops_chk_valori_full source
 
@@ -3298,7 +3299,7 @@ AS SELECT v.id AS id_valore,
     s.cd_sezione,
     g.id AS id_gruppo,
     g.cd_gruppo,
-    s.id_tipo,
+    g.id_tipo AS id_tipo,
     t.cd_tipo,
     v.vl_valore,
     v.vl_valore_iniziale,
@@ -3313,7 +3314,7 @@ AS SELECT v.id AS id_valore,
      JOIN ops_chk_mtd_campo c ON c.id = v.id_campo AND v.id_campo IS NOT NULL AND c.fl_attivo::text = 'YES'::text AND c.dt_inizio_validita <= now() AND (c.dt_fine_validita IS NULL OR c.dt_fine_validita >= now())
      JOIN ops_chk_mtd_sezione s ON s.id = c.id_sezione AND s.fl_attiva::text = 'YES'::text AND s.dt_inizio_validita <= now() AND (s.dt_fine_validita IS NULL OR s.dt_fine_validita >= now())
      JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo AND g.fl_attiva::text = 'YES'::text AND g.dt_inizio_validita <= now() AND (g.dt_fine_validita IS NULL OR g.dt_fine_validita >= now())
-     LEFT JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo
+     LEFT JOIN ops_chk_mtd_tipo t ON t.id = g.id_tipo
   ORDER BY s.nr_ordine, c.nr_ordine;
 
 CREATE OR REPLACE VIEW eplusop.vw_ops_chk_emendamenti_an
