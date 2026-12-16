@@ -75,3 +75,9 @@ I DELETE presenti negli script storici REL10 102/103 su `ops_chk_ist_valore` era
 
 ### Versioni PostgreSQL
 La versione di produzione di riferimento resta PostgreSQL 12.4. Il pre-flight ammette anche PostgreSQL 17.x esclusivamente per consentire il collaudo sulla replica Docker. Il superamento del test su PostgreSQL 17 non certifica da solo la compatibilità con PostgreSQL 12.4: prima del rilascio va mantenuta la verifica sull'ambiente con la stessa major/minor di produzione.
+
+
+- **Audit incrociato checklist Emendamenti/Report:** confrontati gli script modulari e il consolidato DBeaver. Il modulo Emendamenti contiene 22 gruppi e 67 sezioni (`EME_RV`/`EME_CHK`); il modulo Report contiene 28 gruppi e 28 sezioni `RIP`. Nel consolidato, dopo l'allineamento, sono presenti tutti i 50 gruppi e tutte le 95 sezioni dei due moduli. Verificato che ogni sezione abbia il relativo UUID padre definito nel consolidato e che gli UUID dei gruppi Emendamenti coincidano con quelli dello script storico `REL10.0 - Emendamenti/02_dml/5 - Gruppi.sql`.
+- **FK `fk_ops_chk_mtd_sezione_gruppo` / gruppo `EME_CHK_CRIT`:** il gruppo `Criticità istruttorie e richieste integrazione` (UUID `bffd11f5-5a0e-474e-a1f9-4dd02a7473e9`) era già presente nel modulo Emendamenti, ma mancava nel consolidato DBeaver. Sincronizzato l'intero blocco Emendamenti dal modulo al consolidato; verificata la presenza del gruppo prima della sezione `EME_CHK_PARERE_FINALE`.
+- **Commit consolidato DBeaver:** `363d099ec5b9bb4f1588a61bb20a3134b1c31c29`.
+- **Verifica ancora necessaria:** eseguire nuovamente `release/00_release_dbeaver.sql` sulla replica Docker. L'audit conferma la coerenza statica tra gli script, ma non sostituisce il test effettivo sul database.
