@@ -24,6 +24,8 @@
 \ir 02_configurazioni_condivise/01_checklist_report.sql
 \ir 02_configurazioni_condivise/02_ambiti_macroambiti_testi.sql
 \ir 02_configurazioni_condivise/03_registro_richieste.sql
+\ir 05_documenti_template/03_configurazione_allegati_emendamenti.sql
+\ir 05_documenti_template/04_job_path_emendamenti.sql
 \ir 05_documenti_template/01_documenti_percorsi_report.sql
 \ir 05_documenti_template/02_template_report_email.sql
 \ir 04_report/01_configurazioni_report.sql
