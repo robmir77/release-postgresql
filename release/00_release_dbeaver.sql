@@ -3429,9 +3429,8 @@ ON CONFLICT (id) DO NOTHING;
 
 -- ============================================================
 -- MODULO 9: release/03_emendamenti/02_configurazioni_emendamenti.sql
--- ============================================================
 
--- Prerequisiti documentali Emendamenti (upsert delle tipologie già presenti).
+-- Prerequisiti documentali Emendamenti.
 INSERT INTO eplusop.apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
 VALUES('0a54272f-5461-465b-82e7-a4e21de9566f'::uuid, 'EME_MANDATE', 'EME - Allegare mandate', 'Documento mandate', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
@@ -3447,7 +3446,7 @@ INSERT INTO eplusop.apl_mtd_doc_tipi_documento
 VALUES('1a382cf9-1477-44cd-9f5a-f2f320aae435'::uuid, 'EME_DECRETO', 'EME - Decreto', 'Documento di decreto', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
     ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
 
--- Tipologie Emendamenti, prima dei gruppi che le referenziano.
+-- Tipologie Emendamenti: precedono i gruppi che le referenziano.
 INSERT INTO eplusop.apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
 VALUES('88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, 'EME_UNILATERALE', 'EME - Emendamento Unilaterale', 'Emendamento unilaterale', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL)
@@ -3473,6 +3472,10 @@ ON CONFLICT (id) DO UPDATE SET
     ts_disabilitato = EXCLUDED.ts_disabilitato,
     task_name = EXCLUDED.task_name;
 
+-- Tutti i gruppi devono esistere prima delle sezioni.
+
+
+-- ============================================================
 
 -- ============================================================
 -- CONFIGURAZIONI EMENDAMENTI - RELEASE CANDIDATE
@@ -12027,4406 +12030,6 @@ VALUES('d079bf92-1d94-417d-8179-f33bc01d2407'::uuid, 'EME_FIRMA_DOC', 'ERROR', '
 
 
 -- ============================================================
--- MODULO 12: release/05_documenti_template/01_documenti_percorsi_report.sql
--- ============================================================
-
--- DOCUMENTI E PERCORSI SHAREPOINT - CONFIGURAZIONI REPORT
--- Sorgenti REL11: tipi documento, path SharePoint e associazioni tipo/path.
--- Sono inclusi solo gli INSERT, resi ripetibili con ON CONFLICT DO NOTHING.
-
-/* TIPI DOCUMENTO */
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid, 'RIP_ULTIM_INV_RPT', 'Sollecito invio report con ultimatum', 'Documento sollecito invio report con ultimatum', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'RIP_CHKLIST_FILE', 'Checklist valutazione report', 'File checklist Myerasmus del report', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('b1eda115-b59f-4e3f-8e69-8eeb7400c781'::uuid, 'RIP_COM_ESITO', 'Comunicazione esito Progress Report', 'Comunicazione esito Progress Report KA220', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('d164ccc8-06e3-451c-a0b0-40001ec02010'::uuid, 'RIP_DOC_ALTRO', 'RPT - Altro', 'Altri file da allegare', 'NO', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid, 'RIP_FILE_REPORT', 'Caricamento file report intermedio', 'File PDF del report intermedio caricato manualmente o acquisito da PMM', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('0096416a-0044-45d5-8df9-61d2e25a965f'::uuid, 'RIP_RET_ACC_PROG_RPT', 'Richiesta rettifica accreditation progress report', 'Richiesta rettifica accreditation progress report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid, 'RIP_RET_PER_RPT', 'Richiesta rettifica periodic report', 'Richiesta rettifica periodic report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid, 'RIP_RET_PROG_RPT', 'Richiesta rettifica progress report', 'Richiesta rettifica progress report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid, 'RIP_SOLL_INV_RPT', 'Sollecito invio report intermedio', 'Documento sollecito invio report intermedio', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('fb1c4c83-9820-4b2e-a973-1ad6456f10e8'::uuid, 'RIP_SOLL_RPT', 'Sollecito integrazioni', 'Documento sollecito integrazioni', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, 'RIP_SOLL_ULTIM', 'Sollecito integrazioni con ultimatum', 'Documento sollecito con ultimatum', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-/* PATH */ 
-INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
-(id, id_unsr, pt_path, db_path, id_settore)
-VALUES('9e65ab0c-7521-4c35-89a1-04686b5548c4'::uuid, NULL, '/ERASMUS/RPT_INT_PRG', 'Path report intermedi', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
-(id, id_unsr, pt_path, db_path, id_settore)
-VALUES('af2a7f7d-15dc-44de-870e-00adeabcf1f0'::uuid, NULL, '/ERASMUS/RPT_INT_PRG/DISTINTE', 'Path delle distinte dei report', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
-(id, id_unsr, pt_path, db_path, id_settore)
-VALUES('9b77a03f-7896-4544-a375-db87ba6b77df'::uuid, NULL, '/ERASMUS/RPT_INT_PRG/REPORTS', 'Path dei report e checklist.', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
-(id, id_unsr, pt_path, db_path, id_settore)
-VALUES('06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, NULL, '/ERASMUS/RPT_INT_PRG/RICHIESTE_INTEGRAZIONE', 'Path allegati richieste report', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
-(id, id_unsr, pt_path, db_path, id_settore)
-VALUES('b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, NULL, '/ERASMUS/EMENDAMENTI/DECRETI', 'Path  emendamenti decteti', NULL)
-ON CONFLICT DO NOTHING;
-
-/* PATH PER TIPOLOGIA DI DOCUMENTO */
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('1f71fd95-f22c-4f14-bd03-b993618363a5'::uuid, '9b77a03f-7896-4544-a375-db87ba6b77df'::uuid, '1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('564f7b29-dd97-44cd-8961-1a71ab275410'::uuid, '9b77a03f-7896-4544-a375-db87ba6b77df'::uuid, 'b1eda115-b59f-4e3f-8e69-8eeb7400c781'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('ccd65bb8-6564-48d0-968c-743e6500973a'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, 'd164ccc8-06e3-451c-a0b0-40001ec02010'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('a33eeb5e-c013-4648-b196-b45259d81fcf'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, 'ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('84ea3e10-a145-4071-91ff-191b0404dbf6'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, '267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('6c9d6c04-944a-459d-930d-b9b78f654aaa'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, 'e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('89ee5294-64f5-4ff9-990c-59c430ec33e6'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('f5a7eb80-bb0f-4bfc-9004-469af6f64f25'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, '0096416a-0044-45d5-8df9-61d2e25a965f'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('8ee08caf-868a-4a41-851e-c5a27d568e14'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, 'fb1c4c83-9820-4b2e-a973-1ad6456f10e8'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('8893a0df-162f-4208-944c-fc6bf975c41e'::uuid, '9b77a03f-7896-4544-a375-db87ba6b77df'::uuid, '7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid) ON CONFLICT DO NOTHING;
-
--- Path distinte x aizoon
---INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
---(id, id_path, id_tipo_documento)
---VALUES('606b1baf-5d31-4131-a096-7e77d1e66934'::uuid, 'af2a7f7d-15dc-44de-870e-00adeabcf1f0'::uuid, 'c3160b1d-aa22-4ffa-8cbd-1c9245d5f05e'::uuid);
---INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
---(id, id_path, id_tipo_documento)
---VALUES('0c8b2eaa-c9e5-42bf-abb7-6b8beb6a2e90'::uuid, 'af2a7f7d-15dc-44de-870e-00adeabcf1f0'::uuid, 'cddfcf3e-fd45-49e6-9b77-985a7e465ef7'::uuid);
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('cf9454c0-29ec-4193-b7f6-6ecfbb04e869'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, '9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid) ON CONFLICT DO NOTHING;
-
-
--- ============================================================
--- MODULO 13: release/05_documenti_template/02_template_report_email.sql
--- ============================================================
-
--- TEMPLATE REPORT ED EMAIL - REL11
--- Sorgenti: 44-RIP template report e 47-RIP template email.
--- Inserimenti resi ripetibili con ON CONFLICT DO NOTHING.
--- I template Emendamenti sono tenuti separati perché hanno versioni successive
--- sovrapposte (insert/update) da confrontare con gli MD5 della baseline Docker.
-
-/* TEMPLATE */
-INSERT INTO eplusop.apl_mtd_rpt_template
-(id, cd_code, db_desc, xm_template, dt_inizio_validita, dt_fine_validita, id_tipo_documento)
-VALUES('aa7d41ae-4f21-4424-a805-2595cdb7c5d2'::uuid, 'RIP_COMUNICAZIONE_ESITO_PROGRESS', 'Comunicazione esito Progress Report KA220', '<!-- Created with Jaspersoft Studio version 6.18.1.final utlizzo versione della libreria JasperReports6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Comunicazione_Esito_Report" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d96b8c7f-9317-4c0b-9314-e4f009d99876">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<parameter name="organizzazione" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="citta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="ka" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="settore" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="isBozza" class="java.lang.Boolean"/>
-	<parameter name="projectCode" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="azioneChiave" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataScadenzaRisposta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="pec" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="emailSettore" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="descrizioneSettoreItaliano" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="call" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="giudizio" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dettaglioGiudizio" class="java.lang.String"/>
-	<queryString>
-		<![CDATA[]]>
-	</queryString>
-	<background>
-		<band height="802">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image>
-				<reportElement mode="Transparent" x="80" y="170" width="400" height="400" uuid="96a6a5a9-5f59-487e-b10c-8a3170c7df66">
-					<printWhenExpression><![CDATA[$P{isBozza}]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA["images/filigrana.png"]]></imageExpression>
-			</image>
-		</band>
-	</background>
-	<pageHeader>
-		<band height="151" splitType="Stretch">
-			<image>
-				<reportElement x="0" y="0" width="593" height="151" uuid="97e74663-f946-40b3-bb0b-2a4ac7a5a01a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<imageExpression><![CDATA["images/header_sollecito.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageHeader>
-	<columnHeader>
-		<band height="3"/>
-	</columnHeader>
-	<detail>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<!--<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="a2610050-ca02-4f99-81f5-502569a8454d">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11" isBold="false" isItalic="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Data e protocollo come da pec di trasmissione"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="e577cd81-c3fc-4381-9f21-240dfaac07cc">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11" isBold="false" isItalic="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Trasmessa a mezzo PEC: " + $P{pec}]]></textFieldExpression>
-			</textField>
-		</band>-->
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="a2610050-ca02-4f99-81f5-502569a8454d">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11" isBold="false" isItalic="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{dataScadenzaRisposta}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="13">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="300" y="0" width="248" height="13" uuid="acb66cf1-f634-49b7-adb4-b1436effc11f">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>c.a. Rappresentante Legale</b>\n" + $P{organizzazione}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="af6f869b-3d30-459b-9038-1252740c8df0">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>Oggetto: Programma Erasmus+ Settore " + $P{descrizioneSettoreItaliano} + " - " + $P{azioneChiave} + " –  CALL " + $P{call} +  "\nComunicazione esito Progress Report Convenzione " + $P{projectCode} + "</b>"]]></textFieldExpression>
-				<!--<textFieldExpression><![CDATA["<b>Oggetto: Comunicazione esito Progress Report Convenzione " + $P{projectCode} + " - Erasmus+ " + $P{ka} + "-" + $P{settore} + "</b>"]]></textFieldExpression>-->
-			</textField>
-		</band>
-		<band height="25">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="807f86e1-1e82-40f4-8296-15a4e462d477">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Gentile Rappresentante Legale,"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="8">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="18">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="4b7f3af9-91ea-4e34-9976-fa6aadcc6261">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified" markup="styled"/>
-				<textFieldExpression><![CDATA["con la presente si comunica che l''Agenzia Nazionale Erasmus+ INDIRE ha concluso l''analisi del Progress Report del progetto " + $P{projectCode} + ", presentato entro la scadenza prevista"
-/* +" del " + $P{dataScadenzaRisposta} */ + ". Il Rapporto è stato valutato come:\n"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="21">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="4b1dc1e2-ebc8-4fa2-81a7-83b7d49a7623">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified" markup="styled">
-					<font isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[/*"<b>"+$P{giudizio} + "</b>: " + $P{dettaglioGiudizio}*/
-(($P{dettaglioGiudizio} != null && !$P{dettaglioGiudizio}.trim().isEmpty())
-    ? "<b>"+$P{giudizio} + "</b>: " + $P{dettaglioGiudizio}
-    : "<b>"+$P{giudizio} + "</b>")]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="07416fbf-fde2-445f-823d-99a204f6c36c">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified" markup="styled">
-					<font isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Ricordiamo che la valutazione di questo report è avvenuta secondo i parametri della regolarità formale e secondo il livello di implementazione del progetto, come evidenziato nelle varie sezioni del progress report stesso.\n"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="768922cd-3a71-4baa-82e3-74674cc9205a">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified" markup="styled">
-					<font isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Questo strumento di monitoraggio in itinere è servito per verificare lo stato del progetto, valorizzarne l’implementazione, identificare e porre all’attenzione eventuali elementi di debolezza o elementi di forza.\n"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<printWhenExpression><![CDATA["HED".equals($P{settore})]]></printWhenExpression>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="ff13c281-fb1f-4598-9493-faa0943546b9">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified" markup="styled">
-					<font isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Inoltre, si ricorda che ai sensi dell’art.10. IMPORTO DOVUTO (— ARTICOLO 22.3) per i progetti con <u>durata superiore ai 24 mesi</u>, è possibile richiedere un eventuale secondo prefinanziamento alla scadenza riportata nella scheda tecnica art. 4.2 della Convenzione e secondo le disposizioni dello stesso art. 10.\n"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="29b61c7a-293f-46bb-b709-a3a5b7965709">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified" markup="styled">
-					<font isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Vi ricordiamo di tenere costantemente aggiornata la piattaforma <i>Beneficiary Module</i> al fine di avere disponibili tutte le informazioni necessarie per il prossimo Rapporto, come previsto all’art. 21- Rapporti della Convenzione.\n"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="10">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="d47caf6b-1641-42ec-8366-e8270a26f4b6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left" markup="styled">
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Per eventuali chiarimenti scrivere a <u>" + $P{emailSettore} + "</u>.\n"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="63" splitType="Prevent">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="925ca371-7d7e-4af3-8710-40b9dd631618">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left">
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Ringraziamo per la consueta collaborazione e inviamo distinti saluti."]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" x="53" y="27" width="495" height="36" uuid="2bef9e1a-82f3-4a91-acbb-baaf5ed7963d">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="10"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>La Dirigente Coordinatrice dell’Agenzia Nazionale Erasmus+ INDIRE</b>\nDott.ssa Sara Pagliai\no Funzionaria Amministrativa sua delegata"]]></textFieldExpression>
-			</textField>
-		</band>
-		<!--<band height="13">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="300" y="0" width="248" height="13" uuid="4974742c-386a-4fb3-b489-fdd0a3821d31">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right" markup="styled">
-					<font size="8" isItalic="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Documento informatico firmato digitalmente ai sensi del T.U. 445/2000 e del D.Lgs 82/2005 e rispettive norme collegate, il quale sostituisce il documento cartaceo e la firma autografa"]]></textFieldExpression>
-			</textField>
-		</band>-->
-	</detail>
-	<pageFooter>
-		<band height="149" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-			<image>
-				<reportElement x="0" y="60" width="595" height="89" uuid="57e90301-bbff-431d-b6ba-9b98ba3418b5"/>
-				<imageExpression><![CDATA["images/footer.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageFooter>
-</jasperReport>', '2026-05-21', '2444-12-31', 'b1eda115-b59f-4e3f-8e69-8eeb7400c781'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_rpt_template
-(id, cd_code, db_desc, xm_template, dt_inizio_validita, dt_fine_validita, id_tipo_documento)
-VALUES('25fd5f9d-6c96-4a06-a3cf-1358c628c5e9'::uuid, 'RIP_CHECKLIST', 'Checklist', '
-<!-- Created with Jaspersoft Studio version 6.18.1.final utlizzo versione della libreria JasperReports6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Checklist_Rapporti_Intermedi" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d96b8c7f-9317-4c0b-9314-e4f009d99876">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<property name="com.jaspersoft.studio.report.description" value=""/>
-	<style name="Table_TH" mode="Opaque" backcolor="#384557">
-		<box>
-			<pen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<topPen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<leftPen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<bottomPen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<rightPen lineWidth="0.5" lineColor="#7D7D7D"/>
-		</box>
-	</style>
-	<style name="Table_CH" mode="Opaque" backcolor="#BFE1FF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<topPen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<leftPen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<bottomPen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<rightPen lineWidth="0.5" lineColor="#7D7D7D"/>
-		</box>
-	</style>
-	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<topPen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<leftPen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<bottomPen lineWidth="0.5" lineColor="#7D7D7D"/>
-			<rightPen lineWidth="0.5" lineColor="#7D7D7D"/>
-		</box>
-	</style>
-	<style name="Table 1_TH" mode="Opaque" backcolor="#384557">
-		<box>
-			<pen lineWidth="0.5" lineColor="#898989"/>
-			<topPen lineWidth="0.5" lineColor="#898989"/>
-			<leftPen lineWidth="0.5" lineColor="#898989"/>
-			<bottomPen lineWidth="0.5" lineColor="#898989"/>
-			<rightPen lineWidth="0.5" lineColor="#898989"/>
-		</box>
-	</style>
-	<style name="Table 1_CH" mode="Opaque" backcolor="#BFE1FF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#898989"/>
-			<topPen lineWidth="0.5" lineColor="#898989"/>
-			<leftPen lineWidth="0.5" lineColor="#898989"/>
-			<bottomPen lineWidth="0.5" lineColor="#898989"/>
-			<rightPen lineWidth="0.5" lineColor="#898989"/>
-		</box>
-	</style>
-	<style name="Table 1_TD" mode="Opaque" backcolor="#FFFFFF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#898989"/>
-			<topPen lineWidth="0.5" lineColor="#898989"/>
-			<leftPen lineWidth="0.5" lineColor="#898989"/>
-			<bottomPen lineWidth="0.5" lineColor="#898989"/>
-			<rightPen lineWidth="0.5" lineColor="#898989"/>
-		</box>
-	</style>
-	<style name="Table 2_TH" mode="Opaque" backcolor="#2F5495">
-		<box>
-			<pen lineWidth="0.5" lineColor="#828282"/>
-			<topPen lineWidth="0.5" lineColor="#828282"/>
-			<leftPen lineWidth="0.5" lineColor="#828282"/>
-			<bottomPen lineWidth="0.5" lineColor="#828282"/>
-			<rightPen lineWidth="0.5" lineColor="#828282"/>
-		</box>
-	</style>
-	<style name="Table 2_CH" mode="Opaque" backcolor="#2F5495">
-		<box>
-			<pen lineWidth="0.5" lineColor="#828282"/>
-			<topPen lineWidth="0.5" lineColor="#828282"/>
-			<leftPen lineWidth="0.5" lineColor="#828282"/>
-			<bottomPen lineWidth="0.5" lineColor="#828282"/>
-			<rightPen lineWidth="0.5" lineColor="#828282"/>
-		</box>
-	</style>
-	<style name="Table 2_TD" mode="Opaque" backcolor="#FFFFFF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#828282"/>
-			<topPen lineWidth="0.5" lineColor="#828282"/>
-			<leftPen lineWidth="0.5" lineColor="#828282"/>
-			<bottomPen lineWidth="0.5" lineColor="#828282"/>
-			<rightPen lineWidth="0.5" lineColor="#828282"/>
-		</box>
-	</style>
-	<style name="Table 3_TH" mode="Opaque" backcolor="#F0F8FF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<topPen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<leftPen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<bottomPen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<rightPen lineWidth="0.5" lineColor="#8E8E8E"/>
-		</box>
-	</style>
-	<style name="Table 3_CH" mode="Opaque" backcolor="#2F5495">
-		<box>
-			<pen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<topPen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<leftPen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<bottomPen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<rightPen lineWidth="0.5" lineColor="#8E8E8E"/>
-		</box>
-	</style>
-	<style name="Table 3_TD" mode="Opaque" backcolor="#FFFFFF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<topPen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<leftPen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<bottomPen lineWidth="0.5" lineColor="#8E8E8E"/>
-			<rightPen lineWidth="0.5" lineColor="#8E8E8E"/>
-		</box>
-	</style>
-	<style name="Table 4_TH" mode="Opaque" backcolor="#F0F8FF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<topPen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<leftPen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<bottomPen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<rightPen lineWidth="0.5" lineColor="#8B8B8C"/>
-		</box>
-	</style>
-	<style name="Table 4_CH" mode="Opaque" backcolor="#2F5495">
-		<box>
-			<pen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<topPen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<leftPen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<bottomPen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<rightPen lineWidth="0.5" lineColor="#8B8B8C"/>
-		</box>
-	</style>
-	<style name="Table 4_TD" mode="Opaque" backcolor="#FFFFFF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<topPen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<leftPen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<bottomPen lineWidth="0.5" lineColor="#8B8B8C"/>
-			<rightPen lineWidth="0.5" lineColor="#8B8B8C"/>
-		</box>
-	</style>
-	<subDataset name="Dataset1" uuid="ee59b91f-7ca4-4fc2-b585-d9f61004cda6">
-		<queryString>
-			<![CDATA[]]>
-		</queryString>
-		<field name="proprieta" class="java.lang.String"/>
-		<field name="valore" class="java.lang.String"/>
-	</subDataset>
-	<subDataset name="Dataset2" uuid="23bbdee5-3692-42d0-8e13-895c37d2e676">
-		<queryString>
-			<![CDATA[]]>
-		</queryString>
-	</subDataset>
-	<subDataset name="CheckListDataSet" uuid="e4e22c7a-0e2a-4843-9c82-f166f5c1ca54">
-		<queryString>
-			<![CDATA[]]>
-		</queryString>
-		<field name="campo" class="java.lang.String"/>
-		<field name="valore" class="java.lang.String"/>
-		<field name="gruppo" class="java.lang.String"/>
-		<group name="gruppo">
-			<groupExpression><![CDATA[$F{gruppo}]]></groupExpression>
-		</group>
-	</subDataset>
-	<subDataset name="WPDataSet" uuid="06305e64-a856-4b90-a9ac-dff97c521a81">
-		<queryString>
-			<![CDATA[]]>
-		</queryString>
-		<field name="tipologia" class="java.lang.String"/>
-		<field name="titolo" class="java.lang.String"/>
-		<field name="stato" class="java.lang.String"/>
-	</subDataset>
-	<subDataset name="CheckListDataSet2" uuid="c1c0865a-0c6c-4284-8a78-180f027efbc8">
-		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-		<queryString>
-			<![CDATA[]]>
-		</queryString>
-		<field name="gruppo" class="java.lang.String"/>
-		<field name="campo" class="java.lang.String"/>
-		<field name="valore" class="java.lang.String"/>
-		<group name="gruppo">
-			<groupExpression><![CDATA[$F{gruppo}]]></groupExpression>
-		</group>
-	</subDataset>
-	<parameter name="isBozza" class="java.lang.Boolean"/>
-	<parameter name="actionTypeCode" class="java.lang.String"/>
-	<parameter name="data" class="java.lang.String"/>
-	<parameter name="tipoReport" class="java.lang.String"/>
-	<parameter name="note" class="java.lang.String"/>
-	<parameter name="descrizioneItalianoSettore" class="java.lang.String"/>
-	<parameter name="checklist" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="tabella" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="checklist2" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="workPackage" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="partenariati" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="firmatario" class="java.lang.String"/>
-	<queryString>
-		<![CDATA[]]>
-	</queryString>
-	<background>
-		<band height="802">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image>
-				<reportElement mode="Transparent" x="80" y="170" width="400" height="400" uuid="96a6a5a9-5f59-487e-b10c-8a3170c7df66">
-					<printWhenExpression><![CDATA[$P{isBozza}]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA["images/filigrana.png"]]></imageExpression>
-			</image>
-		</band>
-	</background>
-	<pageHeader>
-		<band height="151" splitType="Stretch">
-			<image>
-				<reportElement x="0" y="0" width="593" height="151" uuid="97e74663-f946-40b3-bb0b-2a4ac7a5a01a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<imageExpression><![CDATA["images/header_sollecito.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageHeader>
-	<columnHeader>
-		<band height="3"/>
-	</columnHeader>
-	<detail>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="af6f869b-3d30-459b-9038-1252740c8df0">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>" + $P{tipoReport} + " " + $P{actionTypeCode}  + " Settore " + $P{descrizioneItalianoSettore} + "\n" + $P{partenariati} + "</b>"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="30">
-			<componentElement>
-				<reportElement x="53" y="0" width="495" height="30" uuid="5fa10778-1309-4128-8c52-6330d6dc64b0">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
-					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
-					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
-					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
-					<datasetRun subDataset="Dataset1" uuid="df07c143-addc-4931-9493-f3c5a555280c">
-						<dataSourceExpression><![CDATA[$P{tabella}]]></dataSourceExpression>
-					</datasetRun>
-					<jr:columnGroup width="495" uuid="1e9d6940-7c3d-4352-8a14-8535d5d6bcd7">
-						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonne [2]"/>
-						<jr:tableHeader style="Table_TH" height="15" rowSpan="1">
-							<property name="com.jaspersoft.studio.unit.height" value="px"/>
-							<textField>
-								<reportElement x="0" y="0" width="495" height="15" forecolor="#FFFFFF" uuid="a0cfd701-b303-49d8-afee-8e5eb7d3ed29"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
-								<textFieldExpression><![CDATA["IDENTIFICAZIONE DEL PROGETTO"]]></textFieldExpression>
-							</textField>
-						</jr:tableHeader>
-						<jr:column width="170" uuid="21c64594-2979-4e18-8c17-5a784926a393">
-							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
-							<jr:detailCell style="Table_TD" height="15">
-								<property name="com.jaspersoft.studio.unit.height" value="px"/>
-								<textField textAdjust="StretchHeight">
-									<reportElement x="0" y="0" width="170" height="15" uuid="bf7261e7-e2e2-467a-9b0b-87b6f6dbd2ef">
-										<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-									</reportElement>
-									<textElement textAlignment="Left" verticalAlignment="Middle">
-										<paragraph leftIndent="5"/>
-									</textElement>
-									<textFieldExpression><![CDATA[$F{proprieta}]]></textFieldExpression>
-								</textField>
-							</jr:detailCell>
-						</jr:column>
-						<jr:column width="325" uuid="ff61a0aa-ccfe-45f4-aeb0-02c921bae247">
-							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
-							<jr:detailCell style="Table_TD" height="15">
-								<textField textAdjust="StretchHeight">
-									<reportElement x="0" y="0" width="325" height="15" uuid="28378d68-483b-4e96-b9e7-4580e9afa5cc">
-										<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-									</reportElement>
-									<textElement textAlignment="Left" verticalAlignment="Middle">
-										<paragraph leftIndent="5"/>
-									</textElement>
-									<textFieldExpression><![CDATA[$F{valore}]]></textFieldExpression>
-								</textField>
-							</jr:detailCell>
-						</jr:column>
-					</jr:columnGroup>
-					<jr:detail/>
-				</jr:table>
-			</componentElement>
-		</band>
-		<band height="30">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="60">
-			<printWhenExpression><![CDATA[$P{checklist}.getRecordCount() != 0]]></printWhenExpression>
-			<componentElement>
-				<reportElement x="53" y="0" width="495" height="60" uuid="a95617c9-6b07-4fa0-afc5-e78a8180503d">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
-					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 2_TH"/>
-					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 2_CH"/>
-					<property name="com.jaspersoft.studio.table.style.detail" value="Table 2_TD"/>
-				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="NoDataCell">
-					<datasetRun subDataset="CheckListDataSet" uuid="00042596-3d4a-4414-abbb-75a38caf3be2">
-						<dataSourceExpression><![CDATA[$P{checklist}]]></dataSourceExpression>
-					</datasetRun>
-					<jr:column width="210" uuid="74e4ad75-b46d-44ea-a366-a98b8c401043">
-						<jr:groupHeader groupName="gruppo">
-							<jr:cell style="Table 2_CH" height="30">
-								<box>
-									<pen lineWidth="1.0"/>
-									<rightPen lineWidth="0.0" lineColor="#2F5495"/>
-								</box>
-								<textField>
-									<reportElement x="0" y="0" width="210" height="30" forecolor="#FFFFFF" uuid="eac82cff-8a51-4659-a7c8-e387e6e427e0">
-										<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-									</reportElement>
-									<box>
-										<pen lineWidth="1.0"/>
-										<rightPen lineWidth="0.0" lineColor="#2F5495"/>
-									</box>
-									<textElement textAlignment="Left" verticalAlignment="Middle">
-										<font isBold="true"/>
-										<paragraph leftIndent="5"/>
-									</textElement>
-									<textFieldExpression><![CDATA[$F{gruppo}]]></textFieldExpression>
-								</textField>
-							</jr:cell>
-						</jr:groupHeader>
-						<jr:detailCell style="Table 2_TD" height="30">
-							<box>
-								<pen lineWidth="0.0" lineColor="#FFFFFF"/>
-								<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#828282"/>
-								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#828282"/>
-								<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#828282"/>
-								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#828282"/>
-							</box>
-							<textField textAdjust="StretchHeight">
-								<reportElement stretchType="ContainerHeight" x="0" y="0" width="210" height="30" uuid="41199177-fb83-44f6-b8ca-0ee2cefe795b">
-									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-									<printWhenExpression><![CDATA[$F{campo} != null]]></printWhenExpression>
-								</reportElement>
-								<box>
-									<pen lineWidth="1.0" lineColor="#AAAAAA"/>
-									<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#737373"/>
-									<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#737373"/>
-									<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#737373"/>
-									<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#737373"/>
-								</box>
-								<textElement verticalAlignment="Middle">
-									<paragraph leftIndent="5"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{campo}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:column width="285" uuid="d768a429-3176-4d2c-a906-f2664c406723">
-						<jr:groupHeader groupName="gruppo">
-							<jr:cell style="Table 2_CH" height="30">
-								<box>
-									<pen lineWidth="1.0"/>
-									<leftPen lineColor="#2F5495"/>
-								</box>
-							</jr:cell>
-						</jr:groupHeader>
-						<jr:detailCell style="Table 2_TD" height="30">
-							<box>
-								<pen lineWidth="0.0" lineColor="#FFFFFF"/>
-								<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#828282"/>
-								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#828282"/>
-								<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#828282"/>
-								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#828282"/>
-							</box>
-							<textField textAdjust="StretchHeight">
-								<reportElement stretchType="ContainerHeight" x="0" y="0" width="285" height="30" uuid="2b4e59b5-5684-4411-be1e-f97681beee90">
-									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-									<printWhenExpression><![CDATA[$F{valore} != null]]></printWhenExpression>
-								</reportElement>
-								<box topPadding="3" bottomPadding="3">
-									<pen lineColor="#AAAAAA"/>
-									<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#5F5F5F"/>
-									<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#5F5F5F"/>
-									<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#5F5F5F"/>
-									<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#5F5F5F"/>
-								</box>
-								<textElement verticalAlignment="Middle">
-									<paragraph leftIndent="5"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{valore}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:noData height="30">
-						<textField>
-							<reportElement x="0" y="0" width="495" height="30" uuid="cd41fffc-5c8d-4266-9f22-e40200908c12">
-								<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-							</reportElement>
-							<textElement verticalAlignment="Middle">
-								<paragraph leftIndent="5"/>
-							</textElement>
-							<textFieldExpression><![CDATA["Nessun check presente"]]></textFieldExpression>
-						</textField>
-					</jr:noData>
-				</jr:table>
-			</componentElement>
-		</band>
-		<band height="30">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="20">
-			<printWhenExpression><![CDATA[$P{actionTypeCode}.contains("KA220") && $P{workPackage}.getRecordCount() != 0]]></printWhenExpression>
-			<textField>
-				<reportElement x="53" y="0" width="495" height="20" uuid="a137d8e0-f8d0-4530-9948-b1c946e15e8f"/>
-				<textFieldExpression><![CDATA["Attività realizzate entro la data di scadenza dei " + $P{tipoReport} + ":"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="60">
-			<printWhenExpression><![CDATA[$P{actionTypeCode}.contains("KA220") &&  $P{workPackage}.getRecordCount() != 0]]></printWhenExpression>
-			<componentElement>
-				<reportElement x="53" y="0" width="495" height="60" uuid="393d38ed-1cc3-45a5-8877-564365885e12">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
-					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 3_TH"/>
-					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 3_CH"/>
-					<property name="com.jaspersoft.studio.table.style.detail" value="Table 3_TD"/>
-				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="NoDataCell">
-					<datasetRun subDataset="WPDataSet" uuid="12b6484d-3b4e-4e92-85be-074634bb1762">
-						<dataSourceExpression><![CDATA[$P{workPackage}]]></dataSourceExpression>
-					</datasetRun>
-					<jr:column width="90" uuid="6f8800b4-675c-41f1-9236-eae473bf9f9a">
-						<jr:columnHeader style="Table 3_CH" height="30">
-							<staticText>
-								<reportElement x="0" y="0" width="90" height="30" forecolor="#FFFFFF" uuid="f0abc315-73c4-4ec2-819d-b80e810a2a94">
-									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-								</reportElement>
-								<textElement textAlignment="Left" verticalAlignment="Middle">
-									<font isBold="true"/>
-									<paragraph leftIndent="5"/>
-								</textElement>
-								<text><![CDATA[TIPOLOGIA WP]]></text>
-							</staticText>
-						</jr:columnHeader>
-						<jr:detailCell style="Table 3_TD" height="30">
-							<textField textAdjust="StretchHeight">
-								<reportElement x="0" y="0" width="90" height="30" uuid="a4515f10-4fa8-4664-bb40-973febe051b5">
-									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-								</reportElement>
-								<textElement verticalAlignment="Middle">
-									<paragraph leftIndent="5"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{tipologia}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:column width="203" uuid="5fced6d4-dcf8-4445-93c2-c6bf46732983">
-						<jr:columnHeader style="Table 3_CH" height="30">
-							<staticText>
-								<reportElement x="0" y="0" width="203" height="30" forecolor="#FFFFFF" uuid="1ce6f852-c38b-4b47-8161-6b37ac0d2eef">
-									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-								</reportElement>
-								<textElement textAlignment="Left" verticalAlignment="Middle">
-									<font isBold="true"/>
-									<paragraph leftIndent="5"/>
-								</textElement>
-								<text><![CDATA[TITOLO]]></text>
-							</staticText>
-						</jr:columnHeader>
-						<jr:detailCell style="Table 3_TD" height="30">
-							<textField textAdjust="StretchHeight">
-								<reportElement x="0" y="0" width="203" height="30" uuid="4b4b3c3e-3381-475e-b40f-aa9946fafdb9">
-									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-								</reportElement>
-								<textElement verticalAlignment="Middle">
-									<paragraph leftIndent="5"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{titolo}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:column width="202" uuid="79d551f0-161b-4c9d-9b95-7347b4fe7cac">
-						<jr:columnHeader style="Table 3_CH" height="30">
-							<staticText>
-								<reportElement x="0" y="0" width="202" height="30" forecolor="#FFFFFF" uuid="a2ae6f39-1ac6-4cd5-866a-6dd30d6540e8">
-									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-								</reportElement>
-								<textElement textAlignment="Left" verticalAlignment="Middle">
-									<font isBold="true"/>
-									<paragraph leftIndent="5"/>
-								</textElement>
-								<text><![CDATA[STATO]]></text>
-							</staticText>
-						</jr:columnHeader>
-						<jr:detailCell style="Table 3_TD" height="30">
-							<textField textAdjust="StretchHeight">
-								<reportElement x="0" y="0" width="202" height="30" uuid="20972b0d-3629-4313-abae-8c43b865f479">
-									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-								</reportElement>
-								<textElement verticalAlignment="Middle">
-									<paragraph leftIndent="5"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{stato}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:noData height="30">
-						<textField>
-							<reportElement x="0" y="0" width="495" height="30" uuid="978524b4-5876-4a90-b954-21657846d524">
-								<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-							</reportElement>
-							<textElement verticalAlignment="Middle">
-								<paragraph leftIndent="5"/>
-							</textElement>
-							<textFieldExpression><![CDATA["Nessun Work Package presente"]]></textFieldExpression>
-						</textField>
-					</jr:noData>
-				</jr:table>
-			</componentElement>
-		</band>
-		<band height="30">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="60">
-			<printWhenExpression><![CDATA[$P{checklist2}.getRecordCount() != 0]]></printWhenExpression>
-			<componentElement>
-				<reportElement x="53" y="0" width="495" height="60" uuid="d2323151-8915-44dd-a081-69b7e88aa0df">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
-					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 4_TH"/>
-					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 4_CH"/>
-					<property name="com.jaspersoft.studio.table.style.detail" value="Table 4_TD"/>
-				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="NoDataCell">
-					<datasetRun subDataset="CheckListDataSet2" uuid="f31c0b7f-9e0b-484e-b087-66da0ae3bda7">
-						<dataSourceExpression><![CDATA[$P{checklist2}]]></dataSourceExpression>
-					</datasetRun>
-					<jr:column width="210" uuid="a2dadd91-5ff1-4d8b-a2ab-24021cc47d6a">
-						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
-						<jr:groupHeader groupName="gruppo">
-							<jr:cell style="Table 4_CH" height="30" rowSpan="1">
-								<textField>
-									<reportElement x="0" y="0" width="210" height="30" forecolor="#FFFFFF" uuid="c4ad41b9-7b19-4512-b934-9a74b82eabd0">
-										<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-									</reportElement>
-									<textElement textAlignment="Left" verticalAlignment="Middle">
-										<font isBold="true"/>
-										<paragraph leftIndent="5"/>
-									</textElement>
-									<textFieldExpression><![CDATA[$F{gruppo}]]></textFieldExpression>
-								</textField>
-							</jr:cell>
-						</jr:groupHeader>
-						<jr:detailCell style="Table 4_TD" height="30">
-							<box>
-								<pen lineWidth="0.0"/>
-								<topPen lineWidth="1.0"/>
-								<leftPen lineWidth="0.0"/>
-								<bottomPen lineWidth="0.0"/>
-								<rightPen lineWidth="0.0"/>
-							</box>
-							<textField textAdjust="StretchHeight">
-								<reportElement stretchType="ContainerHeight" x="0" y="0" width="210" height="30" uuid="18e61841-a53f-49cf-bffe-5022059b73c4">
-									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-									<printWhenExpression><![CDATA[$F{campo} != null]]></printWhenExpression>
-								</reportElement>
-								<box>
-									<topPen lineWidth="1.0" lineColor="#8C8C8C"/>
-									<leftPen lineWidth="1.0" lineColor="#8C8C8C"/>
-									<bottomPen lineWidth="1.0" lineColor="#8C8C8C"/>
-									<rightPen lineWidth="1.0" lineColor="#8C8C8C"/>
-								</box>
-								<textElement textAlignment="Left" verticalAlignment="Middle">
-									<paragraph leftIndent="5"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{campo}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:column width="285" uuid="ed06209a-5f51-4c4e-84a8-f53a92673bc4">
-						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
-						<jr:groupHeader groupName="gruppo">
-							<jr:cell style="Table 4_CH" height="30" rowSpan="1"/>
-						</jr:groupHeader>
-						<jr:detailCell style="Table 4_TD" height="30">
-							<box>
-								<topPen lineWidth="1.0"/>
-								<leftPen lineWidth="0.0"/>
-								<bottomPen lineWidth="0.0"/>
-								<rightPen lineWidth="0.0"/>
-							</box>
-							<textField textAdjust="StretchHeight">
-								<reportElement stretchType="ContainerHeight" x="0" y="0" width="285" height="30" uuid="1cd9b100-43a7-44c7-91cf-9018d8125021">
-									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-									<printWhenExpression><![CDATA[$F{valore} != null]]></printWhenExpression>
-								</reportElement>
-								<box topPadding="3" bottomPadding="3">
-									<topPen lineWidth="1.0" lineColor="#898989"/>
-									<leftPen lineWidth="1.0" lineColor="#898989"/>
-									<bottomPen lineWidth="1.0" lineColor="#898989"/>
-									<rightPen lineWidth="1.0" lineColor="#898989"/>
-								</box>
-								<textElement textAlignment="Left" verticalAlignment="Middle">
-									<paragraph leftIndent="5"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{valore}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:noData height="30">
-						<textField>
-							<reportElement x="0" y="0" width="495" height="30" uuid="5af28dc3-9684-4375-9070-ef00b5f29b37">
-								<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-							</reportElement>
-							<textElement verticalAlignment="Middle">
-								<paragraph leftIndent="5"/>
-							</textElement>
-							<textFieldExpression><![CDATA["Nessun check presente"]]></textFieldExpression>
-						</textField>
-					</jr:noData>
-				</jr:table>
-			</componentElement>
-		</band>
-		<band height="14">
-			<printWhenExpression><![CDATA[false]]></printWhenExpression>
-			<componentElement>
-				<reportElement x="53" y="0" width="495" height="14" uuid="ce5ab058-51c9-4e54-9aff-f4ad11120f2e">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
-					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
-					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
-					<property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
-				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="AllSectionsNoDetail">
-					<datasetRun subDataset="Dataset2" uuid="b9bb20ad-8f8c-4c6e-90a4-808774dd02ba"/>
-					<jr:column width="495" uuid="1a4cd11f-c94f-4133-96f2-0c9c0c56d073">
-						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
-						<jr:tableHeader style="Table 1_TH" height="15">
-							<property name="com.jaspersoft.studio.unit.height" value="px"/>
-							<textField>
-								<reportElement x="0" y="0" width="495" height="15" forecolor="#FFFFFF" uuid="d0f1f1a3-2b10-4edf-9da7-17677359b291"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
-								<textFieldExpression><![CDATA["NOTE"]]></textFieldExpression>
-							</textField>
-						</jr:tableHeader>
-						<jr:detailCell style="Table 1_TD" height="30"/>
-					</jr:column>
-				</jr:table>
-			</componentElement>
-		</band>
-		<band height="30">
-			<printWhenExpression><![CDATA[false]]></printWhenExpression>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="30" uuid="51217757-d189-4d8f-9e1d-be1f05e9a116"/>
-				<box>
-					<pen lineWidth="0.5" lineStyle="Solid" lineColor="#BDBDBD"/>
-					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#BDBDBD"/>
-					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#BDBDBD"/>
-					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#BDBDBD"/>
-					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#BDBDBD"/>
-				</box>
-				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="styled"/>
-				<textFieldExpression><![CDATA[$P{note}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="20">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="347" height="20" uuid="2b7d8898-7932-43c6-b171-4eab4d64d431"/>
-				<textElement textAlignment="Justified" markup="styled">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Persona dell’Ufficio Istruzione Superiore dell’Ag.Nazionale che ha visionato la documentazione:"]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="400" y="0" width="148" height="20" uuid="b744242f-d772-435d-a147-8d9a9cb3b693">
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left" markup="styled">
-					<font fontName="Arial" size="8.5" isBold="true"/>
-					<paragraph leftIndent="5"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{firmatario}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="20">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="400" y="0" width="148" height="20" uuid="3579f821-c632-4693-8e9f-354431bfa472">
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-				</reportElement>
-				<textElement markup="styled">
-					<font fontName="Arial" size="8.5"/>
-					<paragraph leftIndent="5"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Data: " + ($P{data} != null ?  $P{data} : "_______________________" )]]></textFieldExpression>
-			</textField>
-		</band>
-	</detail>
-	<pageFooter>
-		<band height="149" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-			<image>
-				<reportElement x="0" y="60" width="595" height="89" uuid="57e90301-bbff-431d-b6ba-9b98ba3418b5"/>
-				<imageExpression><![CDATA["images/footer.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageFooter>
-</jasperReport>', '2026-05-21', '2444-12-31', '7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_rpt_template
-(id, cd_code, db_desc, xm_template, dt_inizio_validita, dt_fine_validita, id_tipo_documento)
-VALUES('bb955592-65bc-4157-a174-cc383d60b8c9'::uuid, 'RIP_SOLL_INV_RPT', 'Sollecito invio report intermedio', '<!-- Created with Jaspersoft Studio version 6.18.1.final utlizzo versione della libreria JasperReports6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Sollecito_Invio_Report" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d96b8c7f-9317-4c0b-9314-e4f009d99876">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<parameter name="organizzazione" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="citta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="ka" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="settore" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="isBozza" class="java.lang.Boolean"/>
-	<parameter name="projectCode" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="azioneChiave" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="data" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataInvioRichiesta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataScadenzaRisposta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="tipoReport" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="pec" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="articolo1" class="java.lang.String">
-		<defaultValueExpression><![CDATA["ll.17.3.1"]]></defaultValueExpression>
-	</parameter>
-	<parameter name="articolo2" class="java.lang.String">
-		<defaultValueExpression><![CDATA["II.26"]]></defaultValueExpression>
-	</parameter>
-	<parameter name="emailSettore" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="descrizioneSettoreItaliano" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="call" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataScadenza" class="java.lang.String"/>
-	<queryString>
-		<![CDATA[]]>
-	</queryString>
-	<background>
-		<band height="802">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image>
-				<reportElement mode="Transparent" x="80" y="170" width="400" height="400" uuid="96a6a5a9-5f59-487e-b10c-8a3170c7df66">
-					<printWhenExpression><![CDATA[$P{isBozza}]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA["images/filigrana.png"]]></imageExpression>
-			</image>
-		</band>
-	</background>
-	<pageHeader>
-		<band height="151" splitType="Stretch">
-			<image>
-				<reportElement x="0" y="0" width="593" height="151" uuid="97e74663-f946-40b3-bb0b-2a4ac7a5a01a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<imageExpression><![CDATA["images/header_sollecito.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageHeader>
-	<columnHeader>
-		<band height="3"/>
-	</columnHeader>
-	<detail>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="a2610050-ca02-4f99-81f5-502569a8454d">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11" isBold="false" isItalic="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{data}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="13">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="acb66cf1-f634-49b7-adb4-b1436effc11f">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>Alla c.a. Rappresentante Legale</b>\n" + $P{organizzazione} + "\n" + $P{citta} ]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="af6f869b-3d30-459b-9038-1252740c8df0">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<!--<textFieldExpression><![CDATA["<b>OGGETTO: Programma Erasmus+ " + $P{ka} + " " + $P{descrizioneSettoreItaliano} + " – Call " + $P{call} +  "\n" +  "Sollecito Invio " + $P{tipoReport}  + "\nSCADENZA: " + $P{dataScadenza} + "</b>"]]></textFieldExpression>-->
-				<textFieldExpression><![CDATA["<b>Oggetto: Sollecito invio " + $P{tipoReport} + " - Erasmus+ " + $P{ka} + "-" + $P{settore} + "\nCodice progetto:  " +  $P{projectCode} + "\nSCADENZA: " + $P{dataScadenza} + "</b>"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="807f86e1-1e82-40f4-8296-15a4e462d477">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Gentile Rappresentante Legale,"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="18">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="4b7f3af9-91ea-4e34-9976-fa6aadcc6261">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified" markup="styled"/>
-				<textFieldExpression><![CDATA["in riferimento al Progetto " + $P{projectCode} + ", ed in ottemperanza a quanto indicato dalla Convenzione da lei sottoscritta, la informiamo che la sua organizzazione <b>non</b> ha provveduto ad effettuare la compilazione e l’invio on-line del <b>" +$P{tipoReport}+ "</b> entro 30 giorni dalla data indicata in Convenzione."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="4b1dc1e2-ebc8-4fa2-81a7-83b7d49a7623">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified">
-					<font isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["L’invio del " + $P{tipoReport} + " dovrà avvenire entro e non oltre il "+ $P{dataScadenza}+"."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="20">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="d47caf6b-1641-42ec-8366-e8270a26f4b6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Per eventuali chiarimenti scrivere a " + $P{emailSettore} + "."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="30">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="d47caf6b-1641-42ec-8366-e8270a26f4b6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Cordiali saluti,"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="50">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="2bef9e1a-82f3-4a91-acbb-baaf5ed7963d">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>				
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="10"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>La Dirigente Coordinatrice dell’Agenzia Nazionale Erasmus+ INDIRE</b>\nDott.ssa Sara Pagliai\no Funzionaria Amministrativa sua delegata"]]></textFieldExpression>
-			</textField>
-		</band>
-	</detail>
-	<pageFooter>
-		<band height="149" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-			<image>
-				<reportElement x="0" y="60" width="595" height="89" uuid="57e90301-bbff-431d-b6ba-9b98ba3418b5"/>
-				<imageExpression><![CDATA["images/footer.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageFooter>
-</jasperReport>', '2026-05-05', '2444-12-31', '267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_rpt_template
-(id, cd_code, db_desc, xm_template, dt_inizio_validita, dt_fine_validita, id_tipo_documento)
-VALUES('b9d93d08-3289-4c65-9a4e-6b6218fb661d'::uuid, 'RIP_SOLL_ULTIM_INV_RPT', 'Sollecito invio con ultimatum report intermedio', '<!-- Created with Jaspersoft Studio version 6.18.1.final utlizzo versione della libreria JasperReports6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Sollecito_Invio_Report" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d96b8c7f-9317-4c0b-9314-e4f009d99876">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<parameter name="organizzazione" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="citta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="ka" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="settore" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="isBozza" class="java.lang.Boolean"/>
-	<parameter name="projectCode" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="azioneChiave" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="data" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataInvioRichiesta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataScadenzaRisposta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="tipoReport" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="pec" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="articolo1" class="java.lang.String">
-		<defaultValueExpression><![CDATA["ll.17.3.1"]]></defaultValueExpression>
-	</parameter>
-	<parameter name="articolo2" class="java.lang.String">
-		<defaultValueExpression><![CDATA["II.26"]]></defaultValueExpression>
-	</parameter>
-	<parameter name="emailSettore" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="descrizioneSettoreItaliano" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="call" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataScadenza" class="java.lang.String"/>
-	<queryString>
-		<![CDATA[]]>
-	</queryString>
-	<background>
-		<band height="802">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image>
-				<reportElement mode="Transparent" x="80" y="170" width="400" height="400" uuid="96a6a5a9-5f59-487e-b10c-8a3170c7df66">
-					<printWhenExpression><![CDATA[$P{isBozza}]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA["images/filigrana.png"]]></imageExpression>
-			</image>
-		</band>
-	</background>
-	<pageHeader>
-		<band height="151" splitType="Stretch">
-			<image>
-				<reportElement x="0" y="0" width="593" height="151" uuid="97e74663-f946-40b3-bb0b-2a4ac7a5a01a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<imageExpression><![CDATA["images/header_sollecito.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageHeader>
-	<columnHeader>
-		<band height="3"/>
-	</columnHeader>
-	<detail>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="a2610050-ca02-4f99-81f5-502569a8454d">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11" isBold="false" isItalic="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{data}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="13">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="acb66cf1-f634-49b7-adb4-b1436effc11f">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>Alla c.a. Rappresentante Legale</b>\n" + $P{organizzazione} + "\n" + $P{citta} ]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="af6f869b-3d30-459b-9038-1252740c8df0">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<!--<textFieldExpression><![CDATA["<b>OGGETTO: Programma Erasmus+ " + $P{ka} + " " + $P{descrizioneSettoreItaliano} + " – Call " + $P{call} +  "\n" +  "Sollecito Invio " + $P{tipoReport}  + "\nSCADENZA: " + $P{dataScadenza} + "</b>"]]></textFieldExpression>-->
-				<textFieldExpression><![CDATA["<b>Oggetto: Secondo sollecito invio " + $P{tipoReport} + " - Erasmus+ " + $P{ka} + "-" + $P{settore} + "\nCodice progetto:  " +  $P{projectCode} + "\nSCADENZA: " + $P{dataScadenza} + "</b>"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="807f86e1-1e82-40f4-8296-15a4e462d477">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Gentile Rappresentante Legale,"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="18">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="4b7f3af9-91ea-4e34-9976-fa6aadcc6261">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified" markup="styled"/>
-				<textFieldExpression><![CDATA["in riferimento al Progetto " + $P{projectCode} + ", ed in ottemperanza a quanto indicato dalla Convenzione da lei sottoscritta, la informiamo che la sua organizzazione <b>non</b> ha provveduto ad effettuare la compilazione e l’invio on-line del <b>" +$P{tipoReport}+ "</b> entro 30 giorni dalla data indicata in Convenzione."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="4b1dc1e2-ebc8-4fa2-81a7-83b7d49a7623">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified">
-					<font isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["L’invio del " + $P{tipoReport} + " dovrà avvenire entro e non oltre il "+ $P{dataScadenza}+". In caso di mancato ricevimento l’Agenzia Nazionale, in base a quanto previsto dal regolamento comunitario, procederà alla rescissione della Convenzione e alla richiesta di rimborso dell’intero ammontare del prefinanziamento erogato, come indicato in Convenzione."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="20">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="d47caf6b-1641-42ec-8366-e8270a26f4b6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Per eventuali chiarimenti scrivere a " + $P{emailSettore} + "."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="30">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="d47caf6b-1641-42ec-8366-e8270a26f4b6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Cordiali saluti,"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="50">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="2bef9e1a-82f3-4a91-acbb-baaf5ed7963d">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>				
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="10"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>La Dirigente Coordinatrice dell’Agenzia Nazionale Erasmus+ INDIRE</b>\nDott.ssa Sara Pagliai\no Funzionaria Amministrativa sua delegata"]]></textFieldExpression>
-			</textField>
-		</band>
-	</detail>
-	<pageFooter>
-		<band height="149" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-			<image>
-				<reportElement x="0" y="60" width="595" height="89" uuid="57e90301-bbff-431d-b6ba-9b98ba3418b5"/>
-				<imageExpression><![CDATA["images/footer.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageFooter>
-</jasperReport>', '2026-05-05', '2444-12-31', '9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_rpt_template
-(id, cd_code, db_desc, xm_template, dt_inizio_validita, dt_fine_validita, id_tipo_documento)
-VALUES('45bca277-7b81-48c6-88e0-7602b9658c31'::uuid, 'RIP_SOLL_RETT_RPT', 'Sollecito integrazioni rettifiche report', '<!-- Created with Jaspersoft Studio version 6.18.1.final utlizzo versione della libreria JasperReports6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Sollecito_Integrazioni_Rettifiche_Report" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d96b8c7f-9317-4c0b-9314-e4f009d99876">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<parameter name="organizzazione" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="citta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="ka" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="settore" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="isBozza" class="java.lang.Boolean"/>
-	<parameter name="projectCode" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="actionTypeCode" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="data" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataComunicazione" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataScadenzaRisposta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="tipoReport" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="pec" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataScadenza" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<queryString>
-		<![CDATA[]]>
-	</queryString>
-	<background>
-		<band height="802">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image>
-				<reportElement mode="Transparent" x="80" y="170" width="400" height="400" uuid="96a6a5a9-5f59-487e-b10c-8a3170c7df66">
-					<printWhenExpression><![CDATA[$P{isBozza}]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA["images/filigrana.png"]]></imageExpression>
-			</image>
-		</band>
-	</background>
-	<pageHeader>
-		<band height="151" splitType="Stretch">
-			<image>
-				<reportElement x="0" y="0" width="593" height="151" uuid="97e74663-f946-40b3-bb0b-2a4ac7a5a01a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<imageExpression><![CDATA["images/header_sollecito.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageHeader>
-	<columnHeader>
-		<band height="3"/>
-	</columnHeader>
-	<detail>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="a2610050-ca02-4f99-81f5-502569a8454d">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11" isBold="false" isItalic="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{data}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="13">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="acb66cf1-f634-49b7-adb4-b1436effc11f">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>Alla c.a. Rappresentante Legale</b>\n" + $P{organizzazione} + "\n" + $P{citta} ]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="af6f869b-3d30-459b-9038-1252740c8df0">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>Oggetto: Primo sollecito richiesta integrazione " + $P{tipoReport} + " - Erasmus+ KA"+ $P{actionTypeCode} + "-" + $P{settore} + "\nCodice progetto:  " +  $P{projectCode} 
-+ "\nSCADENZA: " + $P{dataScadenza} + "</b>."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="807f86e1-1e82-40f4-8296-15a4e462d477">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Gentile Rappresentante Legale,"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="4b7f3af9-91ea-4e34-9976-fa6aadcc6261">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified" markup="styled"/>
-				<textFieldExpression><![CDATA["Con la presente si sollecita - con urgenza, entro il "  + $P{dataScadenza}+  " - un riscontro alla ns. richiesta del " + $P{dataComunicazione} + " inerente la richiesta di integrazioni del <b>" + $P{tipoReport} + "</b> da voi inviato."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="30">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="d47caf6b-1641-42ec-8366-e8270a26f4b6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Cordiali saluti,"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="50">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="2bef9e1a-82f3-4a91-acbb-baaf5ed7963d">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="10"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>La Dirigente Coordinatrice dell’Agenzia Nazionale Erasmus+ INDIRE</b>\nDott.ssa Sara Pagliai\no Funzionaria Amministrativa sua delegata"]]></textFieldExpression>
-			</textField>
-		</band>
-	</detail>
-	<pageFooter>
-		<band height="149" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-			<image>
-				<reportElement x="0" y="60" width="595" height="89" uuid="57e90301-bbff-431d-b6ba-9b98ba3418b5"/>
-				<imageExpression><![CDATA["images/footer.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageFooter>
-</jasperReport>', '2026-05-05', '2444-12-31', 'fb1c4c83-9820-4b2e-a973-1ad6456f10e8'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_rpt_template
-(id, cd_code, db_desc, xm_template, dt_inizio_validita, dt_fine_validita, id_tipo_documento)
-VALUES('f428f17d-2cc6-4a53-ac49-423220acb341'::uuid, 'RIP_SOLL_ULTIM_RPT', 'Sollecito integrazioni con ultimatum', '<!-- Created with Jaspersoft Studio version 6.18.1.final utlizzo versione della libreria JasperReports6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Sollecito_Integrazioni_con_Ultimatum" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d96b8c7f-9317-4c0b-9314-e4f009d99876">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<parameter name="organizzazione" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="citta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="ka" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="settore" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="isBozza" class="java.lang.Boolean">
-		<defaultValueExpression><![CDATA[true]]></defaultValueExpression>
-	</parameter>
-	<parameter name="projectCode" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="actionTypeCode" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="data" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataInvioRichiesta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataScadenzaRisposta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="tipoReport" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="pec" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="articolo1" class="java.lang.String">
-		<defaultValueExpression><![CDATA["ll.17.3.1"]]></defaultValueExpression>
-	</parameter>
-	<parameter name="articolo2" class="java.lang.String">
-		<defaultValueExpression><![CDATA["II.26"]]></defaultValueExpression>
-	</parameter>
-	<parameter name="emailSettore" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataComunicazione" class="java.lang.String">
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="protocolloRichiesta" class="java.lang.String">
-		<defaultValueExpression><![CDATA[null]]></defaultValueExpression>
-	</parameter>
-	<parameter name="protocolloSollecito" class="java.lang.String">
-		<defaultValueExpression><![CDATA[null]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataScadenza" class="java.lang.String"/>
-	<queryString>
-		<![CDATA[]]>
-	</queryString>
-	<variable name="isProtocolloRichiestaPresente" class="java.lang.Boolean">
-		<variableExpression><![CDATA[$P{protocolloRichiesta} != null && (!$P{protocolloRichiesta}.equals(""))]]></variableExpression>
-		<initialValueExpression><![CDATA[$P{protocolloRichiesta} != null && (!$P{protocolloRichiesta}.equals(""))]]></initialValueExpression>
-	</variable>
-	<variable name="isProtocolloSollecitoPresente" class="java.lang.Boolean">
-		<variableExpression><![CDATA[$P{protocolloSollecito} != null && (!$P{protocolloSollecito}.equals(""))]]></variableExpression>
-	</variable>
-	<background>
-		<band height="802">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image>
-				<reportElement mode="Transparent" x="80" y="170" width="400" height="400" uuid="96a6a5a9-5f59-487e-b10c-8a3170c7df66">
-					<printWhenExpression><![CDATA[$P{isBozza}]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA["images/filigrana.png"]]></imageExpression>
-			</image>
-		</band>
-	</background>
-	<pageHeader>
-		<band height="151" splitType="Stretch">
-			<image>
-				<reportElement x="0" y="0" width="593" height="151" uuid="97e74663-f946-40b3-bb0b-2a4ac7a5a01a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<imageExpression><![CDATA["images/header_sollecito.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageHeader>
-	<columnHeader>
-		<band height="3"/>
-	</columnHeader>
-	<detail>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="a2610050-ca02-4f99-81f5-502569a8454d">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11" isBold="false" isItalic="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{data}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="13">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="acb66cf1-f634-49b7-adb4-b1436effc11f">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>Alla c.a. Rappresentante Legale</b>\n" + $P{organizzazione} + "\n" + $P{citta} ]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="af6f869b-3d30-459b-9038-1252740c8df0">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>Oggetto: Secondo sollecito richiesta integrazione " + $P{tipoReport} + " - Erasmus+ KA"+ $P{actionTypeCode} + "-" + $P{settore} + "\nCodice progetto:  " +  $P{projectCode} + "\nSCADENZA: " + $P{dataScadenza} + "</b>."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="807f86e1-1e82-40f4-8296-15a4e462d477">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Gentile Rappresentante Legale,"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="18">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="4b7f3af9-91ea-4e34-9976-fa6aadcc6261">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified"/>
-				<textFieldExpression><![CDATA["Con la presente si sollecita - con urgenza entro il " + $P{dataScadenza} + " - all''invio delle integrazioni richieste come da nostra comunicazione del " + $P{dataComunicazione} + ($V{isProtocolloRichiestaPresente} ? (" (ns. Prot. "+ $P{protocolloRichiesta} +")") : "" ) + " e successivamente come da nostro sollecito del " + $P{dataInvioRichiesta} + ($V{isProtocolloSollecitoPresente} ? (" (ns. Prot. "+ $P{protocolloSollecito} +");") : ";" )]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="4b1dc1e2-ebc8-4fa2-81a7-83b7d49a7623">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified">
-					<font isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["In caso di mancato ricevimento l’Agenzia Nazionale, in base a quanto previsto dal regolamento comunitario, procederà alla rescissione della Convenzione e alla richiesta di rimborso dell’intero ammontare del prefinanziamento erogato, come indicato in Convenzione."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="20">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="d47caf6b-1641-42ec-8366-e8270a26f4b6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Per eventuali chiarimenti scrivere a " + $P{emailSettore} + "."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="30">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="d47caf6b-1641-42ec-8366-e8270a26f4b6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Cordiali saluti,"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="50">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="2bef9e1a-82f3-4a91-acbb-baaf5ed7963d">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>				
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="10"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>La Dirigente Coordinatrice dell’Agenzia Nazionale Erasmus+ INDIRE</b>\nDott.ssa Sara Pagliai\no Funzionaria Amministrativa sua delegata"]]></textFieldExpression>
-			</textField>
-		</band>
-	</detail>
-	<pageFooter>
-		<band height="149" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-			<image>
-				<reportElement x="0" y="60" width="595" height="89" uuid="57e90301-bbff-431d-b6ba-9b98ba3418b5"/>
-				<imageExpression><![CDATA["images/footer.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageFooter>
-</jasperReport>', '2026-05-05', '2444-12-31', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_rpt_template
-(id, cd_code, db_desc, xm_template, dt_inizio_validita, dt_fine_validita, id_tipo_documento)
-VALUES('c7d960e7-ae3b-431a-9e2d-ea72ef3ce3f8'::uuid, 'RIP_RIC_INT', 'Checklist richiesta integrazione', '<!-- Created with Jaspersoft Studio version 6.18.1.final utlizzo versione della libreria JasperReports6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Richiesta_Integrazione" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d96b8c7f-9317-4c0b-9314-e4f009d99876">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<topPen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<leftPen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<bottomPen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<rightPen lineWidth="0.5" lineColor="#FFFFFF"/>
-		</box>
-	</style>
-	<style name="Table_CH" mode="Opaque" backcolor="#BFE1FF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<topPen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<leftPen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<bottomPen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<rightPen lineWidth="0.5" lineColor="#FFFFFF"/>
-		</box>
-	</style>
-	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<topPen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<leftPen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<bottomPen lineWidth="0.5" lineColor="#FFFFFF"/>
-			<rightPen lineWidth="0.5" lineColor="#FFFFFF"/>
-		</box>
-	</style>
-	<subDataset name="Dataset1" uuid="7fb782a2-c0c3-4845-8d32-ee3937aae141">
-		<queryString>
-			<![CDATA[]]>
-		</queryString>
-		<field name="checked" class="java.lang.Boolean"/>
-		<field name="testo" class="java.lang.String"/>
-	</subDataset>
-	<parameter name="organizzazione" class="java.lang.String"/>
-	<parameter name="citta" class="java.lang.String"/>
-	<parameter name="ka" class="java.lang.String"/>
-	<parameter name="settore" class="java.lang.String"/>
-	<parameter name="isBozza" class="java.lang.Boolean"/>
-	<parameter name="projectCode" class="java.lang.String"/>
-	<parameter name="validazioni" class="java.lang.String"/>
-	<parameter name="actionTypeCode" class="java.lang.String"/>
-	<parameter name="data" class="java.lang.String"/>
-	<parameter name="dataScadenza" class="java.lang.String">
-		<parameterDescription><![CDATA[Data scadenza della richiesta]]></parameterDescription>
-		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
-	</parameter>
-	<parameter name="dataInvioRichiesta" class="java.lang.String"/>
-	<parameter name="dataScadenzaRisposta" class="java.lang.String"/>
-	<parameter name="tipoReport" class="java.lang.String"/>
-	<parameter name="pec" class="java.lang.String"/>
-	<parameter name="articolo1" class="java.lang.String">
-		<defaultValueExpression><![CDATA["ll.17.3.1"]]></defaultValueExpression>
-	</parameter>
-	<parameter name="articolo2" class="java.lang.String">
-		<defaultValueExpression><![CDATA["II.26"]]></defaultValueExpression>
-	</parameter>
-	<parameter name="emailSettore" class="java.lang.String"/>
-	<parameter name="descrizioneSettoreItaliano" class="java.lang.String"/>
-	<parameter name="call" class="java.lang.String"/>
-	<parameter name="tabella" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="note" class="java.lang.String"/>
-	<queryString>
-		<![CDATA[]]>
-	</queryString>
-	<background>
-		<band height="802">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image>
-				<reportElement mode="Transparent" x="80" y="170" width="400" height="400" uuid="96a6a5a9-5f59-487e-b10c-8a3170c7df66">
-					<printWhenExpression><![CDATA[$P{isBozza}]]></printWhenExpression>
-				</reportElement>
-				<imageExpression><![CDATA["images/filigrana.png"]]></imageExpression>
-			</image>
-		</band>
-	</background>
-	<pageHeader>
-		<band height="151" splitType="Stretch">
-			<image>
-				<reportElement x="0" y="0" width="593" height="151" uuid="97e74663-f946-40b3-bb0b-2a4ac7a5a01a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<imageExpression><![CDATA["images/header_sollecito.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageHeader>
-	<columnHeader>
-		<band height="3"/>
-	</columnHeader>
-	<detail>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="a2610050-ca02-4f99-81f5-502569a8454d">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11" isBold="false" isItalic="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{data}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="13">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="acb66cf1-f634-49b7-adb4-b1436effc11f">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>Alla c.a. Rappresentante Legale</b>\n" + $P{organizzazione} + "\n" + $P{citta} ]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="93fc8193-9bc2-4c74-ad7a-66af1301440f">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement markup="styled">
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>Oggetto: Richiesta integrazione " + $P{tipoReport} + " - Erasmus+ "+ $P{actionTypeCode} 
-+ "\nCodice progetto:  " +  $P{projectCode}
-+ "\nSCADENZA: " + $P{dataScadenza}  + "</b>."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="40">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="807f86e1-1e82-40f4-8296-15a4e462d477">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11" isBold="false" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Gentile Rappresentante Legale,"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="4b7f3af9-91ea-4e34-9976-fa6aadcc6261">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified"/>
-				<textFieldExpression><![CDATA["In riferimento al " + $P{tipoReport} + " del progetto Erasmus Plus in oggetto, inviato dalla sua organizzazione, la informiamo che in sede di valutazione formale abbiamo riscontrato che la documentazione non risulta corretta. \nCon la presente si chiede pertanto di integrare la documentazione secondo le seguenti indicazioni:"]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="20">
-			<componentElement>
-				<reportElement x="53" y="0" width="429" height="20" uuid="b32ccea5-6d5f-4bf5-ac28-2a16e54eeece">
-					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
-					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
-					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
-					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
-				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
-					<datasetRun subDataset="Dataset1" uuid="c4a67563-2f3a-4c43-9b72-4207f67a952c">
-						<dataSourceExpression><![CDATA[$P{tabella}]]></dataSourceExpression>
-					</datasetRun>
-					<jr:column width="30" uuid="83e61273-4f2a-403d-b09e-282e1635f9b4">
-						<jr:detailCell style="Table_TD" height="20">
-							<textField>
-								<reportElement x="9" y="1" width="12" height="12" uuid="f2b8a1c0-1111-2222-3333-444444444444">
-									<property name="net.sf.jasperreports.export.pdf.field.type" value="Check"/>
-									<property name="net.sf.jasperreports.export.pdf.field.check.type" value="Check"/>
-									<property name="net.sf.jasperreports.export.pdf.field.border.style" value="Solid"/>
-									<property name="net.sf.jasperreports.export.pdf.field.read.only" value="true"/>
-									<propertyExpression name="net.sf.jasperreports.export.pdf.field.checked"><![CDATA[Boolean.TRUE.equals($F{checked}) ? "true" : "false"]]></propertyExpression>
-								</reportElement>
-								<box>
-									<pen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-								</box>
-								<textFieldExpression><![CDATA[""]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:column width="399" uuid="7c0e05b0-2fe4-4b6b-b956-8390b354397f">
-						<jr:detailCell style="Table_TD" height="20">
-							<textField textAdjust="StretchHeight">
-								<reportElement x="0" y="0" width="399" height="20" uuid="f23cd130-ad73-4945-bc3f-14bb2909423f"/>
-								<box bottomPadding="5"/>
-								<textElement textAlignment="Justified" verticalAlignment="Top" markup="html"/>
-								<textFieldExpression><![CDATA[$F{testo}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-				</jr:table>
-			</componentElement>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="45">
-			<printWhenExpression><![CDATA[$P{note} != null && $P{note} != ""]]></printWhenExpression>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="15" width="495" height="30" uuid="2c756b69-115f-4295-87db-a2c2b0b12cb2">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
-					<property name="com.jaspersoft.studio.unit.spacingBefore" value="px"/>
-					<property name="com.jaspersoft.studio.unit.spacingAfter" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.5" lineStyle="Solid" lineColor="#BDBDBD"/>
-					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#BDBDBD"/>
-					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#BDBDBD"/>
-					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#BDBDBD"/>
-					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#BDBDBD"/>
-				</box>
-				<textElement textAlignment="Justified" markup="styled">
-					<paragraph leftIndent="5" rightIndent="5" spacingBefore="5" spacingAfter="5"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{note}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement mode="Opaque" x="53" y="0" width="494" height="15" forecolor="#FFFFFF" backcolor="#336699" uuid="3644a9a5-6e99-49a1-ae6c-2d3ee881da0b">
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-				</reportElement>
-				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
-					<paragraph leftIndent="5"/>
-				</textElement>
-				<text><![CDATA[NOTE RICHIESTA INTEGRAZIONE]]></text>
-			</staticText>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="1976b749-98cb-4bd9-8b45-05d8a8529e39">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Per eventuali chiarimenti scrivere a " + $P{emailSettore} + "."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="95972c78-545b-4479-888a-99834033ac33">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified">
-					<font isBold="true" isUnderline="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["L’invio del " + $P{tipoReport} + ", rettificato e modificato secondo le indicazioni richieste, dovrà avvenire il prima possibile e comunque entro e non oltre il " + $P{dataScadenza} + "."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="15">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="720ba078-5e48-4bba-8717-8cd0566929eb">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified">
-					<font isBold="true" isUnderline="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Si ricorda di allegare una nuova Dichiarazione d’onore, firmata dal Rappresentante Legale, con la data aggiornata al nuovo invio."]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="13">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-		</band>
-		<band height="104" splitType="Prevent">
-			<textField textAdjust="StretchHeight">
-				<reportElement x="53" y="0" width="495" height="13" uuid="3292aa13-0ee7-485f-87fa-1e4d038d8214">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified">
-					<font isBold="false" isUnderline="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["L’Agenzia Nazionale si riserva di valutare nuovamente il " + $P{tipoReport} + " prima di procedere all’approvazione."]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" x="53" y="28" width="495" height="13" uuid="d47caf6b-1641-42ec-8366-e8270a26f4b6">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement>
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Cordiali saluti,"]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" x="53" y="68" width="495" height="36" uuid="2bef9e1a-82f3-4a91-acbb-baaf5ed7963d">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Right" markup="styled">
-					<font fontName="Arial" size="10"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>La Dirigente Coordinatrice dell’Agenzia Nazionale Erasmus+ INDIRE</b>\nDott.ssa Sara Pagliai\no Funzionaria Amministrativa sua delegata"]]></textFieldExpression>
-			</textField>
-		</band>
-	</detail>
-	<pageFooter>
-		<band height="149" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-			<image>
-				<reportElement x="0" y="60" width="595" height="89" uuid="57e90301-bbff-431d-b6ba-9b98ba3418b5"/>
-				<imageExpression><![CDATA["images/footer.png"]]></imageExpression>
-			</image>
-		</band>
-	</pageFooter>
-</jasperReport>', '2026-05-05', '2444-12-31', 'ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid) ON CONFLICT DO NOTHING;
-
-/* TEMPLATE EMAIL */
-INSERT INTO eplusop.apl_mtd_eml_template
-(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
-VALUES('341753ba-8cca-48c0-bb4e-b92292f1eb8b'::uuid, 'RIP_COMUNICAZIONE_ESITO_PROGRESS', 'Email notifica esito Progress Report KA220', 'SELECT ''Programma ERASMUS+ - KA220 - Comunicazione esito Progress Report {{projectcode}}''', NULL, NULL, NULL, 'Gentile Beneficiario,<br /><br />
-con la presente si comunica che l&apos;Agenzia Nazionale Erasmus+ INDIRE ha concluso l&apos;analisi del Progress Report del progetto <br /><br />
-{{projectcode}}<br /><br />
-presentato entro la scadenza prevista.
-<br /><br />
-&Egrave; necessario accedere alla piattaforma MyErasmus tramite il link <a href="https://myerasmus.indire.it/eplusop">https://myerasmus.indire.it/eplusop</a> nella sezione Dossier Progetti per visualizzare e scaricare la documentazione relativa alla valutazione del Progress Report; si prega di seguire i passaggi indicati di seguito:<br /><br />
-<ol>
-	<li>Tramite il link riportato in questa email &egrave; possibile accedere alla piattaforma MyErasmus</li>
-	<li>Dal menù a sinistra seguire il percorso "Fasi processo amministrativo" -> "Dossier progetti"</li>
-	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice: {{projectcode}} .</li>
-	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
-	<li>All''interno del dossier, accedere alla sezione "Documenti".</li>
-	<li>Nei filtri di ricerca disponibili posizionarsi sul campoo Tipologia e selezionare dall''elenco la voce "Comunicazione esito Progress Report".</li>
-	<li>Attivare la ricerca facendo click sul pulsante "Cerca".</li>
-	<li>Dall''elenco dei risultati di ricerca sarà possibile visualizzare un''anteprima o effettuare il download del docuemnto.</li>
-	<ol type="a">
-			<li>Per visualizzare l''anteprima del documento cliccare sull''icona <span style="background-color:#3f51b5;color:#ffffff;font-size:10px;font-weight:bold;padding:1px 3px;border-radius:2px;">PDF</span> (simbolo del pdf) in corrispondenza della riga del risultato di ricerca di interesse.</li>
-			<li>Per attivare il download cliccare sull''icona <span style="color:#3f51b5;font-weight:bold;border-bottom:2px solid #3f51b5;">&#8595;</span> (freccia rivolta verso il basso con una linea sottostante) in corrispondenza della riga del risultato di ricerca di interesse.</li>	
-	</ol>
-</ol>
-<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
-	', 'NO ', '2026-05-21', '2444-12-31') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_eml_template
-(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
-VALUES('d0d5698f-1306-445b-8314-14ee3ac67748'::uuid, 'RIP_ULT_INV_RPT', 'Report Intermedi - Email notifica ultimatum sollecito richiesta invio report', 'SELECT ''Programma ERASMUS+ Secondo sollecito invio {{tipo_report}} - {{projectcode}}''', NULL, NULL, NULL, '
-Gentile Beneficiario,<br/>
-<br/>con la presente si invita a provvedere alla richiesta di {{tipo_richiesta}} relativa al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
-<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
-<br/>
-<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
-<ol>
-	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
-	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
-	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
-	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
-	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
-	<li>Selezionare la scheda "In carico".</li>
-	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
-	<li>Per evadere la richiesta fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
-</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
-
-<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
-', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_eml_template
-(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
-VALUES('18bb0713-ca2c-42d6-bacd-0841b513779e'::uuid, 'RIP_RICH_INT_ACC_PROG', 'Report Intermedi - Email notifica richiesta integrazione Accreditation Progress Report', 'SELECT ''Programma ERASMUS+ {{tipo_richiesta}} - {{projectcode}}''', NULL, NULL, NULL, '
-Gentile Beneficiario,<br/>
-<br/>con la presente si invita a provvedere alla {{tipo_richiesta}} relativa al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
-<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
-<br/>
-<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
-<ol>
-	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
-	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
-	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
-	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
-	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
-	<li>Selezionare la scheda "In carico".</li>
-	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
-	<li>Per evadere la richiesta <!--NO_KA220-->senza caricare allegati <!--/NO_KA220-->fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
-	<!--NO_KA220--><li>Qualora fosse necessario inserire degli allegati seguire le seguenti istruzioni:
-		<ol type="a">
-			<li>Cliccare su "Aggiungi allegati".</li>
-			<li>Per ciascun documento da caricare, cliccare sul pulsante "Scegli il file" nella riga corrispondente e selezionare il file dal proprio dispositivo. I documenti obbligatori sono contrassegnati da un asterisco rosso (*). &Egrave; possibile caricare documentazione ulteriore tramite la riga "Altro".</li>
-			<li>Dopo aver selezionato il file, cliccare sull''icona a forma di freccia blu rivolta verso l''alto nella stessa riga per completare il caricamento.</li>
-			<li>Ripetere i passaggi b e c per ciascun documento obbligatorio. Una volta caricato, ciascun file pu&ograve; essere scaricato, visualizzato in anteprima o eliminato; per aggiungere ulteriori file relativi alla stessa tipologia di documento, cliccare sul pulsante verde con il simbolo "+".</li>
-			<li>Dopo aver caricato tutti gli eventuali allegati, cliccare sul pulsante "Invia".</li>
-			<li>Confermare l''invio cliccando su "S&igrave;".</li>
-		</ol>
-	</li><!--/NO_KA220-->
-</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
-<br/>La documentazione trasmessa sar&agrave; valutata dall’Agenzia Nazionale. Al termine della verifica, con la chiusura della richiesta di integrazione, verr&agrave; inviata una comunicazione via mail contenente l''esito.
-
-<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
-', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_eml_template
-(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
-VALUES('d9d364c2-23c2-4a08-bab8-6ace2748b445'::uuid, 'RIP_SOLL_RICH_INT', 'Report Intermedi - Email notifica sollecito richiesta integrazione report', 'SELECT ''Programma ERASMUS+ {{tipo_richiesta}} - {{projectcode}}''', NULL, NULL, NULL, '
-Gentile Beneficiario,<br/>
-<br/>con la presente si sollecita l’invio dell’integrazione del {{tipo_report}} relativo al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
-
-<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
-<br/>
-<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
-<ol>
-	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
-	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
-	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
-	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
-	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
-	<li>Selezionare la scheda "In carico".</li>
-	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
-	<li>Per evadere la richiesta fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
-</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
-
-<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
-', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_eml_template
-(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
-VALUES('4e437351-7291-41cb-a881-0e10a009d81e'::uuid, 'RIP_SOLL_INV_RPT', 'Report Intermedi - Email notifica sollecito richiesta invio report', 'SELECT ''Programma ERASMUS+ Sollecito invio {{tipo_report}} - {{projectcode}}''', NULL, NULL, NULL, '
-Gentile Beneficiario,<br/>
-<br/>con la presente si sollecita con urgenza l’invio del {{tipo_report}} relativo al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
-<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
-<br/>
-<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
-<ol>
-	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
-	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
-	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
-	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
-	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
-	<li>Selezionare la scheda "In carico".</li>
-	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
-	<li>Per evadere la richiesta fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
-</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
-
-<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_eml_template
-(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
-VALUES('f909c838-9cee-46b5-aa23-10c2e95d58e1'::uuid, 'RIP_ULT_SOLL_RICH_INT', 'MAIL DI TU - Report Intermedi - Email notifica ultimatum sollecito richiesta integrazione report', 'SELECT ''Programma ERASMUS+ {{tipo_richiesta}} - {{projectcode}}''', NULL, NULL, NULL, '
-Gentile Beneficiario,<br/>
-<br/>con la presente si invita a provvedere alla richiesta di {{tipo_richiesta}} relativa al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
-<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
-<br/>
-<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
-<ol>
-	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
-	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
-	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
-	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
-	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
-	<li>Selezionare la scheda "In carico".</li>
-	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
-	<li>Per evadere la richiesta fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
-</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
-
-<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_eml_template
-(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
-VALUES('0274600c-6c88-4966-b762-f14067448376'::uuid, 'RIP_RICH_INT_PER', 'Email notifica  richiesta integrazione Periodic Report', 'SELECT ''Programma ERASMUS+ {{tipo_richiesta}} - {{projectcode}}''', NULL, NULL, NULL, '
-Gentile Beneficiario,<br/>
-<br/>con la presente si invita a provvedere alla {{tipo_richiesta}} relativa al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
-<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
-<br/>
-<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
-<ol>
-	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
-	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
-	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
-	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
-	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
-	<li>Selezionare la scheda "In carico".</li>
-	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
-	<li>Per evadere la richiesta <!--NO_KA220-->senza caricare allegati <!--/NO_KA220-->fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
-	<!--NO_KA220--><li>Qualora fosse necessario inserire degli allegati seguire le seguenti istruzioni:
-		<ol type="a">
-			<li>Cliccare su "Aggiungi allegati".</li>
-			<li>Per ciascun documento da caricare, cliccare sul pulsante "Scegli il file" nella riga corrispondente e selezionare il file dal proprio dispositivo. I documenti obbligatori sono contrassegnati da un asterisco rosso (*). &Egrave; possibile caricare documentazione ulteriore tramite la riga "Altro".</li>
-			<li>Dopo aver selezionato il file, cliccare sull''icona a forma di freccia blu rivolta verso l''alto nella stessa riga per completare il caricamento.</li>
-			<li>Ripetere i passaggi b e c per ciascun documento obbligatorio. Una volta caricato, ciascun file pu&ograve; essere scaricato, visualizzato in anteprima o eliminato; per aggiungere ulteriori file relativi alla stessa tipologia di documento, cliccare sul pulsante verde con il simbolo "+".</li>
-			<li>Dopo aver caricato tutti gli eventuali allegati, cliccare sul pulsante "Invia".</li>
-			<li>Confermare l''invio cliccando su "S&igrave;".</li>
-		</ol>
-	</li><!--/NO_KA220-->
-</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
-<br/>La documentazione trasmessa sar&agrave; valutata dall’Agenzia Nazionale. Al termine della verifica, con la chiusura della richiesta di integrazione, verr&agrave; inviata una comunicazione via mail contenente l''esito.
-
-<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
-', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_eml_template
-(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
-VALUES('f4360f15-ed2e-4fc6-bebc-86505f894566'::uuid, 'RIP_RICH_INT_PROG', 'Email notifica richiesta integrazione Progress Report', 'SELECT '' Programma ERASMUS+ {{tipo_richiesta}} - {{projectcode}}''', NULL, NULL, NULL, '
-Gentile Beneficiario,<br/>
-<br/>con la presente si invita a provvedere alla {{tipo_richiesta}} relativa al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
-<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
-<br/>
-<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
-<ol>
-	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
-	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
-	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
-	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
-	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
-	<li>Selezionare la scheda "In carico".</li>
-	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
-	<li>Per evadere la richiesta <!--NO_KA220-->senza caricare allegati <!--/NO_KA220-->fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
-	<!--NO_KA220--><li>Qualora fosse necessario inserire degli allegati seguire le seguenti istruzioni:
-		<ol type="a">
-			<li>Cliccare su "Aggiungi allegati".</li>
-			<li>Per ciascun documento da caricare, cliccare sul pulsante "Scegli il file" nella riga corrispondente e selezionare il file dal proprio dispositivo. I documenti obbligatori sono contrassegnati da un asterisco rosso (*). &Egrave; possibile caricare documentazione ulteriore tramite la riga "Altro".</li>
-			<li>Dopo aver selezionato il file, cliccare sull''icona a forma di freccia blu rivolta verso l''alto nella stessa riga per completare il caricamento.</li>
-			<li>Ripetere i passaggi b e c per ciascun documento obbligatorio. Una volta caricato, ciascun file pu&ograve; essere scaricato, visualizzato in anteprima o eliminato; per aggiungere ulteriori file relativi alla stessa tipologia di documento, cliccare sul pulsante verde con il simbolo "+".</li>
-			<li>Dopo aver caricato tutti gli eventuali allegati, cliccare sul pulsante "Invia".</li>
-			<li>Confermare l''invio cliccando su "S&igrave;".</li>
-		</ol>
-	</li><!--/NO_KA220-->
-</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
-<br/>La documentazione trasmessa sar&agrave; valutata dall’Agenzia Nazionale. Al termine della verifica, con la chiusura della richiesta di integrazione, verr&agrave; inviata una comunicazione via mail contenente l''esito.
-
-<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
-', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
-
-
--- ============================================================
--- MODULO 14: release/04_report/01_configurazioni_report.sql
--- ============================================================
-
--- CONFIGURAZIONI REPORT: CAMPI, REGOLE, STATI E DATI RIP
--- Sorgenti REL11: 65, 68, 71, 77, 89.
--- Sono inclusi solo gli INSERT. Gli UPDATE/DELETE storici sono esclusi.
--- INSERT resi ripetibili con ON CONFLICT DO NOTHING.
-
-/* Tipi documento checklist/emendamenti referenziati prima della loro definizione originale.
-   Anticipati per rispettare la FK di apl_mtd_doc_tipidoc_path.
-   Le INSERT originali restano nel modulo documenti; ON CONFLICT mantiene la ripetibilità. */
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('0a54272f-5461-465b-82e7-a4e21de9566f'::uuid, 'EME_MANDATE', 'EME - Allegare mandate', 'Documento mandate', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
-    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('0c825716-513a-4c09-9a1f-a98437a9ad23'::uuid, 'EME_RINUN_PART_USC', 'EME - Allegare rinuncia partner uscente', 'Rinuncia formale del partner uscente ', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
-    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('1a382cf9-1477-44cd-9f5a-f2f320aae435'::uuid, 'EME_DECRETO', 'EME - Decreto', 'Documento di decreto', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
-    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('1cde0f71-649f-4777-a339-6b2d0753ede0'::uuid, 'EME_IMPORTATO', 'EME - Emendamento Importato', 'Emendamento importato da URBI', 'NO', 'NO', 'YES', 'YES', 'YES', 0, 'NO', NULL, NULL, NULL)
-    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('526a27fd-e2ae-464c-bea1-670fcddc7d8d'::uuid, 'EME_SPESE_PART_USC', 'EME - Spese sostenute dal partner uscente', 'Eventuali spese già sostenute dal partner uscente', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
-    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('bed596fe-2d81-4ba3-8421-a2d71dace226'::uuid, 'EME_RIPART_ATT', 'EME - Ripartizione attività (KA2)', 'Ripartizione attività (KA2)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
-    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('eba7493c-6868-4ff6-86c0-d98d1b806b07'::uuid, 'EME_RICH_VAR_PDF', 'EME - Richiesta Variazione Non Firmata', 'Richiesta di variazione non firmata', 'NO', 'YES', 'NO', 'NO', 'NO', 0, 'NO', NULL, NULL, NULL)
-    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('f782a9ca-19c2-4968-a515-a258eb04f109'::uuid, 'EME_PRES_NUOVO_PART', 'EME - Presentazione del nuovo partner', 'Presentazione del nuovo partner (background, competenze, esperienza)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
-    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('f9fe7389-f712-4f54-a154-e552c0ba7ec8'::uuid, 'EME_DELEGA', 'EME - Delega', 'Delega', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL, NULL)
-    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
-
-/* CONFIGURAZIONE CAMPI SEZIONE CHECKLIST */
--- Allegati checklist: inseriti dopo la definizione delle sezioni referenziate.
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('89193204-a5f0-4a03-82a0-9c1decdd7e00'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '0a54272f-5461-465b-82e7-a4e21de9566f'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('9c0b0fb3-2d17-4a8a-b531-9e72b00d8134'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '0c825716-513a-4c09-9a1f-a98437a9ad23'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('058b89a1-e35f-4c14-88c4-73e324ddc3e4'::uuid, 'b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, '1a382cf9-1477-44cd-9f5a-f2f320aae435'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('6b9b436e-0f3d-4606-b97b-b12277194d2e'::uuid, '1c7f506d-d98a-4792-af36-8b1c935af52a'::uuid, '1cde0f71-649f-4777-a339-6b2d0753ede0'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('fba63da1-e512-463b-9718-89193d10586b'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '526a27fd-e2ae-464c-bea1-670fcddc7d8d'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('b663919e-2fb6-4f5c-8ef4-bdbf5f1eae52'::uuid, 'b3fbcaa1-b766-4740-a0c9-9b9d0e32870a'::uuid, '637c7abb-1373-4c41-879f-1d288e745a59'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('6c26d652-4d72-49cf-8bf9-58724432f3f5'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '6e527de4-f8aa-490a-a285-fdb587a933c3'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('371660ab-a545-4faf-addd-c593864ff3bf'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '792f0eb7-550a-4dc2-b76b-96c9b919aaf6'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('b43cc62f-ceaf-491b-aca9-d879f1e882b7'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '80f12589-d32c-43a2-b281-3df83afa992d'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('fec11796-0e03-4330-8e90-c3bea9090bb8'::uuid, 'c236f4f8-ec4c-4fe6-a0f8-e9677ede6d4f'::uuid, '88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('c877ea9c-4d0f-408a-a37a-74e5752fa95a'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'a582a6c9-9fb6-4149-9748-a84aa18ad086'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('4a22d0b8-8edd-4fde-80da-9ad264fcb305'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'ab02eb75-f299-4066-aa37-5d51fe75603c'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('c97f23f2-a1d4-4ea6-a3d2-3aa01174fa57'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'b719d179-61c9-4550-9dc7-0945e7c15954'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('ecbf669d-784c-4255-b2c6-2bda990d1cea'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'bed596fe-2d81-4ba3-8421-a2d71dace226'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('715683e5-09a4-49dd-b9e7-ca323d59d581'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'cc9295bb-aeac-422b-aff2-dca82089fc1d'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('221778e8-d7bf-4292-9fe7-404f0637383f'::uuid, '27fcdd0d-c901-4c95-ac70-446f81229f3f'::uuid, 'dccdba7c-1718-44cb-b81f-b9d16f90a079'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('7083bbfc-ab01-44b9-8410-6239fe212aa2'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'e4e7187f-f989-47b6-a086-156e57d3534d'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('00b5ffec-d129-4aa2-8ef8-c503b3ac0dc9'::uuid, '05643f45-1503-4a4b-a7bd-8e17d851189e'::uuid, 'e8a564fa-f322-44bf-a1dc-3ef03a7d738b'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('efc51626-afb6-46b3-b98b-6ac725c221ec'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'eba7493c-6868-4ff6-86c0-d98d1b806b07'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('248e6a75-43ae-408e-8033-6b280067c5e3'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'f172191d-3bd9-4a41-915d-07665e5fafcd'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('e98e7728-56c5-49ad-897d-f37617b5b813'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'f782a9ca-19c2-4968-a515-a258eb04f109'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('393bdd76-20f5-4a8a-81aa-03363607266c'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'f9fe7389-f712-4f54-a154-e552c0ba7ec8'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
-(id, id_path, id_tipo_documento)
-VALUES('0124a485-8b4d-4a2b-9be9-f9597f72f0d9'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'fb37773f-a23f-4bab-91aa-a1365e0923b8'::uuid)
-ON CONFLICT (id) DO NOTHING;
-
--- ============================================================
--- Gruppo richiesto dalle sezioni KA121 Interim Amendment
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INTERIM_AMENDMENT', 'KA121 Interim Amendment – Proroga e Importo massimo della sovvenzione ', NULL, 'NO', NULL, NULL, NULL, 'KA121', 80, 'YES', '2026-04-03 10:48:37.056', NULL, '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid)
-ON CONFLICT (id) DO UPDATE SET
-cd_gruppo = EXCLUDED.cd_gruppo,
-dl_gruppo = EXCLUDED.dl_gruppo,
-nt_html_info = EXCLUDED.nt_html_info,
-fl_propagabile_multi_progetto = EXCLUDED.fl_propagabile_multi_progetto,
-yr_call = EXCLUDED.yr_call,
-cd_round = EXCLUDED.cd_round,
-cd_settore = EXCLUDED.cd_settore,
-cd_ka = EXCLUDED.cd_ka,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita;
-id_tipo = EXCLUDED.id_tipo;
-
--- INSERT per ops_chk_mtd_sezione
--- ============================================================
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('60650797-a202-401e-8357-96a2d1c80f97'::uuid, '22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INT_RIDUZIONE_BUDGET', 'Richiesta Riduzione Budget Impact', 20, 'YES', 'NO', 'YES', NULL, '2026-04-03 11:04:08.805', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('d6576b62-f7cf-499f-889b-e85b1730cfd3'::uuid, '22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INT_EXP_ADD_GRANT_PROL', 'Explanation for prolongation and additional grant', 40, 'YES', 'NO', 'YES', NULL, '2026-04-03 11:04:08.826', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('51351645-eafd-44e6-810a-a27541a851c6'::uuid, '33c46d56-011c-4c9b-8870-c5d8efa14e85'::uuid, 'EME_CHK_FORM_PROTOCOLLO', 'Verifica protocollazione', 30, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.150', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('55c7feac-0433-4e7f-bd68-65c5a29fc212'::uuid, 'afc03d09-56d0-43fd-9ba4-9e180732aabe'::uuid, 'EME_CHK_IMPATTO_FINANZIARIO', 'Valutazione impatto finanziario complessivo', 20, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.182', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('9644b1f2-718f-4dcc-885e-c9932ecb4970'::uuid, '932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_MANDATE', 'Verifica mandate e dichiarazioni', 50, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.211', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('9be25044-014d-4de4-941b-24e30641136b'::uuid, 'bffd11f5-5a0e-474e-a1f9-4dd02a7473e9'::uuid, 'EME_CHK_PARERE_FINALE', 'Parere finale istruttorio', 20, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.224', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('80ad86fc-8de8-4d39-a215-d4b2d50974bf'::uuid, '932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_PARTNER_SUBENTRANTE', 'Verifica partner entrante', 40, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.211', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('ca6207e7-bd87-43be-a7b2-750781ed0c90'::uuid, '932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_PARTNER_USCENTE', 'Verifica partner uscente', 20, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.211', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('328371c7-4171-4c05-bc2c-87f1384f3a55'::uuid, '22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INT_AMEND_OTHER_REQ', 'Other Requests', 50, 'YES', 'NO', 'YES', NULL, '2026-04-03 11:04:08.841', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('fb81e64d-b1e0-4569-bc27-856612fa99d2'::uuid, '22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INT_AMEND_PROROGA', 'Proroga', 10, 'YES', 'NO', 'YES', NULL, '2026-04-03 11:04:08.826', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('f151a33d-f8bb-4616-9256-c149d30fa84b'::uuid, '22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INT_AMEND_BUDGET', 'Richiesta Aumento Budget Impact', 30, 'YES', 'NO', 'YES', NULL, '2026-04-03 11:04:08.805', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('64865367-2bec-47d1-a3b7-3e78752970bc'::uuid, '932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_COMUNICAZIONE_COORD', 'Verifica comunicazione coordinatore', 30, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.211', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('6d89bb3d-52b4-4a41-9652-0ad5c87d3ec1'::uuid, 'c8ae447f-4ee4-4bb0-95ed-f233144efefa'::uuid, 'EME_CHK_ALLEGATI_COMPLETEZZA', 'Completezza allegati richiesti', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.165', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('6b3a49aa-8b78-4faa-b3f4-7dfe5a2b4e13'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_CUP', 'Variazione CUP', 70, 'YES', 'NO', 'YES', NULL, '2026-03-10 16:22:56.694', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('7b8dadc0-115e-4360-b5b9-d9c2af5d8fb7'::uuid, '317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_CAMBIO_DATA', 'Verifica dati cambio data inizio attività', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:30:39.753', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('9cdbecc0-57c0-4970-8a6e-2a7590e9d013'::uuid, '21cbc379-c099-48e5-af93-3849bfd1950b'::uuid, 'EME_CHK_KA121_INT_AMEND', 'Verifica dati KA121 Interim Amendment', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 16:01:41.166', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('30120099-1cec-4772-a71e-2c95d26dcd72'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_CAMBIO_OID', 'Variazione OID Organizzazione', 20, 'YES', 'NO', 'YES', NULL, '2026-03-09 10:23:07.445', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('beb7fdc9-bd4d-4d9a-a27d-e4ba676a0fd3'::uuid, 'c8ae447f-4ee4-4bb0-95ed-f233144efefa'::uuid, 'EME_CHK_ALLEGATI_CONFORMITA', 'Conformità tipo documento e contenuto', 20, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.165', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('72a7a99c-6a7b-43e7-a111-7a40ba72b71f'::uuid, 'c8ae447f-4ee4-4bb0-95ed-f233144efefa'::uuid, 'EME_CHK_ALLEGATI_FIRMA', 'Verifica firma digitale allegati', 30, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.165', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('a30ce0e2-1b74-4e8f-a76d-e32cc24193a2'::uuid, 'bffd11f5-5a0e-474e-a1f9-4dd02a7473e9'::uuid, 'EME_CHK_CRITICITA', 'Segnalazione criticità istruttorie', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.224', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('67e40bbb-224f-461e-be54-828153922afd'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_DATI_PROGETTO', 'Coerenza dati progetto aggiornati', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.197', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('3bc091f8-7602-417d-9648-c7d1460b19e8'::uuid, '33c46d56-011c-4c9b-8870-c5d8efa14e85'::uuid, 'EME_CHK_FORM_COMPLETEZZA', 'Completezza formale richiesta', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.150', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('0c40a956-272d-4be6-bf9d-49c5cac7e3b5'::uuid, '33c46d56-011c-4c9b-8870-c5d8efa14e85'::uuid, 'EME_CHK_FORM_FIRMA', 'Verifica firma digitale', 20, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.150', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('f87b4a3e-2c3a-4b07-a802-487832e16d39'::uuid, '7f0328ee-466e-4ae1-ba7f-0ad51f323dff'::uuid, 'EME_RV_REFERENTE_OLS', 'Cambio referente OLS (KA1)', 30, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.295', NULL, NULL, 'NO', '2da82202-d59b-4bcf-84d4-7a78f5f57a64'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('a4f9c4e3-9eaf-466d-a20f-5b72a5168f55'::uuid, 'ab132d4c-237b-49c2-897d-cfe1713f4672'::uuid, 'EME_RV_PARTNER_USCENTE', 'Partner uscente', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.313', NULL, NULL, 'YES', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('57a1d956-27b2-4bc1-b1ff-e4d57fda60e2'::uuid, 'ab132d4c-237b-49c2-897d-cfe1713f4672'::uuid, 'EME_RV_PARTNER_ENTRANTE', 'Partner entrante', 40, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.313', NULL, NULL, 'YES', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('d27a9d4b-c87a-4f88-b0ca-9638f84f6b07'::uuid, 'f423de10-56d6-42b2-aae7-f3c090544850'::uuid, 'EME_RV_ENTE_USCENTE', 'Organizzazione uscente', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.333', NULL, NULL, 'YES', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('b22e6bc5-7e6c-4b7a-b35d-5a7e5f97a683'::uuid, 'f423de10-56d6-42b2-aae7-f3c090544850'::uuid, 'EME_RV_ENTE_ENTRANTE', 'Organizzazione entrante', 40, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.333', NULL, NULL, 'YES', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('b35e98a6-7c6d-47f7-97ec-712b7a7a1d3d'::uuid, '7f0328ee-466e-4ae1-ba7f-0ad51f323dff'::uuid, 'EME_RV_REFERENTE_RL', 'Cambio Rappresentante Legale', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.295', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita)
-
-VALUES('38c434a7-9613-4a9e-80b8-9ceba9068a8b'::uuid, 'EME_RV_KA210_RIDISTRIBUZIONE_ATTIVITA', 'KA210 – Ridistribuzione attività tra i partner e variazione importi relativi alle attività', '', 'NO', NULL, NULL, NULL, 'KA210', 50, 'YES', '2026-02-24 22:16:58.226', NULL)
-
-ON CONFLICT (id) DO UPDATE SET
-cd_gruppo = EXCLUDED.cd_gruppo,
-dl_gruppo = EXCLUDED.dl_gruppo,
-nt_html_info = EXCLUDED.nt_html_info,
-fl_propagabile_multi_progetto = EXCLUDED.fl_propagabile_multi_progetto,
-yr_call = EXCLUDED.yr_call,
-cd_round = EXCLUDED.cd_round,
-cd_settore = EXCLUDED.cd_settore,
-cd_ka = EXCLUDED.cd_ka,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('0a35b992-ef18-4a56-82e7-cdf08dbd0a16'::uuid, '38c434a7-9613-4a9e-80b8-9ceba9068a8b'::uuid, 'EME_RV_KA210_MOTIVAZIONE', 'Motivazione conferma degli obiettivi previsti in candidatura', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.348', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('be21a2e4-c07d-4a44-b6af-4667deae1b3f'::uuid, '38c434a7-9613-4a9e-80b8-9ceba9068a8b'::uuid, 'EME_RV_KA210_ACCORDO', 'Accordo tra i partner', 20, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.348', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('899b2845-4f03-4017-a7a4-7db2aa5e6f15'::uuid, '18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_DATA_INIZIO', 'Cambio data inizio attività', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.377', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('fdcebbda-0f35-4ff9-a1b8-4a26e10cb1e7'::uuid, '18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_EMENDAMENTO_UCRAINA', 'Emendamento Ucraina', 50, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.377', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('f8a7ca4f-3f5d-4d30-be7d-f3d76560bacd'::uuid, 'd1b7d493-4616-4d7f-b5ea-d6d86b056bbd'::uuid, 'EME_RV_KA220_RIP_BUDGET', 'Ripartizione budget tra work-package', 30, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.362', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('a4307430-1b06-4ccb-8786-94e449bbab16'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_VAR_DENOMINAZIONE', 'Variazione denominazione organizzazione', 10, 'YES', 'NO', 'YES', NULL, '2026-03-09 10:17:03.944', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('f7e3a9f6-9916-4c5d-9ec7-b1e4a4e5653b'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_CUP', 'Cambio CUP progetto', 70, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('e04f9e9e-f587-4c7d-936a-b44ac4a1f2f7'::uuid, '7f0328ee-466e-4ae1-ba7f-0ad51f323dff'::uuid, 'EME_RV_REFERENTE_PC', 'Cambio persona di contatto', 20, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.295', NULL, NULL, 'NO', '2da82202-d59b-4bcf-84d4-7a78f5f57a64'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('23cf2c6a-328c-4646-a364-9d523866786d'::uuid, '935f79db-7f10-4b48-988b-c1fe1ec74fbd'::uuid, 'EME_CHK_SEZ_PARERE_FINALE', 'Parere finale', 99, 'YES', 'NO', 'YES', NULL, '2026-03-10 14:11:07.076', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('1fa6bf83-fddb-4336-bea4-cc8684fef747'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_INDIRIZZO_SEDE', 'Variazione indirizzo sede legale', 30, 'YES', 'NO', 'YES', NULL, '2026-03-10 15:33:45.608', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('7bf037d6-2c7a-4fc0-9fb5-0edee2c333c0'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_IBAN', 'Variazione Iban/TU', 60, 'YES', 'NO', 'YES', NULL, '2026-03-10 16:16:34.302', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita)
-
-VALUES('3f93d8ea-ec8f-4bd4-ba19-07abb0ab83bb'::uuid, 'EME_CHK_KA210', 'Verifica dati Ridistribuzione attività tra i partner e variazione importi relativi alle attività KA210', NULL, 'NO', NULL, NULL, NULL, NULL, 80, 'YES', '2026-03-11 15:09:03.192', NULL)
-
-ON CONFLICT (id) DO UPDATE SET
-cd_gruppo = EXCLUDED.cd_gruppo,
-dl_gruppo = EXCLUDED.dl_gruppo,
-nt_html_info = EXCLUDED.nt_html_info,
-fl_propagabile_multi_progetto = EXCLUDED.fl_propagabile_multi_progetto,
-yr_call = EXCLUDED.yr_call,
-cd_round = EXCLUDED.cd_round,
-cd_settore = EXCLUDED.cd_settore,
-cd_ka = EXCLUDED.cd_ka,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('b2e41fd7-6b6d-4663-b6e0-4977b33ecc8b'::uuid, '3f93d8ea-ec8f-4bd4-ba19-07abb0ab83bb'::uuid, 'EME_CHK_KA210', 'Verifica dati KA210', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:11:35.635', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('7a87e60c-b31e-4795-810f-ab18910e06a9'::uuid, '317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_SOSPENSIONE_PROGETTO', 'Verifica dati sospensione progetto', 30, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:30:39.795', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('1456dfdd-11d9-40e4-9809-54f9db6583e7'::uuid, '317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_FORZA_MAGGIORE', 'Verifica dati causa di forza maggiore', 40, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:30:39.810', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('8580d4b5-e3ba-44d6-9a7a-3bebc770b5e0'::uuid, '317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_EMENDAMENTO_UCRAINA', 'Verifica selezione progetto per Emendamento Ucraina', 50, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:55:49.801', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('8a3cb782-96ec-4776-a393-e49af9799416'::uuid, 'a43bc6e3-965a-42d6-9cc4-aca619824825'::uuid, 'EME_CHK_RAPPRESENTANTE_LEGALE', 'Verifica dati rappresentante legale ', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:59.197', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('57ffbdb1-b942-44d7-9521-e88cecf42a2a'::uuid, '932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_TIPO_RICHIESTA', 'Tipologia richiesta coordinatore', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.211', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('a57b0dcf-2a38-4e07-ab39-89d1b9580975'::uuid, 'afc03d09-56d0-43fd-9ba4-9e180732aabe'::uuid, 'EME_CHK_ELEGGIBILITA_BUDGET', 'Eleggibilità e coerenza variazione budget', 10, 'YES', 'NO', 'NO', NULL, '2026-02-24 22:16:59.182', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('5f3e4b84-07e5-42d4-b793-414de804e366'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_CAMBIO_ASSETTO', 'Variazione cambio assetto', 40, 'YES', 'NO', 'YES', NULL, '2026-03-10 15:58:52.271', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('b7efdb18-eeb3-441f-9d99-31b7e87b8a39'::uuid, '18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_FORZA_MAGGIORE', 'Forza maggiore', 40, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.377', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('c2c1e1ae-87ae-4d2b-9c70-9c84321b7d3f'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_DENOMINAZIONE', 'Cambio Denominazione', 10, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('e0d9484c-62b7-4845-9f4f-cf2b2438e893'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_INDIRIZZO_SEDE', 'Cambio Indirizzo sede legale', 30, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('a1f27c10-1821-4f44-8fa9-2bc8e7e0a507'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_ASSETTO_CF', 'Cambio Assetto (accorpamenti)', 40, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('7d9f2f1c-b6f3-4b2a-967e-08a5f5931583'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_PEC', 'Cambio indirizzo PEC', 50, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('8e8f6740-3d96-4a2b-88ae-c39a499f939b'::uuid, '456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_DATI_ORG_IBAN', 'Cambio coordinate bancarie', 60, 'YES', 'YES', 'YES', NULL, '2026-02-24 22:16:58.262', NULL, NULL, 'NO', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('e55d6c40-2b18-4f70-8f97-8ed9b8e6dbbc'::uuid, 'd1b7d493-4616-4d7f-b5ea-d6d86b056bbd'::uuid, 'EME_RV_KA220_MOTIVAZIONE', 'Motivazione conferma degli obiettivi previsti in candidatura', 10, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.362', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('76a7eb17-0e9d-4a7c-bf5f-232c7df0b0a1'::uuid, 'd1b7d493-4616-4d7f-b5ea-d6d86b056bbd'::uuid, 'EME_RV_KA220_ACCORDO', 'Accordo tra i partner', 20, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.362', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('0ed70b4f-9b1e-4370-8f8a-3a28bcf95627'::uuid, '18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_PROROGA_DURATA_PROGETTO', 'Proroga Durata Progetto', 80, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.377', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('e6c34c59-2ec8-441b-b2ff-6e1c82c97f91'::uuid, '18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_SOSPENSIONE_DURATA_PROGETTO', 'Sospensione Durata Progetto', 30, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.377', NULL, NULL, 'NO', '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid, 'YES')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('3182be25-0eb2-4eaf-8e67-acba9a952d60'::uuid, 'a43bc6e3-965a-42d6-9cc4-aca619824825'::uuid, 'EME_CHK_PERSONA_DI_CONTATTO', 'Verifica dati persona di contatto', 20, 'YES', 'NO', 'YES', NULL, '2026-03-11 11:18:45.729', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('1974bf0b-58d9-4f28-9489-8e861480a866'::uuid, 'a43bc6e3-965a-42d6-9cc4-aca619824825'::uuid, 'EME_CHK_OLS_KA1', 'Verifica dati persona di contatto OLS (KA1)', 30, 'YES', 'NO', 'YES', NULL, '2026-03-11 11:18:45.749', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('eef53a64-6230-431d-a191-bd6c0e1a307c'::uuid, '37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_PEC', 'Variazione indirizzo PEC', 50, 'YES', 'NO', 'YES', NULL, '2026-03-10 16:04:47.930', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('7654523b-676f-415e-8608-4992a5362f3c'::uuid, '48969747-29ae-4d77-8c31-22dbf0efce5b'::uuid, 'EME_CHK_PARTNER_USCENTE_CONSORZIO', 'Verifica dati partner uscente', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 14:25:28.154', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('5f31790e-8859-47ef-b8a6-b93f97dc8bfb'::uuid, '48969747-29ae-4d77-8c31-22dbf0efce5b'::uuid, 'EME_CHK_PARTNER_ENTRANTE_CONSORZIO', 'Verifica dati partner entrante', 20, 'YES', 'NO', 'YES', NULL, '2026-03-11 14:37:39.487', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('ab37f546-282d-4251-810a-a0128e53a156'::uuid, '3276469b-3e86-4d05-ad29-3cc91cf3e780'::uuid, 'EME_CHK_ORGANIZZAZIONE_USCENTE', 'Verifica dati organizzazione uscente', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 14:53:27.392', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('4c975136-e001-4256-b0ea-8294a7bd5d3f'::uuid, '3276469b-3e86-4d05-ad29-3cc91cf3e780'::uuid, 'EME_CHK_ORGANIZZAZIONE_SUBENTRANTE', 'Verifica dati organizzazione entrante', 20, 'YES', 'NO', 'YES', NULL, '2026-03-11 14:53:27.410', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('dcd9ecf2-117d-430a-a64d-6d91b49bbfb9'::uuid, '0e97fb20-95d6-4f9d-978b-c836d10f9ab7'::uuid, 'EME_CHK_KA220', 'Verifica dati KA220', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:11:35.655', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione
-
-(id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
-
-VALUES('620ecf4b-b840-4b18-95d1-581419a0c7f0'::uuid, '317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_PROROGA_PROGETTO', 'Verifica dati proroga progetto', 20, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:30:39.774', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO')
-
-ON CONFLICT (id) DO UPDATE SET
-id_gruppo = EXCLUDED.id_gruppo,
-cd_sezione = EXCLUDED.cd_sezione,
-dl_descrizione = EXCLUDED.dl_descrizione,
-nr_ordine = EXCLUDED.nr_ordine,
-fl_attiva = EXCLUDED.fl_attiva,
-fl_minor_change = EXCLUDED.fl_minor_change,
-fl_richiede_emendamento = EXCLUDED.fl_richiede_emendamento,
-nt_note = EXCLUDED.nt_note,
-dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-dt_fine_validita = EXCLUDED.dt_fine_validita,
-ts_disabilitazione = EXCLUDED.ts_disabilitazione,
-fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
-fl_abilita_reject = EXCLUDED.fl_abilita_reject;
-
--- Allegati checklist: inseriti dopo la definizione delle sezioni referenziate.
-
-INSERT INTO eplusop.ops_chk_mtd_sezione_allegato
-(id, id_sezione, id_tipo_documento, fl_obbligatorio, fl_richiede_firma, fl_sostituibile, nr_ordine, nt_note, dt_inizio_validita, dt_fine_validita)
-VALUES('e48452df-b3f1-478c-87f3-303880dacc3b'::uuid, '2a291c1f-f926-474e-ac4e-cdc7bafd428c'::uuid, '1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid, 'NO', 'NO', 'YES', 1, NULL, '2026-05-11 12:30:21.400', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_sezione_allegato
-(id, id_sezione, id_tipo_documento, fl_obbligatorio, fl_richiede_firma, fl_sostituibile, nr_ordine, nt_note, dt_inizio_validita, dt_fine_validita)
-VALUES('2936d586-f7a1-45ed-98ca-5b2c1cd65657'::uuid, '476ff931-db24-430c-80b1-81357652802c'::uuid, '7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'NO', 'NO', 'YES', 1, 'Vari tipi di file per il report intermedio', '2026-05-14 17:14:58.491', NULL) ON CONFLICT DO NOTHING;
-
-
--- ============================================================
 -- MODULO 11: release/02_configurazioni_condivise/02_ambiti_macroambiti_testi.sql
 -- ============================================================
 
@@ -19185,6 +14788,1664 @@ Gentile Beneficiario,<br/>
 
 
 -- ============================================================
+-- MODULO 14: release/02_configurazioni_condivise/03_registro_richieste.sql
+-- ============================================================
+
+-- CONFIGURAZIONI REGISTRO RICHIESTE
+-- Sorgenti REL11: tipi richiesta, ruoli registro, funzioni mittente.
+-- Sono inclusi solo gli INSERT, resi ripetibili con ON CONFLICT DO NOTHING.
+
+/* TIPI DOCUMENTO REPORT NECESSARI ALLE TIPOLOGIE DI RICHIESTA
+   Anticipati dal modulo documenti/report per rispettare la FK. */
+/* TIPI DOCUMENTO */
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid, 'RIP_ULTIM_INV_RPT', 'Sollecito invio report con ultimatum', 'Documento sollecito invio report con ultimatum', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'RIP_CHKLIST_FILE', 'Checklist valutazione report', 'File checklist Myerasmus del report', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('b1eda115-b59f-4e3f-8e69-8eeb7400c781'::uuid, 'RIP_COM_ESITO', 'Comunicazione esito Progress Report', 'Comunicazione esito Progress Report KA220', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('d164ccc8-06e3-451c-a0b0-40001ec02010'::uuid, 'RIP_DOC_ALTRO', 'RPT - Altro', 'Altri file da allegare', 'NO', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid, 'RIP_FILE_REPORT', 'Caricamento file report intermedio', 'File PDF del report intermedio caricato manualmente o acquisito da PMM', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('0096416a-0044-45d5-8df9-61d2e25a965f'::uuid, 'RIP_RET_ACC_PROG_RPT', 'Richiesta rettifica accreditation progress report', 'Richiesta rettifica accreditation progress report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid, 'RIP_RET_PER_RPT', 'Richiesta rettifica periodic report', 'Richiesta rettifica periodic report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid, 'RIP_RET_PROG_RPT', 'Richiesta rettifica progress report', 'Richiesta rettifica progress report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid, 'RIP_SOLL_INV_RPT', 'Sollecito invio report intermedio', 'Documento sollecito invio report intermedio', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('fb1c4c83-9820-4b2e-a973-1ad6456f10e8'::uuid, 'RIP_SOLL_RPT', 'Sollecito integrazioni', 'Documento sollecito integrazioni', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, 'RIP_SOLL_ULTIM', 'Sollecito integrazioni con ultimatum', 'Documento sollecito con ultimatum', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+/* CONFIGURAZIONE RICHIESTE DI INTEGRAZIONE */
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'RIP_RET_ACC_PROG_RPT', 'Richiesta integrazione Accreditation Progress Report', 'YES', '0096416a-0044-45d5-8df9-61d2e25a965f'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'd78e2ce6-4f9c-4339-912b-3eae36a7549d'::uuid, NULL, 'NO', 2) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('a457b687-734a-4df4-80af-12248998b288'::uuid, 'RIP_RET_PER_RPT', 'Richiesta integrazione Periodic Report', 'YES', 'e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '629b0b42-ccfa-4b57-9075-45346cec3ad9'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'RIP_RET_PROG_RPT', 'Richiesta integrazione Progress Report', 'YES', 'ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '49eadc0e-02cb-4b3f-93d3-0908f9e86fe3'::uuid, NULL, 'NO', 1) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'RIP_SOLL_AC_PROG_RPT', 'Sollecito integrazione Accreditation Progress Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '40ed824d-f614-43b7-aefa-fc72d6cfd27b'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'RIP_SOLL_INV_RPT', 'Sollecito invio report', 'NO', '267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '6f1a454c-0c8c-42cf-8d32-03a3ffff3ab8'::uuid, NULL, 'NO', 4) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'RIP_SOLL_PER_RPT', 'Sollecito integrazione Periodic Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'b46d540c-096b-4c7e-9218-125cc22e67c8'::uuid, NULL, 'NO', 4) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'RIP_SOLL_PROG_RPT', 'Sollecito integrazione Progress Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'd76c3c0d-eb8e-4397-9567-4206d248ec57'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, 'RIP_SOLL_RETT_RPT', 'Sollecito integrazione report Intermedio', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'c731da1b-a17e-4dc5-b6bc-4e2aaa7ec52c'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, 'RIP_SOLL_ULTIM_RPT', 'Ultimatum integrazione report intermedio', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '553d237b-5a33-442d-ab9c-b675b6404143'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'RIP_ULTIM_AC_PRO_RPT', 'Ultimatum integrazione Accreditation Progress Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '987c4b9e-dd11-463f-b2e5-7c3f72fb59df'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'RIP_ULTIM_INV_RPT', 'Sollecito invio report con ultimatum', 'NO', '9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '63a6787b-bf0b-4d7c-b86e-dd8aac5e0d22'::uuid, NULL, 'NO', 4) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'RIP_ULTIM_PER_RPT', 'Ultimatum integrazione Periodic Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '02414983-0ea9-4ddc-8242-45da2f212afe'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'RIP_ULTIM_PROG_RPT', 'Ultimatum integrazione Progress Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '4d38946a-dc27-4996-bb40-1089e18f60c7'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
+
+/* RUOLI RICHIESTE */
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('a7fa9556-4e8a-4f10-81d1-e27dbafea3f4'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('5509a121-3031-4938-ae1e-244e9c6de5ca'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('543afac7-8102-4c3f-b442-e28be6fef6b2'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+/*INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('3ce80cfd-e1a0-431a-a3d7-dd8624ee7d70'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, 'DESTINATARIO');*/
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('e96fcb84-b14f-445d-be57-191c3bb60979'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('10d0a1ee-c636-4474-a5fd-ba7f204271c9'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('4a333a25-530d-4bc0-8e7b-368f3476c911'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+/*INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('703b41e0-5617-49ef-a890-90900797401a'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, 'MITTENTE');*/
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('fb2ae13e-f4a9-4f08-a084-a919108db6f1'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('7713bffc-9f8d-4733-bf08-c0d8d2fe7805'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('d429e828-1e1c-4fb3-a54f-847d24c957ab'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+/*INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('2c556470-46b1-4fc9-b4e3-24247a44ffe3'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, 'DESTINATARIO');*/
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('7f98df57-dc44-4d5e-b032-2cef7199d707'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('086c16f0-ff1e-4e5e-ab77-82df44d8a425'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('4555beb6-d3db-4961-ae58-5606a217ad9a'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+/*INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('02d36ce5-93e4-4ed0-aa50-84d3cdb89d54'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, 'DESTINATARIO');
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('536a4b98-b79a-4b0d-9ce6-9c3a65b65b8e'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, 'MITTENTE');
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('7010d0e8-d408-4a31-ba81-572d2043b51f'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, 'DESTINATARIO');*/
+-- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_SOLL_PROG_RPT
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('62d834c7-e3e1-443b-8d59-7db18d85be2e'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('804a5ef6-7c3f-416a-9556-af076b2f78bd'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('b2ac0e3b-96c3-4c8e-9ccb-7a124204f839'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+-- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_SOLL_PER_RPT
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('16c77c69-b6da-481c-b236-6bd53b25ac9a'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('69e90f02-c634-4c47-9c2f-15d2bdd915ad'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('766e60c3-6406-43d2-bbac-ebbf41c75400'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+-- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_SOLL_AC_PROG_RPT
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('b0d1e2a9-80c5-42fc-b850-f0d9ec6e6010'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('1d19a61a-8211-4a97-b431-f964ebc9f7ef'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('ce49ddf4-4694-426b-a587-61c28ad953d6'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+-- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_ULTIM_PROG_RPT
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('27ebf59c-8510-4677-9e7c-785c44483e94'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('6eaae6ca-4bc2-4213-bd4a-cabf978a797b'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('aac989a7-1301-45e1-930c-819af04a506b'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+-- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_ULTIM_PER_RPT
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('aeac1c9b-b40e-4315-84f1-2f3f8581aa92'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('c103b995-9836-489b-8901-49cde14c3b9d'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('c8ab534b-7de8-4406-bc3a-98ea129f67ce'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+-- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_ULTIM_AC_PRO_RPT
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('cbc115f8-4509-43fd-90ab-7331c0a90ce4'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('101e439a-ad79-45ae-954c-3d5a766cccc4'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('4d459a5a-b6f3-4371-8504-bb05b2e16df1'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('316fc829-4fb0-4baf-90ae-0c2683bf0a3e'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('361019f9-897d-4291-92d3-aab70e1c9843'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('6ee35bac-ff1b-48d3-9044-6883ed0516f7'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+/* CONFIGURAZIONE FUNZIONALITA' RICHIESTE MITTENTE */
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('41567154-0175-4082-80f6-76dcfcdf363c'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('fb87edd9-6945-4bc3-b330-6e1d05dfdc49'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('aa0b5585-d927-4f3c-b2a7-86ee2c1d7f72'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('c998edfe-e053-4ccc-a054-e1e3a689f62a'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+/*INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('b916f58c-76ad-48b1-905e-4983aeda2347'::uuid, '39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('2da8b83c-15b8-4698-b874-432b75bcd835'::uuid, '07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);*/
+--  OPS_PIC_CGF_FUNZIONI_RICHIESTE_MITTENTE RIP_SOLL_PROG_RPT
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('769850b8-bc86-46fc-831b-b09395d9eed3'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+--RIP_SOLL_AC_PROG_RPT
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('ceb06c4b-a58a-4c1a-bc95-390281d1a8c2'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+--RIP_SOLL_PER_RPT
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('3d412e1a-c33a-4cc6-80a2-d329cfd6aab3'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('6f22ac16-f4de-4635-9243-891ff51ab21c'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('ab48eb5e-69df-40bf-b6bb-c728e0ba228f'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('c8282af5-01f3-4e7e-a0b2-91226322c89f'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('ba274467-e445-42eb-b675-f5e0abed8a03'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+
+
+
+-- ============================================================
+-- MODULO AGGIUNTIVO: release/05_documenti_template/03_configurazione_allegati_emendamenti.sql
+-- ============================================================
+
+-- CONFIGURAZIONE ALLEGATI EMENDAMENTI
+-- Sorgente REL10: 3 - Configurazione Allegati.
+-- Sono inclusi solo gli INSERT (43), resi ripetibili.
+
+--- CAMBIARE I PATH SHEREPOINT PER OGNI AMBIENTE
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('6e527de4-f8aa-490a-a285-fdb587a933c3'::uuid, 'EME_ALTRO', 'EME - Altro', 'Altri tipi di file', 'YES', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('b719d179-61c9-4550-9dc7-0945e7c15954'::uuid, 'EME_CERT_CF_PIVA', 'EME - Certificato CF / Partita IVA', 'Certificato attribuzione codice fiscale o partita IVA', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('cc9295bb-aeac-422b-aff2-dca82089fc1d'::uuid, 'EME_DECRETO_RL', 'EME - Decreto Rappresentante Legale', 'Documento di decreto del rappresentante legale', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('792f0eb7-550a-4dc2-b76b-96c9b919aaf6'::uuid, 'EME_FORZA_MAGGIORE', 'EME - Allegati Forza Maggiore', 'Documentazione a supporto della causa di forza maggiore', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('a582a6c9-9fb6-4149-9748-a84aa18ad086'::uuid, 'EME_RICH_VAR', 'EME - Richiesta Variazione', 'Richiesta di variazione', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('80f12589-d32c-43a2-b281-3df83afa992d'::uuid, 'EME_RINUNCIA_PARTNER', 'EME - Rinuncia Partner Uscente', 'Rinuncia formale del partner uscente', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('ab02eb75-f299-4066-aa37-5d51fe75603c'::uuid, 'EME_RIPART_BUDGET', 'EME - Nuova Ripartizione Budget', 'Nuova ripartizione budget (se applicabile)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('f172191d-3bd9-4a41-915d-07665e5fafcd'::uuid, 'EME_RIPART_KA2', 'EME - Ripartizione KA2', 'Documento di ripartizione KA2', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('e4e7187f-f989-47b6-a086-156e57d3534d'::uuid, 'EME_VERB_NOMINA', 'EME - Verbale di nomina', 'Verbale di nomina', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('fb37773f-a23f-4bab-91aa-a1365e0923b8'::uuid, 'EME_VISURA_CAM', 'EME - Visura Camerale', 'Visura camerale aggiornata', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('e8a564fa-f322-44bf-a1dc-3ef03a7d738b'::uuid, 'EME_PRESA_VISIONE', 'EME - Documento di presa visione', 'Presa visione', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, 'EME_UNILATERALE', 'EME - Emendamento Unilaterale', 'Emendamento unilaterale', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('dccdba7c-1718-44cb-b81f-b9d16f90a079'::uuid, 'EME_BILATERALE', 'EME - Emendamento Bilaterale', 'Emendamento bilaterane', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('637c7abb-1373-4c41-879f-1d288e745a59'::uuid, 'EME_LETTERA_RIFIUTO', 'EME - Lettera di Rifiuto Richista di variazione', 'Lettera di Rifiuto Richista di variazione da parte di AN', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+------------------------------------------------------------------------------------------------------------
+
+INSERT INTO eplusop.ops_cfg_mailinglist_doc(id, cd_tipo_documento, ml_mailinglist, fl_settore_sch, fl_settore_adu, fl_settore_hed)
+VALUES('929a14e8-f04e-4af8-aa8a-e2b64a36f0db'::uuid, 'EME_RICH_VAR', 'xxx@indire.it', 'YES', 'YES', 'YES') ON CONFLICT DO NOTHING;
+
+------------------------------------------------------------------------------------------------------------
+
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint (id,id_unsr,pt_path,db_path,id_settore) VALUES
+	 ('c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,NULL,'/ERASMUS/EMENDAMENTI/RICHIESTA_DI_VARIAZIONE','Path emendamenti variaz.',NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('05643f45-1503-4a4b-a7bd-8e17d851189e'::uuid, NULL, '/ERASMUS/EMENDAMENTI/PRESA_VISIONE', 'Path emendamenti lett.presa v.', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('27fcdd0d-c901-4c95-ac70-446f81229f3f'::uuid, NULL, '/ERASMUS/EMENDAMENTI/BILATERALE', 'Path emendamenti bilaterali', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('c236f4f8-ec4c-4fe6-a0f8-e9677ede6d4f'::uuid, NULL, '/ERASMUS/EMENDAMENTI/UNILATERALE', 'Path emendamenti unilaterale', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('b3fbcaa1-b766-4740-a0c9-9b9d0e32870a'::uuid, NULL, '/ERASMUS/EMENDAMENTI/LETTERE_RIFIUTO', 'Path emendamenti lett.rifiuto', NULL) ON CONFLICT DO NOTHING;
+
+---------------------------------------
+
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('334c5aaa-2711-41fa-baa1-90f1e02f77ba'::uuid, '8ba27001-50db-439e-9acb-ba26d7d4bf77'::uuid, 'RIP_ACC_PRG_CHK_CAMBIO_TIPOLOGIA_ACCREDITAMENTO', 'La richiesta di cambio di tipologia di accreditamento è accettata ', NULL, 'BOOLEAN', 'NO', 10, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 12:08:15.602', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('e0cf7305-d1e7-417e-95d4-5a82b28c9b54'::uuid, '44c6d779-8fd8-4985-a531-523176ff1fbf'::uuid, 'RIP_ACC_PRG_CHK_ESITO_NOTE_INTERNE', 'Note interne', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('127a55af-56f9-400b-9578-386d8b8e75ca'::uuid, '44c6d779-8fd8-4985-a531-523176ff1fbf'::uuid, 'RIP_ACC_PRG_CHK_ESITO_VALORE', 'Esito', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT * FROM ( VALUES (''DV'', ''Da valutare''), (''POS'', ''Valutazione positiva''), (''NEG'', ''Valutazione negativa'') ) AS t(value, label);', NULL, 'DV', NULL, NULL, 'YES', '2026-04-24 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('9af72517-d7ca-467d-b44c-6e0ef5395a02'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 12:01:41.233', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('16624ae6-d0f3-47af-b180-c3a0dd2f2685'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_CORRISP_RAP_LEG', 'Il Rappresentante legale corrisponde a quello indicato nel PMM ', '<b>Il rappresentante legale non corrisponde a quello indicato nel PMM</b>', 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('035f0632-32ff-4b47-bc6c-d4bd9cbf2cc3'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH', 'È stata allegata la Dichiarazione d’Onore', '<b>La Dichiarazione d’onore non è stata allegata:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('921d7b5c-e1e8-4485-9c3d-d6c9c2991088'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH_FIRMA', 'La Dichiarazione d’Onore è stata firmata dal RL', '<b>Nella Dichiarazione d’onore manca la firma del Rappresentante Legale:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 21, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('8fa8a1f0-504a-4793-83fd-39a6511ca94b'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH_FIRMA_COERENTE', 'La Dichiarazione d’onore inviata è stata firmata dal RL risultante nella nostra banca dati', '<b>La Dichiarazione d’onore inviata non è stata firmata dal Rappresentante Legale risultante nella nostra banca dati {{NOME_COGNOME_RL}} ma da altra persona.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una si prega di predisporre dichiarazione, firmata dal Legale Rappresentante, in cui indicate che il firmatario della Dichiarazione d’Onore del report è il nuovo Rappresentante Legale; in caso di persona delegata alla firma in sostituzione del Rappresentante Legale occorre allegare alla candidatura il relativo Decreto di Nomina.', 'BOOLEAN', 'NO', 25, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('4ba75799-8d03-48f5-a451-0250d03f7447'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH_FIRMA_VALIDA', 'La firma digitale della Dichiarazione d’Onore è valida', '<b>La firma digitale della Dichiarazione d’onore non è valida:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 22, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('2a734bc8-0094-4265-8f9e-f27028d34e22'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH_PROGETTO_COERENTE', 'Il codice progetto della Dichiarazione d’onore corrisponde al codice progetto', '<b>Il codice progetto della Dichiarazione d’onore non corrisponde al codice progetto:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 24, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('d160813b-6687-4a92-a54c-1bf8799f65cd'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH_PROGETTO_LEGGIBILE', 'Il codice di progetto della Dichiarazione d’onore è leggibile', '<b>Il codice di progetto della Dichiarazione d’onore è illeggibile:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 23, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('e0b31c58-d672-4405-bd85-b12b7cd01468'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_REPORT_COMPLETO', 'L''Accreditation Progress Report è completo in tutte le sue parti', '<b>L''Accreditation Progress Report non è completo in tutte le sue parti.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('f95a8d15-b7e6-443c-b9d5-3ca2557d2ae4'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_DESC_ELEM_POSITIVI', 'Descrizione elementi particolarmente positivi', NULL, 'HIDDEN_TEXT', 'NO', 40, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('b5431210-2bbf-4236-9e20-afd51bdfdf63'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_DETTAGLIO', 'Dettaglio', NULL, 'TEXT', 'NO', 15, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-10-11 09:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 1000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('f76db585-e2ac-461f-87cb-86558eddb4c1'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_ELEMENTI_POSITIVI', 'Sono stati riscontrati elementi particolarmente positivi', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('9e3e7cf2-71dc-4ac7-8f35-0a853dd701cf'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_NOTE', 'Note', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('fd537248-796e-4707-bc6c-f3cc18954bf3'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_SITO_WEB', 'Sito web', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('d2c2d14a-351c-4467-b246-eefe2b66cacb'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_URL_SITO_WEB', 'URL', NULL, 'HIDDEN_TEXT', 'NO', 60, NULL, NULL, NULL, '\b(?:https?:\/\/|www\.)\S+\b', 'L’indirizzo web inserito non è valido', 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('56237dc0-72e7-408f-8eb8-9bd81ea17999'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_VALORE', 'Giudizio', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT g.cd_giudizio AS value,
+       g.db_label    AS label
+FROM eplusop.ops_prg_rip_giudizio g
+ORDER BY g.db_ordinamento;', NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('ca68112d-dce2-43f4-8662-944d3cb9832b'::uuid, '4516e7a8-362a-4d7c-9a0f-824a37656a0f'::uuid, 'RIP_ACC_PRG_CHK_NOTE_RICHIESTA_INTEGRAZIONE', 'Note da allegare alla richiesta integrazione', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('5a163c62-ec93-477c-99ba-9c446b781a6d'::uuid, 'a6163e15-b30c-4da7-a670-c113d163ea08'::uuid, 'RIP_ACC_PRG_CHK_REPORT_ASSENTE_FL_REPORT_ASSENTE', 'L''Accreditation Progress Report non è stato inviato', 'L''Accreditation Progress Report non è stato inviato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('c246aaec-e366-40cd-9021-19954056a205'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 45, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-05-20 11:58:41.972', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('707779cd-1aba-4765-b160-b66e6de7531a'::uuid, 'e09ab244-f882-4707-af6f-43f655772653'::uuid, 'RIP_PER_CHK_ESITO_NOTE_INTERNE', 'Note interne', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-15 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('eda5e27d-e5aa-42be-8450-3453238a9a85'::uuid, 'e09ab244-f882-4707-af6f-43f655772653'::uuid, 'RIP_PER_CHK_ESITO_VALORE', 'Esito', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT * FROM ( VALUES (''DV'', ''Da valutare''), (''POS'', ''Valutazione positiva''), (''NEG'', ''Valutazione negativa'') ) AS t(value, label);', NULL, 'DV', NULL, NULL, 'YES', '2026-04-15 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('dd9e506b-f64a-43ce-a420-6e02d3a20a20'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_CORRISP_RAP_LEG', 'Il Rappresentante legale corrisponde a quello indicato nel PMM ', '<b>Il rappresentante legale non corrisponde a quello indicato nel PMM</b>', 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('4537db6a-10b7-4bbf-8e81-0cdb84788b81'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH', 'È stata allegata la Dichiarazione d’Onore', '<b>La Dichiarazione d’onore non è stata allegata:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('43a946f3-1ed3-4607-9d07-769a2158fd97'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH_FIRMA', 'La Dichiarazione d’Onore è stata firmata dal RL', '<b>Nella Dichiarazione d’onore manca la firma del Rappresentante Legale:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 21, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('e5567cd9-8ca2-494a-8bd8-c71131533226'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH_FIRMA_COERENTE', 'La Dichiarazione d’onore inviata è stata firmata dal RL risultante nella nostra banca dati', '<b>La Dichiarazione d’onore inviata non è stata firmata dal Rappresentante Legale risultante nella nostra banca dati {{NOME_COGNOME_RL}} ma da altra persona.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una si prega di predisporre dichiarazione, firmata dal Legale Rappresentante, in cui indicate che il firmatario della Dichiarazione d’Onore del report è il nuovo Rappresentante Legale; in caso di persona delegata alla firma in sostituzione del Rappresentante Legale occorre allegare alla candidatura il relativo Decreto di Nomina.', 'BOOLEAN', 'NO', 25, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('b24c1104-d560-4173-a144-5a73e5ccf4d3'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH_FIRMA_VALIDA', 'La firma digitale della Dichiarazione d’Onore è valida', '<b>La firma digitale della Dichiarazione d’onore non è valida:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 22, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('bbe6d7ae-5a22-42f2-b918-a048245b7ba2'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH_PROGETTO_COERENTE', 'Il codice progetto della Dichiarazione d’onore corrisponde al codice progetto', '<b>Il codice progetto della Dichiarazione d’onore non corrisponde al codice progetto:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 24, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('d5851caf-3c5f-4beb-8bbc-a0be74b9e508'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH_PROGETTO_LEGGIBILE', 'Il codice di progetto della Dichiarazione d’onore è leggibile', '<b>Il codice di progetto della Dichiarazione d’onore è illeggibile:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 23, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('ba7d34a2-f151-4062-bd76-6f37efa0ce60'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_REPORT_COMPLETO', 'Il Periodic Report è completo in tutte le sue parti', '<b>Il periodic report non è completo in tutte le sue parti.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('537802b4-0850-40f9-8e76-c8bd4bae25a0'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_GIUDIZIO_DETTAGLIO', 'Dettaglio', NULL, 'TEXT', 'NO', 15, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-10-11 09:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 1000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('931692b4-5826-49b9-9c64-e444ec86ee4f'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_GIUDIZIO_VALORE', 'Giudizio', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT g.cd_giudizio AS value,
+       g.db_label    AS label
+FROM eplusop.ops_prg_rip_giudizio g
+ORDER BY g.db_ordinamento;', NULL, NULL, NULL, NULL, 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('381ab161-ccdd-4175-bb26-b7daafb17e81'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_FL_ALTRO_IMPORTO', 'E'' richiesto un ulteriore pre-finanziamento a Rapporto Periodico', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('7bf5e3e1-07e4-443d-a61c-43ae94c43e13'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_IMPORTO_SPESO_PRIMO_PREF', 'Importo speso primo prefinanziamento', NULL, 'DECIMAL', 'NO', 30, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('41cf7e5f-2a24-4cc0-a74a-dbc83281c3e9'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_IMP_RICHIESTO_SEC_PREF', 'Importo richiesto secondo prefinanziamento', NULL, 'DECIMAL', 'NO', 60, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('7df5a48c-9738-4b5a-a2ec-f2ee1c72ec72'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_IMP_TOT_ACCORDATO', 'Importo totale accordato', NULL, 'DECIMAL', 'NO', 10, NULL, 'select ed.max_amount_of_total_budget_value || ''''  from eu_datasheet ed where ed.project_code = ''{project_code}'' and ed.payment_order_number = 0', NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('e819ffda-17e4-4a8d-b245-3d2ec589c3c8'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_PERC_SPESA_PRIMO_PREF', 'Percentuale spesa primo prefinanziamento', NULL, 'NUMBER', 'NO', 40, NULL, NULL, NULL, '^(?:100(?:[.,]0{1,2})?|[1-9]?[0-9](?:[.,][0-9]{1,2})?)$', 'Inserire un valore minore o uguale a 100', 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('445ad34e-4b08-428b-a603-133781c44842'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_PRIMO_PREF', 'Primo prefinanziamento', 'Primo prefinanziamento pagato', 'DECIMAL', 'NO', 20, NULL, 'select ed.prefinancing_payment_amount || '''' from eu_datasheet ed where ed.project_code = ''{project_code}'' and ed.payment_order_number = 0', NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('8e16625d-5bc2-4bf1-b3ff-23c526ebae06'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_SEC_PREF_DA_EROGARE', 'Secondo prefinanziamento da erogare', NULL, 'DECIMAL', 'NO', 80, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('ca87b795-d8b4-465a-b1cb-6cea674ccf00'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_SEC_PREF_MAX_IMP_SPETT', 'Secondo prefinanziamento spettante (importo massimo)', NULL, 'DECIMAL', 'NO', 70, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('bc9d1f07-06ef-4790-947b-03f8d9fb0e5d'::uuid, '946aae2e-deba-4be3-95c7-9344defef242'::uuid, 'RIP_PER_CHK_KA171_CHANGE_DURATION_GRANT', 'Shorten/prolong grant agreement duration to 24/36 months', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 13:15:17.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('1a6b4cd0-d5fa-4922-8524-cb49f23b1a9d'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 12:01:41.233', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('48a26056-2026-4feb-9c93-389411a93145'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_CORRISP_RAP_LEG', 'Il Rappresentante legale corrisponde a quello indicato nel PMM ', '<b>Il rappresentante legale non corrisponde a quello indicato nel PMM</b>', 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('9034ba84-04c3-4a6d-9d85-61b724c90761'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH', 'È stata allegata la Dichiarazione d’Onore', '<b>La Dichiarazione d’onore non è stata allegata:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('aea90439-ca8a-4750-b466-71c78ca7f45e'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH_FIRMA', 'La Dichiarazione d’Onore è stata firmata dal RL', '<b>Nella Dichiarazione d’onore manca la firma del Rappresentante Legale:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 21, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('af9dd312-9bd0-4368-94fd-80b3f2865740'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH_FIRMA_COERENTE', 'La Dichiarazione d’onore inviata è stata firmata dal RL risultante nella nostra banca dati', '<b>La Dichiarazione d’onore inviata non è stata firmata dal Rappresentante Legale risultante nella nostra banca dati {{NOME_COGNOME_RL}} ma da altra persona.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una si prega di predisporre dichiarazione, firmata dal Legale Rappresentante, in cui indicate che il firmatario della Dichiarazione d’Onore del report è il nuovo Rappresentante Legale; in caso di persona delegata alla firma in sostituzione del Rappresentante Legale occorre allegare alla candidatura il relativo Decreto di Nomina.', 'BOOLEAN', 'NO', 25, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('cd920277-29ee-44d1-947e-4456ddbec565'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH_FIRMA_VALIDA', 'La firma digitale della Dichiarazione d’Onore è valida', '<b>La firma digitale della Dichiarazione d’onore non è valida:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 22, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('d236c426-5c42-4c27-961b-45368b564594'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH_PROGETTO_COERENTE', 'Il codice progetto della Dichiarazione d’onore corrisponde al codice progetto', '<b>Il codice progetto della Dichiarazione d’onore non corrisponde al codice progetto:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 24, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('54b0b5ef-ea32-478f-869d-d9fdfe254f2b'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH_PROGETTO_LEGGIBILE', 'Il codice di progetto della Dichiarazione d’onore è leggibile', '<b>Il codice di progetto della Dichiarazione d’onore è illeggibile:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 23, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('f89794b3-2213-4a14-a299-31eef6826334'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_REPORT_COMPLETO', 'Il Periodic Report è completo in tutte le sue parti', '<b>Il Periodic Report non è completo in tutte le sue parti.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('1193ce41-fed4-4cee-817a-6bfb59ecc630'::uuid, '946aae2e-deba-4be3-95c7-9344defef242'::uuid, 'RIP_PER_CHK_KA171_REQ_ADDITIONAL_FUNDING', 'Request additional funding for your project following a possible redistribution of funds', NULL, 'BOOLEAN', 'NO', 10, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 13:15:17.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('d227bfc7-d640-440b-a779-5cf9efed4d0b'::uuid, '946aae2e-deba-4be3-95c7-9344defef242'::uuid, 'RIP_PER_CHK_KA171_RETURN_FUNDS_AN', 'Return funds to the National Agency', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 13:15:17.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('c4809799-36de-4470-b2de-11f71ed87d57'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 45, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-05-20 11:58:41.972', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('2a434cf8-f290-4918-bbbe-d3f3f2268c4b'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_ALTRE_ATTIVITA', 'Sono descritte le attività svolte da altre organizzazioni eventualmente coinvolte e non formalmente partner del progetto?', NULL, 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('c663e986-b47d-42a7-b50f-77775ab9a70b'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('44b80b70-740e-478d-bccd-4db29498e03a'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_ATTIVITA_MONITORAGGIO', 'Sono state svolte attività di monitoraggio?', 'Dal report si evince che <b>non sono state svolte attività di monitoraggio.</b> Si prega di riaccedere al report in BM, inserire indicazioni sulle attività di monitoraggio o le motivazioni per cui non sono state ancora effettuate e rinviare il report on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato.', 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('fed60519-f604-4b88-8233-69ba8a17409d'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_COLLABORAZIONE_PARTNER', 'La collaborazione dei partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('abdcf9e8-9cbd-4cd1-9b99-2d03a0c46194'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('10d5a747-5440-46fe-914d-5148378aae1e'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('378a0b17-6822-40bc-b3ad-d255d7954cc2'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('09d6927a-38a1-4a74-9579-31003b8b1cb7'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 41, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('61dac7b3-ffca-4102-9183-f9620bc840d4'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_WP_AGGIORNATI', 'Nel BM i WP (descrizione WP, date attività, ecc.) sono aggiornati', '<b>I dati relativi ai WP (descrizione, date attività, ecc.) non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 70, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('8228cc66-2893-40e2-a3f6-d35435c943cd'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 81, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('c4aa622f-4449-4104-85ee-4bc3f0ac2c15'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_IMP_RICHIESTO_SEC_PREF', 'Importo richiesto secondo prefinanziamento', NULL, 'DECIMAL', 'NO', 40, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('b5919674-18a2-45d9-9e99-4273ce308ad6'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_IMP_TOT_ACCORDATO', 'Importo totale accordato', NULL, 'DECIMAL', 'NO', 10, NULL, 'select ed.max_amount_of_total_budget_value || ''''  from eu_datasheet ed where ed.project_code = ''{project_code}'' and ed.payment_order_number = 0', NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('3bf858bf-084e-4ca1-8483-0f9a25be72ee'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_PERC_SPESA_PRIMO_PREF', 'Percentuale spesa primo prefinanziamento', NULL, 'NUMBER', 'NO', 30, NULL, NULL, NULL, '^(?:100(?:[.,]0{1,2})?|[1-9]?[0-9](?:[.,][0-9]{1,2})?)$', 'Inserire un valore minore o uguale a 100', 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('f0adc86f-3669-4542-ab56-0a908c9ed93d'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_PRIMO_PREF', 'Primo prefinanziamento', 'Primo prefinanziamento pagato', 'DECIMAL', 'NO', 20, NULL, 'select ed.prefinancing_payment_amount || '''' from eu_datasheet ed where ed.project_code = ''{project_code}'' and ed.payment_order_number = 0', NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('3ec56722-68b2-4f86-88fe-20537541df21'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_SEC_PREF_DA_EROGARE', 'Secondo prefinanziamento da erogare', NULL, 'DECIMAL', 'NO', 60, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('c014132c-6c08-44c8-b770-b84cfce26d9b'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_SEC_PREF_MAX_IMP_SPETT', 'Secondo prefinanziamento spettante (importo massimo)', NULL, 'DECIMAL', 'NO', 50, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('ce23502d-8914-499c-bcad-02ff1f946293'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_DESC_ELEMENTI_POSITIVI', 'Descrizione elementi particolarmente positivi', NULL, 'HIDDEN_TEXT', 'NO', 40, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('d4b4b814-d80e-458e-b784-ff31a46878a6'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'Sono stati riscontrati elementi particolarmente positivi', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('1e6e0293-5548-40f7-8279-e1daecafa628'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_SITO_WEB', 'Sito web', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('e7f2cf6d-6909-484c-9aa0-80159738daff'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_URL_SITO_WEB', 'URL', NULL, 'HIDDEN_TEXT', 'NO', 60, NULL, NULL, NULL, '\b(?:https?:\/\/|www\.)\S+\b', 'L’indirizzo web inserito non è valido', 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('dc2c114e-5a80-46e1-b8f6-5cd3930c57c3'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_ALTRE_ATTIVITA', 'Sono descritte le attività svolte da altre organizzazioni eventualmente coinvolte e non formalmente partner del progetto ?', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('c2dd426c-5cc4-4996-a9e9-814f64ed7d1a'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 140, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('94c7ffd4-9cc6-4fce-a240-ef4a64111559'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_COLLABORAZIONE_PARTNER', 'La collaborazione dei partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('734dd43e-eb99-47ad-9c02-a18bb96ef30b'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('a957a8ac-ab14-4c6a-a893-641db5931cfb'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 90, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('e992abfd-b958-483b-93de-5922d85eaa9c'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_INDICATORI_PROG_OK', 'Il progetto si sta realizzando in linea con gli indicatori specificati in candidatura', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli indicatori specificati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 130, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('1b388b02-665a-457f-8cbc-292d92cd7ac5'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 70, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('c04843b0-c476-4f7f-b2c7-84e62927c49a'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 71, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('9d3dbd03-3096-42b0-b7c1-15765f257029'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_REALIZZAZ_ATT_MON_PARZ', 'La sezione relativa alle attività di monitoraggio è compilata parzialmente', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('adbcf978-4eb3-4d72-aa46-b6278cf73d26'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_REALIZZAZIONE_ATT_MON', 'La sezione relativa alle attività di monitoraggio è compilata ', '<b>La sezione relativa alle attività di monitoraggio non è compilata.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 40, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('34227ddd-492c-408c-86ef-ec9d76a2dff1'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_REALIZZAZIONE_PROGETTO', 'La sezione relativa alla realizzazione del progetto è compilata ', '<b>La sezione relativa alla realizzazione del progetto non è compilata.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('dcd5db45-4d31-4582-bfd5-40f779274ec0'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_REALIZZAZ_PROG_PARZIALE', 'La sezione relativa alla realizzazione del progetto è compilata parzialmente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('64c3a5f8-6b08-42d4-9c97-b944368ef520'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_WP_OBIETTIVI_RAGGIUNTI', 'I WP si stanno realizzando in linea con quanto indicato in candidatura', 'Dal report si evince che <b>i WP e le relative attività non si stanno realizzando in linea con quanto indicato in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 110, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('ae6d6ce4-f857-4ddc-b297-eb7cadc79e75'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_WP_TARGET_AGGIORNATI', 'I target group delle attività dei WP dei risultati progettuali sono stati aggiornati in BM', '<b>I dati relativi  ai target group delle attività dei WP dei risultati progettuali non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 120, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('920e4adc-5af3-497d-8786-39c49792c6af'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 141, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('6c6a107c-d885-4649-b984-f091b77f685d'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_ALTRE_ATTIVITA', 'Sono descritte le attività svolte da altre organizzazioni eventualmente coinvolte e non formalmente partner del progetto ?', NULL, 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('cd1a6f69-4d57-425b-8e4a-5f7ede47c3cd'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('8d598fba-fd63-4ce5-adec-ff1c25c93f4d'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_ATTIVITA_MONITORAGGIO', 'Sono state svolte attività di monitoraggio?', 'Dal report si evince che <b>non sono state svolte attività di monitoraggio.</b> Si prega di riaccedere al report in BM, inserire indicazioni sulle attività di monitoraggio o le motivazioni per cui non sono state ancora effettuate e rinviare il report on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato.', 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('35aad322-f790-42d8-a60e-a1a902c86f97'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_COLLABORAZIONE_PARTNER', 'La collaborazione dei partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('de8a4ce1-eb10-45fa-a720-92686fb33ee9'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('07d010c4-6106-46c8-8606-5e3cb7f37052'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('6ad1c361-b1d0-4900-869c-baf49d18dfdb'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('204a41a6-d535-4d98-b146-92d30f64e1bd'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 41, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('b417bda3-6110-4a52-b190-af7efbfd614c'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_WP_AGGIORNATI', 'Nel BM i WP (descrizione WP, date attività, ecc.) sono aggiornati', '<b>I dati relativi ai WP (descrizione, date attività, ecc.) non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 70, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('abdc2730-06e2-4881-ad6a-9b8c9ad63ea6'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 81, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('225b2284-21d9-4dd3-ba24-71733e102835'::uuid, '4516e7a8-362a-4d7c-9a0f-824a37656a0f'::uuid, 'RIP_ACC_PRG_CHK_NOTE_CHECKLIST', 'Note da allegare alla checklist', NULL, 'TEXT', 'NO', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-05-20 12:23:31.007', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('ee73971d-a051-4ec6-af7a-d7f701c8066f'::uuid, 'ac4426c4-4ada-43db-89fe-db1ace7b86f5'::uuid, 'RIP_PER_CHK_NOTE_CHECKLIST', 'Note da allegare alla checklist', NULL, 'TEXT', 'NO', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('801081f5-4cda-447e-b4f1-43a3c5586221'::uuid, 'ac4426c4-4ada-43db-89fe-db1ace7b86f5'::uuid, 'RIP_PER_CHK_NOTE_RICHIESTA_INTEGRAZIONE', 'Note da allegare alla richiesta integrazione', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('93125426-07c1-41d4-8698-58cdfd788c84'::uuid, 'f8d1ac50-cae0-4f61-b0ad-352fdd89ba43'::uuid, 'RIP_PER_CHK_REPORT_ASSENTE_FL_REPORT_ASSENTE', 'Il Periodic Report non è stato inviato', 'Il Periodic Report non è stato inviato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('ad67f105-7c8d-45be-a34a-d86b53446f03'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_KA220_CHK_GIUDIZIO_NOTE', 'Note', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('4ad86b16-d793-451a-ac9c-b184df924157'::uuid, '98b85833-a03b-45c6-885e-6ccd1ec89e70'::uuid, 'RIP_PRO_CHK_ESITO_NOTE_INTERNE', 'Note interne', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('87527eb8-c8cc-4395-82ba-536f75ee0de4'::uuid, '98b85833-a03b-45c6-885e-6ccd1ec89e70'::uuid, 'RIP_PRO_CHK_ESITO_VALORE', 'Esito', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT * FROM ( VALUES (''DV'', ''Da valutare''), (''POS'', ''Valutazione positiva''), (''NEG'', ''Valutazione negativa'') ) AS t(value, label);', NULL, 'DV', NULL, NULL, 'YES', '2026-04-24 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('e4989dc7-fd66-4ff9-b60d-f5776a64c42a'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_CORRISP_RAP_LEG', 'Il Rappresentante legale corrisponde a quello indicato nel PMM ', '<b>Il rappresentante legale non corrisponde a quello indicato nel PMM</b>', 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('94233163-dea8-43a0-921d-38868bbde09d'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH', 'È stata allegata la Dichiarazione d’Onore', '<b>La Dichiarazione d’onore non è stata allegata:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('d3161e9a-1c75-4351-be33-47da462d823e'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH_FIRMA', 'La Dichiarazione d’Onore è stata firmata dal RL', '<b>Nella Dichiarazione d’onore manca la firma del Rappresentante Legale:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 21, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('09a4abfd-33e2-40cb-be29-78d87592f0f7'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH_FIRMA_COERENTE', 'La Dichiarazione d’onore inviata è stata firmata dal RL risultante nella nostra banca dati', '<b>La Dichiarazione d’onore inviata non è stata firmata dal Rappresentante Legale risultante nella nostra banca dati {{NOME_COGNOME_RL}} ma da altra persona.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una si prega di predisporre dichiarazione, firmata dal Legale Rappresentante, in cui indicate che il firmatario della Dichiarazione d’Onore del report è il nuovo Rappresentante Legale; in caso di persona delegata alla firma in sostituzione del Rappresentante Legale occorre allegare alla candidatura il relativo Decreto di Nomina.', 'BOOLEAN', 'NO', 25, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('a19f416f-43b6-4d3b-abe3-b6419b2c2549'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH_FIRMA_VALIDA', 'La firma digitale della Dichiarazione d’Onore è valida', '<b>La firma digitale della Dichiarazione d’onore non è valida:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 22, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('5d99ff79-9823-472f-b88c-081b195c728f'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH_PROGETTO_COERENTE', 'Il codice progetto della Dichiarazione d’onore corrisponde al codice progetto', '<b>Il codice progetto della Dichiarazione d’onore non corrisponde al codice progetto:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 24, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('430fde6d-6f36-42ce-9f86-8721dd619221'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH_PROGETTO_LEGGIBILE', 'Il codice di progetto della Dichiarazione d’onore è leggibile', '<b>Il codice di progetto della Dichiarazione d’onore è illeggibile:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 23, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('e3324501-bc86-4e7c-af89-0eaf8c11817d'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_REPORT_COMPLETO', 'Il Progress Report è completo in tutte le sue parti', '<b>Il progress report non è completo in tutte le sue parti.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('6b5da912-c34b-4b3b-bb63-c71d1a8f3885'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_GIUDIZIO_DETTAGLIO', 'Dettaglio', NULL, 'TEXT', 'NO', 15, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-10-11 09:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 1000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('47aadfdc-3d69-4e71-b709-580aeb8b18bc'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_GIUDIZIO_VALORE', 'Giudizio', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT g.cd_giudizio AS value,
+       g.db_label    AS label
+FROM eplusop.ops_prg_rip_giudizio g
+ORDER BY g.db_ordinamento;', NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('05abf254-f2ee-450d-bbcf-97ba0410c861'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_ALTRE_ATTIVITA', 'Sono descritte le attività svolte da altre organizzazioni eventualmente coinvolte e non formalmente partner del progetto?', NULL, 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('94decee0-8766-44de-b93e-591589d139fe'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('385d9e74-5b53-4b68-9e29-dc9ba108744f'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_ATTIVITA_MONITORAGGIO', 'Sono state svolte attività di monitoraggio?', 'Dal report si evince che <b>non sono state svolte attività di monitoraggio.</b> Si prega di riaccedere al report in BM, inserire indicazioni sulle attività di monitoraggio o le motivazioni per cui non sono state ancora effettuate e rinviare il report on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato.', 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('83824d79-fa04-4a50-a4f3-a0892323acc6'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_COLLABORAZIONE_PARTNER', 'La collaborazione dei partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('82c39e26-6763-49df-bcda-3d96bb469df7'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('6ff40e47-1ff1-4de2-8fd6-03ce4fca548b'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('7b620f58-7e02-417a-b9d4-c7d80cf6c993'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('839d83af-115c-476a-9fd2-4af5d2460bb9'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 41, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('f62f03ba-d12a-4ff6-9b4a-ba432cfd274d'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_WP_AGGIORNATI', 'Nel BM i WP (descrizione WP, date attività, ecc.) sono aggiornati', '<b>I dati relativi ai WP (descrizione, date attività, ecc.) non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 70, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('0ab41f4b-a701-41b7-9427-7ea139d7386f'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 81, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('5fd55b0f-9168-4be6-8abf-1ac25cf062cd'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_DESC_ELEMENTI_POSITIVI', 'Descrizione elementi particolarmente positivi', NULL, 'HIDDEN_TEXT', 'NO', 40, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('2f9b8eb6-f2d0-49ae-9f74-1a69d520cb03'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'Sono stati riscontrati elementi particolarmente positivi', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('02fda4e4-f232-4ee3-9e56-d473174041b1'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_SITO_WEB', 'Sito web', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('68bd6901-4746-42f2-afe7-24b2366b8d35'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_URL_SITO_WEB', 'URL', NULL, 'HIDDEN_TEXT', 'NO', 60, NULL, NULL, NULL, '\b(?:https?:\/\/|www\.)\S+\b', 'L’indirizzo web inserito non è valido', 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('19df26fb-3f06-4929-9d39-da4ae1d81900'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 100, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('2c30d851-71be-4deb-a56a-2338edec024c'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_ASSOCIATED_PARTNER', 'Sono previsti associated partner', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('b17be8ed-febf-4c27-8347-d518b24642fa'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_COLLABORAZIONE_PARTNER', 'La collaborazione tra i partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('6b7e8688-af81-401f-8fdf-5fc3519dcd75'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('b74a9fdc-301c-4a7b-9fd5-f450fe067c44'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 90, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('9e9d1911-fbee-4cf7-811e-0e707512be38'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_DESCRIZIONE_WP', 'Sono descritti tutti i work package e le relative attività come da candidatura', 'Dal report si evince che <b>i WP e le relative attività non si stanno realizzando in linea con quanto indicato in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('e9374601-1814-4f48-8110-f134608a05d7'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('c0699bc1-e83b-4e1f-844b-0b7c663602f3'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 81, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('c552121a-6b6b-4641-bdf7-66f6486503a3'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_MONITORAGGIO_PROGETTO', 'Il monitoraggio progettuale è in corso ed è implementato in modo soddisfacente', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('0cd3bb6b-620f-4d41-814f-2a2bf6310992'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_PROGETTI_PROMOSSI', 'I risultati progettuali sono promossi e disseminati (se applicabile)', NULL, 'BOOLEAN', 'NO', 82, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('774c02b9-f224-48d6-9c30-edde4715c9bc'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_RAGGIUNGIMENTO_INDICATORI', 'Sono presenti informazioni sul livello di raggiungimento degli indicatori', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli indicatori specificati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 70, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('7e12aac3-79d8-4e75-a782-2e59da966fd9'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_TARGET_GROUP_ATT_WP_RIS', 'Sono descritti i target group delle attività dei WP e dei risultati progettuali', '<b>I dati relativi  ai target group delle attività dei WP e dei risultati progettuali non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('427df0c0-63e8-497b-a002-9471bf782581'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 101, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('f1f00d18-3acc-4a30-a98b-68bdb52bf548'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_ALTRE_ATTIVITA', 'Sono descritte le attività svolte da altre organizzazioni eventualmente coinvolte e non formalmente partner del progetto ?', NULL, 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('241f2059-2b54-45d8-ace6-495906f6511c'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('3cfb65ba-d15c-4e16-be17-3522b16805f4'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_ATTIVITA_MONITORAGGIO', 'Sono state svolte attività di monitoraggio?', 'Dal report si evince che <b>non sono state svolte attività di monitoraggio.</b> Si prega di riaccedere al report in BM, inserire indicazioni sulle attività di monitoraggio o le motivazioni per cui non sono state ancora effettuate e rinviare il report on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato.', 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('49a565e8-f242-4ebd-848c-1ebf2e5f1d80'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_COLLABORAZIONE_PARTNER', 'La collaborazione dei partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('39281b60-06c8-4eb0-a434-809d829ee870'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('74c033e2-4fc8-464f-975a-f3e7a2f800cd'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('5df13454-9a7b-4843-a0c2-a4dae50d823f'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('0ada48e2-6c9c-435b-b5b4-dc6fdb9c125c'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 41, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('e1d48870-5125-4a28-a0df-1ea7080b8956'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_WP_AGGIORNATI', 'Nel BM i WP (descrizione WP, date attività, ecc.) sono aggiornati', '<b>I dati relativi ai WP (descrizione, date attività, ecc.) non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 70, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('a73db055-58b9-4dbd-8723-5fb6af69558b'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 81, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('0af21939-33ca-49bc-a6fc-2d0b1a702f01'::uuid, '4c6533d3-5b43-4d2e-8882-05fb95899e66'::uuid, 'RIP_PRO_CHK_NOTE_CHECKLIST', 'Note da allegare alla checklist', NULL, 'TEXT', 'NO', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('9da0d7e9-3664-4c80-b8b1-920e87624a9e'::uuid, '4c6533d3-5b43-4d2e-8882-05fb95899e66'::uuid, 'RIP_PRO_CHK_NOTE_COMUNICAZIONE_ESITO', 'Note da inserire nella comunicazione di esito', NULL, 'TEXT', 'NO', 30, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('53ee4931-cf2d-4b80-8431-80c16b120a80'::uuid, '4c6533d3-5b43-4d2e-8882-05fb95899e66'::uuid, 'RIP_PRO_CHK_NOTE_RICHIESTA_INTEGRAZIONE', 'Note da allegare alla richiesta integrazione', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('6fa07d5f-bde1-4d7f-9104-edbbba0eb9a8'::uuid, 'a4908423-68fd-4952-be53-864648278a81'::uuid, 'RIP_PRO_CHK_REPORT_ASSENTE_FL_REPORT_ASSENTE', 'Il Progress Report non è stato inviato', 'Il Progress Report non è stato inviato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_campo
+(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
+VALUES('90d14c05-e7e5-4caf-b70d-ea230dcad649'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_KA220_CHK_GIUDIZIO_NOTE', 'Note', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
+
+/* CONFIGURAZIONE RULE CAMPO CHECKLIST */
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('df0d964b-787d-45da-aec5-b55938f7f7c5'::uuid, 'abdc2730-06e2-4881-ad6a-9b8c9ad63ea6'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('3ef16252-252d-4bff-b2ac-3aed0db42528'::uuid, 'abdc2730-06e2-4881-ad6a-9b8c9ad63ea6'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('ea225b2a-6939-4b16-8a1d-7e09318b4650'::uuid, '5fd55b0f-9168-4be6-8abf-1ac25cf062cd'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('0acabce1-198d-43f2-ba18-f2e5fabb798c'::uuid, '8228cc66-2893-40e2-a3f6-d35435c943cd'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('6609e5ea-8b89-47a4-b98b-356cbc78e39a'::uuid, '8228cc66-2893-40e2-a3f6-d35435c943cd'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('9b4d5372-a8e3-4ba7-aa4e-ac6a34e6a1cf'::uuid, '920e4adc-5af3-497d-8786-39c49792c6af'::uuid, 'RIP_PER_CHK_KA220_HED_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('701d67cc-61db-4488-8b23-9988aa0bb625'::uuid, '920e4adc-5af3-497d-8786-39c49792c6af'::uuid, 'RIP_PER_CHK_KA220_HED_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('fc635797-739d-4c53-b0e7-9ca0e6035cbc'::uuid, 'ce23502d-8914-499c-bcad-02ff1f946293'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('15af7475-5650-486f-8095-840d0e8ab68f'::uuid, 'd2c2d14a-351c-4467-b246-eefe2b66cacb'::uuid, 'RIP_ACC_PRG_CHK_KA220_GIUDIZIO_SITO_WEB', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('1aafc878-757e-491d-9aeb-fb3404e10a1a'::uuid, 'e7f2cf6d-6909-484c-9aa0-80159738daff'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_SITO_WEB', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('4a19501e-ffa6-4f95-8851-222ddc637cf2'::uuid, '68bd6901-4746-42f2-afe7-24b2366b8d35'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_SITO_WEB', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('4f7cc22d-79bc-4eed-bb95-14dccf87d6f2'::uuid, 'f95a8d15-b7e6-443c-b9d5-3ca2557d2ae4'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_ELEMENTI_POSITIVI', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('b946b89c-efc6-4a2a-b388-7da33345e008'::uuid, 'f95a8d15-b7e6-443c-b9d5-3ca2557d2ae4'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_ELEMENTI_POSITIVI', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('abe2595d-ebb7-4ab1-a3be-e2cdd6623013'::uuid, 'c246aaec-e366-40cd-9021-19954056a205'::uuid, 'RIP_ACC_PRG_CHK_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('dcb70dfb-65ad-4547-8b65-23f93aec2718'::uuid, 'c246aaec-e366-40cd-9021-19954056a205'::uuid, 'RIP_ACC_PRG_CHK_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('371d481a-342f-464c-bfee-41cd37d7bb03'::uuid, 'd2c2d14a-351c-4467-b246-eefe2b66cacb'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_SITO_WEB', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('5b4f40f7-db64-43b0-b9ce-6270bec5a658'::uuid, 'd2c2d14a-351c-4467-b246-eefe2b66cacb'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_SITO_WEB', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('373417e0-bb94-401a-b6b2-df431900a99e'::uuid, '5fd55b0f-9168-4be6-8abf-1ac25cf062cd'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('e8af9cb7-ce9e-4f32-bc28-dd40e576ac89'::uuid, 'ce23502d-8914-499c-bcad-02ff1f946293'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('f09f40ec-66ae-4a30-a3bf-78cfb99246a9'::uuid, 'd2c2d14a-351c-4467-b246-eefe2b66cacb'::uuid, 'RIP_ACC_PRG_CHK_KA220_GIUDIZIO_SITO_WEB', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('38c2f211-a2d9-4502-92ac-faec6f809784'::uuid, 'e7f2cf6d-6909-484c-9aa0-80159738daff'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_SITO_WEB', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('f9a03686-5894-4a28-83a2-391aff62db1d'::uuid, '68bd6901-4746-42f2-afe7-24b2366b8d35'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_SITO_WEB', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('0badae38-1126-4bef-8b76-229f898c3b01'::uuid, 'a73db055-58b9-4dbd-8723-5fb6af69558b'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('af942098-3e3b-414b-8853-ec683a275d83'::uuid, 'a73db055-58b9-4dbd-8723-5fb6af69558b'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('4e88b200-623c-40d7-9dfa-ec491123e102'::uuid, '0ab41f4b-a701-41b7-9427-7ea139d7386f'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('61a41c4f-559a-4289-a41a-7178b4399c0b'::uuid, '0ab41f4b-a701-41b7-9427-7ea139d7386f'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('08582827-5608-4332-80bb-1b5b0f72979b'::uuid, '920e4adc-5af3-497d-8786-39c49792c6af'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('29bb71e1-04e5-4108-a944-7eb4a26a69d3'::uuid, '427df0c0-63e8-497b-a002-9471bf782581'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('595173c6-6453-496d-946d-18f3ec86d5d3'::uuid, 'c4809799-36de-4470-b2de-11f71ed87d57'::uuid, 'RIP_PER_CHK_KA171_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+INSERT INTO eplusop.ops_chk_mtd_campo_rule
+(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
+VALUES('055743f5-ae1b-41c0-9d06-c9e81ee90f2f'::uuid, 'c4809799-36de-4470-b2de-11f71ed87d57'::uuid, 'RIP_PER_CHK_KA171_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    id_campo = EXCLUDED.id_campo,
+                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
+                            vl_condizione = EXCLUDED.vl_condizione,
+                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
+                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
+                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
+                            nr_priorita = EXCLUDED.nr_priorita,
+                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
+                            dt_fine_validita = EXCLUDED.dt_fine_validita,
+                            id_sezione = EXCLUDED.id_sezione;
+
+/* CONFIGURAZIONE STATO REPORT CHECKLIST */
+INSERT INTO eplusop.ops_chk_mtd_stato
+(id, cd_stato, dl_stato, tp_tipo, nr_ordine, fl_stato_chiusura, fl_disabilitato)
+VALUES('e3d27017-d595-4ff3-8b40-9014906241f7'::uuid, 'DV', 'Da valutare', 'RIP', 10, 'NO', 'NO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_stato
+(id, cd_stato, dl_stato, tp_tipo, nr_ordine, fl_stato_chiusura, fl_disabilitato)
+VALUES('41cc0558-1887-4637-9a77-e2abf1049ad5'::uuid, 'VAL', 'Valutato positivamente', 'RIP', 20, 'YES', 'NO') ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_chk_mtd_stato
+(id, cd_stato, dl_stato, tp_tipo, nr_ordine, fl_stato_chiusura, fl_disabilitato)
+VALUES('c42883f7-99ce-4a40-ac46-963243422c64'::uuid, 'RIF', 'Rifiutato', 'RIP', 20, 'YES', 'NO') ON CONFLICT DO NOTHING;
+
+/* CONFIGURAZIONE PREGRESSO */
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('475321c7-006f-495e-b133-201c1289c8c0'::uuid, 2022, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('05a15ba3-a37f-4826-9271-48ee08d833e7'::uuid, 2023, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('3745eab4-a602-4887-a45a-77e4594290b7'::uuid, 2024, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('6bc86116-829e-43f5-8dd0-a7527972ddbc'::uuid, 2025, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('d2002436-0a2c-419f-9240-449ebdd43037'::uuid, 2020, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('75b67620-13cc-4a06-80eb-8be54fccd4d9'::uuid, 2022, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('61a5fe15-54a4-4f7c-9fa8-2450e0f3b798'::uuid, 2023, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('e72a0400-5fa3-42d5-ae1e-ddd6551ae264'::uuid, 2024, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('87aa2c6b-415d-472d-b59a-aca193744c5c'::uuid, 2020, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('a7a67a65-13f7-413a-b71e-d41d05e11fac'::uuid, 2021, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('5701dff8-e632-4ae7-bf4c-d8b4d27a1c1d'::uuid, 2024, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('ab9ed2ab-4ba5-404e-adbb-15edfee8032f'::uuid, 2025, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('56269d24-41e0-4759-bd42-839cccfd1a5a'::uuid, 2024, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('04da2583-bb55-47a6-a4bc-d35b2bcb6512'::uuid, 2025, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('5b79ce0f-c81e-44f6-ad81-0b5f2d931ede'::uuid, 2024, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('171d543b-8f46-4338-82f9-50f0386679c9'::uuid, 2025, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('28df1860-4d6f-407f-bac0-fab190f4e9b0'::uuid, 2024, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '0f015950-2ac8-4a61-a1a3-5a6690fe4818'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('175ef256-09d7-4b24-942c-cad68996b405'::uuid, 2025, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '0f015950-2ac8-4a61-a1a3-5a6690fe4818'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('59015e78-cb84-4a39-a7c0-49dfca982581'::uuid, 2024, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('67f9babe-292c-4eab-9327-e4d8c62070f6'::uuid, 2025, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('a9e490d2-2c63-41ea-a26a-8c4dda271f95'::uuid, 2025, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('4c7bc2bc-e3c5-489e-aeb8-2726dece15d1'::uuid, 2024, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('734f8c61-106c-4ab1-b48a-ccd4377bc9e6'::uuid, 2025, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('41523bb8-9f59-41f3-8de6-18b4b36cf4f6'::uuid, 2024, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('396642da-733f-47c9-a1c4-5af7d16158f2'::uuid, 2021, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
+(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
+VALUES('2f4911ac-83bf-424a-b547-b6973bf5be45'::uuid, 2025, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
+
+/* Giudizi report */
+
+INSERT INTO eplusop.ops_prg_rip_giudizio
+(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
+VALUES('0e19742d-512a-4e22-88ae-51a25e521805'::uuid, 'SC', 'Scarso', '', 1) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_giudizio
+(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
+VALUES('ad5f33f0-a0ca-4122-8845-b89f2b6c0d75'::uuid, 'DE', 'Debole', 'Il Rapporto riporta le informazioni richieste e il quadro generale dello stato di avanzamento del progetto, che tuttavia risulta poco implementato e in ritardo rispetto alla candidatura approvata. Non sono indicate le motivazioni o, se indicate, non sono adeguate a motivare la scarsa implementazione del progetto. In generale le informazioni sono poco esaustive relativamente all’effettiva implementazione delle attività e dei risultati, anche parziali, raggiunti.', 2) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_giudizio
+(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
+VALUES('0342def1-ba28-4480-9ef6-a59cf2d1da39'::uuid, 'SU', 'Sufficiente', 'Il Rapporto riporta le informazioni richieste e il quadro generale dello stato di avanzamento del progetto. Tuttavia in alcune sezioni, queste vengono riportate in maniera estremamente succinta o imprecisa. Informazioni chiare sono descritte con riguardo alle azioni di monitoraggio nonché di disseminazione e promozione del progetto oltre che alla collaborazione dei partner.', 3) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_giudizio
+(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
+VALUES('4082166c-4b9e-4fa6-b7cc-2fcee5f19251'::uuid, 'BU', 'Buono', 'Il Rapporto riporta in maniera chiara e organizzata lo stato dell’arte del progetto e descrive in modo dettagliato tutti gli aspetti rilevanti del progetto nel periodo di riferimento. La procedura di monitoraggio è descritta in modo soddisfacente così come la parte relativa all’impatto e alla disseminazione ed informazione.', 4) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_giudizio
+(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
+VALUES('4e594414-0eb6-4f95-9b41-15a14894fff2'::uuid, 'MB', 'Molto buono', 'Il Rapporto descrive in modo più che soddisfacente le informazioni richieste giungendo ad un elevato grado di dettaglio. Il progetto è strutturato molto bene così come il sistema di monitoraggio e la sinergia tra i partner è elevata. Anche la parte sulla comunicazione e impatto è molto ben strutturata, dando una chiara evidenza delle attività realizzate e degli effetti intermedi del progetto.', 5) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.ops_prg_rip_giudizio
+(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
+VALUES('51d8e448-eead-4fbd-8530-0a942a969009'::uuid, 'OT', 'Ottimo', 'Il Rapporto descrive in modo eccellente le informazioni richieste ed i risultati intermedi raggiunti grazie all’approccio estremamente logico e ben organizzato utilizzato. Il progetto è strutturato ottimamente, il sistema di monitoraggio è molto chiaro e realistico, così come la sinergia tra i partner, che è molto elevata. Allo stesso modo, la parte sulla comunicazione e impatto è molto ben strutturata, dando un’ottima descrizione delle attività realizzate e degli effetti intermedi del progetto.', 6) ON CONFLICT DO NOTHING;
+
+
+-- ============================================================
 -- MODULO 15: release/04_report/01_configurazioni_report.sql
 -- ============================================================
 
@@ -20896,1745 +18157,6 @@ VALUES('e48452df-b3f1-478c-87f3-303880dacc3b'::uuid, '2a291c1f-f926-474e-ac4e-cd
 INSERT INTO eplusop.ops_chk_mtd_sezione_allegato
 (id, id_sezione, id_tipo_documento, fl_obbligatorio, fl_richiede_firma, fl_sostituibile, nr_ordine, nt_note, dt_inizio_validita, dt_fine_validita)
 VALUES('2936d586-f7a1-45ed-98ca-5b2c1cd65657'::uuid, '476ff931-db24-430c-80b1-81357652802c'::uuid, '7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'NO', 'NO', 'YES', 1, 'Vari tipi di file per il report intermedio', '2026-05-14 17:14:58.491', NULL) ON CONFLICT DO NOTHING;
-
-
--- ============================================================
--- MODULO 10: release/02_configurazioni_condivise/02_ambiti_macroambiti_testi.sql
--- ============================================================
-
--- CONFIGURAZIONI COMUNI DI AMBITI, MACROAMBITI E TESTI
--- Sorgenti REL11: 02, 04, 11 e 14.
--- Sono inclusi solo gli INSERT, resi ripetibili con ON CONFLICT DO NOTHING.
-
-/* MACROAREA */
-INSERT INTO eplusop.rol_mtd_pfl_macroareas
-(id, cd_macroarea, db_macroarea)
-VALUES('92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid, 'MA_RPT_INTERMEDI', 'Report Intermedi') ON CONFLICT DO NOTHING;
-
-/* MACRO AMBITO */
-INSERT INTO eplusop.com_mtd_cfg_macroambiti
-(id, id_macroarea, db_descrizione)
-VALUES('9b01b6cd-287b-4d98-ab06-1ae31a7cec61'::uuid, '92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid, 'Report intermedi') ON CONFLICT DO NOTHING;
-
-/* AMBITO */
-INSERT INTO eplusop.com_mtd_cfg_ambiti
-(id, db_descrizione, id_macroambito, id_function)
-VALUES('00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Report intermedi', '9b01b6cd-287b-4d98-ab06-1ae31a7cec61'::uuid, 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid) ON CONFLICT DO NOTHING;
-
-/* COMUNICAZIONI PER AMBITO */
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('d78e2ce6-4f9c-4339-912b-3eae36a7549d'::uuid, 'Richiesta rettifica Accreditation Progress Report', 'L''Agenzia Nazionale INDIRE ha inviato una richiesta di integrazione documentale nell''ambito della valutazione del Accretitation Progress Report relativo al progetto {{projectcode}}. La richiesta richiede riscontro entro la data di scadenza indicata nella lettera allegata.', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRICHINTACCPROG', NULL, 'Organizzazione', 'Richiesta di rettifica accreditation progress report per il progetto {{projectcode}}', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('629b0b42-ccfa-4b57-9075-45346cec3ad9'::uuid, 'Richiesta rettifica Periodic Report', 'L''Agenzia Nazionale INDIRE ha inviato una richiesta di integrazione documentale nell''ambito della valutazione del Periodic Report relativo al progetto {{projectcode}}. La richiesta richiede riscontro entro la data di scadenza indicata nella lettera allegata.', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRICHINTPERIOD', NULL, 'Organizzazione', 'Richiesta di rettifica periodic report per il progetto {{projectcode}}', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('49eadc0e-02cb-4b3f-93d3-0908f9e86fe3'::uuid, 'Richiesta rettifica Progress Report', 'L''Agenzia Nazionale INDIRE ha inviato una richiesta di integrazione documentale nell''ambito della valutazione del Progress Report relativo al progetto {{projectcode}}. La richiesta richiede riscontro entro la data di scadenza indicata nella lettera allegata.', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRICHINTPROG', NULL, 'Organizzazione', 'Richiesta di rettifica progress report per il progetto {{projectcode}}', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('6f1a454c-0c8c-42cf-8d32-03a3ffff3ab8'::uuid, 'Sollecito invio report intermedio', 'Si sollecita a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTSOLLECITO', NULL, 'Organizzazione', 'Sollecito invio report intermedio per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('c731da1b-a17e-4dc5-b6bc-4e2aaa7ec52c'::uuid, 'Sollecito integrazione report intermedio', 'Si sollecita a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRICHINTSOLLEC', NULL, 'Organizzazione', 'Sollecito integrazione report intermedio per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('553d237b-5a33-442d-ab9c-b675b6404143'::uuid, 'Sollecito (ultimatum) integrazione report intermedio', 'Ultimatum a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRICHINTULTSOLL', NULL, 'Organizzazione', 'Sollecito integrazione report intermedio per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('4983070e-a28d-45fc-8664-97265970576f'::uuid, 'Sollecito (ultimatum) invio report intermedio', 'Ultimatum  a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}} ', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTULTIMINTSOLLECITO', NULL, 'Organizzazione', 'Ultimatum invio report intermedio per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('b46d540c-096b-4c7e-9218-125cc22e67c8'::uuid, 'Sollecito integrazione Periodic Report', 'Si sollecita a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRSOLLECPERIOD', NULL, 'Organizzazione', 'Sollecito integrazione periodic report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('d76c3c0d-eb8e-4397-9567-4206d248ec57'::uuid, 'Sollecito integrazione Progress Report', 'Si sollecita a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRSOLLECPROG', NULL, 'Organizzazione', 'Sollecito integrazione progress report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('40ed824d-f614-43b7-aefa-fc72d6cfd27b'::uuid, 'Sollecito integrazione Accreditation Progress Report', 'Si sollecita a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRSOLLECACCPROG', NULL, 'Organizzazione', 'Sollecito integrazione accreditation progress report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('02414983-0ea9-4ddc-8242-45da2f212afe'::uuid, 'Sollecito (ultimatum) integrazione Periodic Report', 'Ultimatum a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRULTSOLLPERIOD', NULL, 'Organizzazione', 'Ultimatum integrazione periodic report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('4d38946a-dc27-4996-bb40-1089e18f60c7'::uuid, 'Sollecito (ultimatum) integrazione Progress Report', 'Ultimatum a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRULTSOLLPROG', NULL, 'Organizzazione', 'Ultimatum integrazione progress report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('987c4b9e-dd11-463f-b2e5-7c3f72fb59df'::uuid, 'Sollecito (ultimatum) integrazione Accreditation Progress Report', 'Ultimatum a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRULTSOLLACCPRO', NULL, 'Organizzazione', 'Ultimatum integrazione accreditation progress report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.com_mtd_cfg_oggetti_testi
-(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
-VALUES('63a6787b-bf0b-4d7c-b86e-dd8aac5e0d22'::uuid, 'Sollecito (ultimatum) invio report intermedio', 'Ultimatum a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTULTSOLLINVIO', NULL, 'Organizzazione', 'Sollecito (con ultimatum) invio report intermedio per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
-
-
--- ============================================================
--- MODULO 11: release/02_configurazioni_condivise/03_registro_richieste.sql
--- ============================================================
-
--- CONFIGURAZIONI REGISTRO RICHIESTE
--- Sorgenti REL11: tipi richiesta, ruoli registro, funzioni mittente.
--- Sono inclusi solo gli INSERT, resi ripetibili con ON CONFLICT DO NOTHING.
-
-/* TIPI DOCUMENTO REPORT NECESSARI ALLE TIPOLOGIE DI RICHIESTA
-   Anticipati dal modulo documenti/report per rispettare la FK. */
-/* TIPI DOCUMENTO */
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid, 'RIP_ULTIM_INV_RPT', 'Sollecito invio report con ultimatum', 'Documento sollecito invio report con ultimatum', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'RIP_CHKLIST_FILE', 'Checklist valutazione report', 'File checklist Myerasmus del report', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('b1eda115-b59f-4e3f-8e69-8eeb7400c781'::uuid, 'RIP_COM_ESITO', 'Comunicazione esito Progress Report', 'Comunicazione esito Progress Report KA220', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('d164ccc8-06e3-451c-a0b0-40001ec02010'::uuid, 'RIP_DOC_ALTRO', 'RPT - Altro', 'Altri file da allegare', 'NO', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid, 'RIP_FILE_REPORT', 'Caricamento file report intermedio', 'File PDF del report intermedio caricato manualmente o acquisito da PMM', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('0096416a-0044-45d5-8df9-61d2e25a965f'::uuid, 'RIP_RET_ACC_PROG_RPT', 'Richiesta rettifica accreditation progress report', 'Richiesta rettifica accreditation progress report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid, 'RIP_RET_PER_RPT', 'Richiesta rettifica periodic report', 'Richiesta rettifica periodic report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid, 'RIP_RET_PROG_RPT', 'Richiesta rettifica progress report', 'Richiesta rettifica progress report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid, 'RIP_SOLL_INV_RPT', 'Sollecito invio report intermedio', 'Documento sollecito invio report intermedio', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('fb1c4c83-9820-4b2e-a973-1ad6456f10e8'::uuid, 'RIP_SOLL_RPT', 'Sollecito integrazioni', 'Documento sollecito integrazioni', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, 'RIP_SOLL_ULTIM', 'Sollecito integrazioni con ultimatum', 'Documento sollecito con ultimatum', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-/* CONFIGURAZIONE RICHIESTE DI INTEGRAZIONE */
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'RIP_RET_ACC_PROG_RPT', 'Richiesta integrazione Accreditation Progress Report', 'YES', '0096416a-0044-45d5-8df9-61d2e25a965f'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'd78e2ce6-4f9c-4339-912b-3eae36a7549d'::uuid, NULL, 'NO', 2) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('a457b687-734a-4df4-80af-12248998b288'::uuid, 'RIP_RET_PER_RPT', 'Richiesta integrazione Periodic Report', 'YES', 'e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '629b0b42-ccfa-4b57-9075-45346cec3ad9'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'RIP_RET_PROG_RPT', 'Richiesta integrazione Progress Report', 'YES', 'ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '49eadc0e-02cb-4b3f-93d3-0908f9e86fe3'::uuid, NULL, 'NO', 1) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'RIP_SOLL_AC_PROG_RPT', 'Sollecito integrazione Accreditation Progress Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '40ed824d-f614-43b7-aefa-fc72d6cfd27b'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'RIP_SOLL_INV_RPT', 'Sollecito invio report', 'NO', '267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '6f1a454c-0c8c-42cf-8d32-03a3ffff3ab8'::uuid, NULL, 'NO', 4) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'RIP_SOLL_PER_RPT', 'Sollecito integrazione Periodic Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'b46d540c-096b-4c7e-9218-125cc22e67c8'::uuid, NULL, 'NO', 4) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'RIP_SOLL_PROG_RPT', 'Sollecito integrazione Progress Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'd76c3c0d-eb8e-4397-9567-4206d248ec57'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, 'RIP_SOLL_RETT_RPT', 'Sollecito integrazione report Intermedio', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'c731da1b-a17e-4dc5-b6bc-4e2aaa7ec52c'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, 'RIP_SOLL_ULTIM_RPT', 'Ultimatum integrazione report intermedio', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '553d237b-5a33-442d-ab9c-b675b6404143'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'RIP_ULTIM_AC_PRO_RPT', 'Ultimatum integrazione Accreditation Progress Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '987c4b9e-dd11-463f-b2e5-7c3f72fb59df'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'RIP_ULTIM_INV_RPT', 'Sollecito invio report con ultimatum', 'NO', '9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '63a6787b-bf0b-4d7c-b86e-dd8aac5e0d22'::uuid, NULL, 'NO', 4) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'RIP_ULTIM_PER_RPT', 'Ultimatum integrazione Periodic Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '02414983-0ea9-4ddc-8242-45da2f212afe'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
-(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
-VALUES('a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'RIP_ULTIM_PROG_RPT', 'Ultimatum integrazione Progress Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '4d38946a-dc27-4996-bb40-1089e18f60c7'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
-
-/* RUOLI RICHIESTE */
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('a7fa9556-4e8a-4f10-81d1-e27dbafea3f4'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('5509a121-3031-4938-ae1e-244e9c6de5ca'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('543afac7-8102-4c3f-b442-e28be6fef6b2'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-/*INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('3ce80cfd-e1a0-431a-a3d7-dd8624ee7d70'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, 'DESTINATARIO');*/
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('e96fcb84-b14f-445d-be57-191c3bb60979'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('10d0a1ee-c636-4474-a5fd-ba7f204271c9'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('4a333a25-530d-4bc0-8e7b-368f3476c911'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-/*INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('703b41e0-5617-49ef-a890-90900797401a'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, 'MITTENTE');*/
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('fb2ae13e-f4a9-4f08-a084-a919108db6f1'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('7713bffc-9f8d-4733-bf08-c0d8d2fe7805'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('d429e828-1e1c-4fb3-a54f-847d24c957ab'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-/*INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('2c556470-46b1-4fc9-b4e3-24247a44ffe3'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, 'DESTINATARIO');*/
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('7f98df57-dc44-4d5e-b032-2cef7199d707'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('086c16f0-ff1e-4e5e-ab77-82df44d8a425'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('4555beb6-d3db-4961-ae58-5606a217ad9a'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-/*INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('02d36ce5-93e4-4ed0-aa50-84d3cdb89d54'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, 'DESTINATARIO');
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('536a4b98-b79a-4b0d-9ce6-9c3a65b65b8e'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, 'MITTENTE');
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('7010d0e8-d408-4a31-ba81-572d2043b51f'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, 'DESTINATARIO');*/
--- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_SOLL_PROG_RPT
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('62d834c7-e3e1-443b-8d59-7db18d85be2e'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('804a5ef6-7c3f-416a-9556-af076b2f78bd'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('b2ac0e3b-96c3-4c8e-9ccb-7a124204f839'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
--- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_SOLL_PER_RPT
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('16c77c69-b6da-481c-b236-6bd53b25ac9a'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('69e90f02-c634-4c47-9c2f-15d2bdd915ad'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('766e60c3-6406-43d2-bbac-ebbf41c75400'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
--- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_SOLL_AC_PROG_RPT
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('b0d1e2a9-80c5-42fc-b850-f0d9ec6e6010'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('1d19a61a-8211-4a97-b431-f964ebc9f7ef'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('ce49ddf4-4694-426b-a587-61c28ad953d6'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
--- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_ULTIM_PROG_RPT
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('27ebf59c-8510-4677-9e7c-785c44483e94'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('6eaae6ca-4bc2-4213-bd4a-cabf978a797b'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('aac989a7-1301-45e1-930c-819af04a506b'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
--- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_ULTIM_PER_RPT
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('aeac1c9b-b40e-4315-84f1-2f3f8581aa92'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('c103b995-9836-489b-8901-49cde14c3b9d'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('c8ab534b-7de8-4406-bc3a-98ea129f67ce'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
--- OPS_PIC_CFG_REGISTRO_RICHIESTE_RUOLI RIP_ULTIM_AC_PRO_RPT
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('cbc115f8-4509-43fd-90ab-7331c0a90ce4'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('101e439a-ad79-45ae-954c-3d5a766cccc4'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('4d459a5a-b6f3-4371-8504-bb05b2e16df1'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('316fc829-4fb0-4baf-90ae-0c2683bf0a3e'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('361019f9-897d-4291-92d3-aab70e1c9843'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cfg_registro_richieste_ruoli
-(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
-VALUES('6ee35bac-ff1b-48d3-9044-6883ed0516f7'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
-
-/* CONFIGURAZIONE FUNZIONALITA' RICHIESTE MITTENTE */
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('41567154-0175-4082-80f6-76dcfcdf363c'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('fb87edd9-6945-4bc3-b330-6e1d05dfdc49'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('aa0b5585-d927-4f3c-b2a7-86ee2c1d7f72'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('c998edfe-e053-4ccc-a054-e1e3a689f62a'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
-/*INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('b916f58c-76ad-48b1-905e-4983aeda2347'::uuid, '39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('2da8b83c-15b8-4698-b874-432b75bcd835'::uuid, '07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);*/
---  OPS_PIC_CGF_FUNZIONI_RICHIESTE_MITTENTE RIP_SOLL_PROG_RPT
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('769850b8-bc86-46fc-831b-b09395d9eed3'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
---RIP_SOLL_AC_PROG_RPT
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('ceb06c4b-a58a-4c1a-bc95-390281d1a8c2'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
---RIP_SOLL_PER_RPT
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('3d412e1a-c33a-4cc6-80a2-d329cfd6aab3'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('6f22ac16-f4de-4635-9243-891ff51ab21c'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('ab48eb5e-69df-40bf-b6bb-c728e0ba228f'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('c8282af5-01f3-4e7e-a0b2-91226322c89f'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
-(id, id_tipo_richieste, id_funzione_richiesta)
-VALUES('ba274467-e445-42eb-b675-f5e0abed8a03'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
-
-
-
-
--- ============================================================
--- MODULO AGGIUNTIVO: release/05_documenti_template/03_configurazione_allegati_emendamenti.sql
--- ============================================================
-
--- CONFIGURAZIONE ALLEGATI EMENDAMENTI
--- Sorgente REL10: 3 - Configurazione Allegati.
--- Sono inclusi solo gli INSERT (43), resi ripetibili.
-
---- CAMBIARE I PATH SHEREPOINT PER OGNI AMBIENTE
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('6e527de4-f8aa-490a-a285-fdb587a933c3'::uuid, 'EME_ALTRO', 'EME - Altro', 'Altri tipi di file', 'YES', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('b719d179-61c9-4550-9dc7-0945e7c15954'::uuid, 'EME_CERT_CF_PIVA', 'EME - Certificato CF / Partita IVA', 'Certificato attribuzione codice fiscale o partita IVA', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('cc9295bb-aeac-422b-aff2-dca82089fc1d'::uuid, 'EME_DECRETO_RL', 'EME - Decreto Rappresentante Legale', 'Documento di decreto del rappresentante legale', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('792f0eb7-550a-4dc2-b76b-96c9b919aaf6'::uuid, 'EME_FORZA_MAGGIORE', 'EME - Allegati Forza Maggiore', 'Documentazione a supporto della causa di forza maggiore', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('a582a6c9-9fb6-4149-9748-a84aa18ad086'::uuid, 'EME_RICH_VAR', 'EME - Richiesta Variazione', 'Richiesta di variazione', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('80f12589-d32c-43a2-b281-3df83afa992d'::uuid, 'EME_RINUNCIA_PARTNER', 'EME - Rinuncia Partner Uscente', 'Rinuncia formale del partner uscente', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('ab02eb75-f299-4066-aa37-5d51fe75603c'::uuid, 'EME_RIPART_BUDGET', 'EME - Nuova Ripartizione Budget', 'Nuova ripartizione budget (se applicabile)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('f172191d-3bd9-4a41-915d-07665e5fafcd'::uuid, 'EME_RIPART_KA2', 'EME - Ripartizione KA2', 'Documento di ripartizione KA2', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('e4e7187f-f989-47b6-a086-156e57d3534d'::uuid, 'EME_VERB_NOMINA', 'EME - Verbale di nomina', 'Verbale di nomina', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('fb37773f-a23f-4bab-91aa-a1365e0923b8'::uuid, 'EME_VISURA_CAM', 'EME - Visura Camerale', 'Visura camerale aggiornata', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('e8a564fa-f322-44bf-a1dc-3ef03a7d738b'::uuid, 'EME_PRESA_VISIONE', 'EME - Documento di presa visione', 'Presa visione', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, 'EME_UNILATERALE', 'EME - Emendamento Unilaterale', 'Emendamento unilaterale', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('dccdba7c-1718-44cb-b81f-b9d16f90a079'::uuid, 'EME_BILATERALE', 'EME - Emendamento Bilaterale', 'Emendamento bilaterane', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('637c7abb-1373-4c41-879f-1d288e745a59'::uuid, 'EME_LETTERA_RIFIUTO', 'EME - Lettera di Rifiuto Richista di variazione', 'Lettera di Rifiuto Richista di variazione da parte di AN', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
-
-------------------------------------------------------------------------------------------------------------
-
-INSERT INTO eplusop.ops_cfg_mailinglist_doc(id, cd_tipo_documento, ml_mailinglist, fl_settore_sch, fl_settore_adu, fl_settore_hed)
-VALUES('929a14e8-f04e-4af8-aa8a-e2b64a36f0db'::uuid, 'EME_RICH_VAR', 'xxx@indire.it', 'YES', 'YES', 'YES') ON CONFLICT DO NOTHING;
-
-------------------------------------------------------------------------------------------------------------
-
-
-INSERT INTO eplusop.apl_mtd_doc_path_sharepoint (id,id_unsr,pt_path,db_path,id_settore) VALUES
-	 ('c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,NULL,'/ERASMUS/EMENDAMENTI/RICHIESTA_DI_VARIAZIONE','Path emendamenti variaz.',NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
-(id, id_unsr, pt_path, db_path, id_settore)
-VALUES('05643f45-1503-4a4b-a7bd-8e17d851189e'::uuid, NULL, '/ERASMUS/EMENDAMENTI/PRESA_VISIONE', 'Path emendamenti lett.presa v.', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
-(id, id_unsr, pt_path, db_path, id_settore)
-VALUES('27fcdd0d-c901-4c95-ac70-446f81229f3f'::uuid, NULL, '/ERASMUS/EMENDAMENTI/BILATERALE', 'Path emendamenti bilaterali', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
-(id, id_unsr, pt_path, db_path, id_settore)
-VALUES('c236f4f8-ec4c-4fe6-a0f8-e9677ede6d4f'::uuid, NULL, '/ERASMUS/EMENDAMENTI/UNILATERALE', 'Path emendamenti unilaterale', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
-(id, id_unsr, pt_path, db_path, id_settore)
-VALUES('b3fbcaa1-b766-4740-a0c9-9b9d0e32870a'::uuid, NULL, '/ERASMUS/EMENDAMENTI/LETTERE_RIFIUTO', 'Path emendamenti lett.rifiuto', NULL) ON CONFLICT DO NOTHING;
-
----------------------------------------
-
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('334c5aaa-2711-41fa-baa1-90f1e02f77ba'::uuid, '8ba27001-50db-439e-9acb-ba26d7d4bf77'::uuid, 'RIP_ACC_PRG_CHK_CAMBIO_TIPOLOGIA_ACCREDITAMENTO', 'La richiesta di cambio di tipologia di accreditamento è accettata ', NULL, 'BOOLEAN', 'NO', 10, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 12:08:15.602', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e0cf7305-d1e7-417e-95d4-5a82b28c9b54'::uuid, '44c6d779-8fd8-4985-a531-523176ff1fbf'::uuid, 'RIP_ACC_PRG_CHK_ESITO_NOTE_INTERNE', 'Note interne', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('127a55af-56f9-400b-9578-386d8b8e75ca'::uuid, '44c6d779-8fd8-4985-a531-523176ff1fbf'::uuid, 'RIP_ACC_PRG_CHK_ESITO_VALORE', 'Esito', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT * FROM ( VALUES (''DV'', ''Da valutare''), (''POS'', ''Valutazione positiva''), (''NEG'', ''Valutazione negativa'') ) AS t(value, label);', NULL, 'DV', NULL, NULL, 'YES', '2026-04-24 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('9af72517-d7ca-467d-b44c-6e0ef5395a02'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 12:01:41.233', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('16624ae6-d0f3-47af-b180-c3a0dd2f2685'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_CORRISP_RAP_LEG', 'Il Rappresentante legale corrisponde a quello indicato nel PMM ', '<b>Il rappresentante legale non corrisponde a quello indicato nel PMM</b>', 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('035f0632-32ff-4b47-bc6c-d4bd9cbf2cc3'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH', 'È stata allegata la Dichiarazione d’Onore', '<b>La Dichiarazione d’onore non è stata allegata:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('921d7b5c-e1e8-4485-9c3d-d6c9c2991088'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH_FIRMA', 'La Dichiarazione d’Onore è stata firmata dal RL', '<b>Nella Dichiarazione d’onore manca la firma del Rappresentante Legale:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 21, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('8fa8a1f0-504a-4793-83fd-39a6511ca94b'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH_FIRMA_COERENTE', 'La Dichiarazione d’onore inviata è stata firmata dal RL risultante nella nostra banca dati', '<b>La Dichiarazione d’onore inviata non è stata firmata dal Rappresentante Legale risultante nella nostra banca dati {{NOME_COGNOME_RL}} ma da altra persona.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una si prega di predisporre dichiarazione, firmata dal Legale Rappresentante, in cui indicate che il firmatario della Dichiarazione d’Onore del report è il nuovo Rappresentante Legale; in caso di persona delegata alla firma in sostituzione del Rappresentante Legale occorre allegare alla candidatura il relativo Decreto di Nomina.', 'BOOLEAN', 'NO', 25, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('4ba75799-8d03-48f5-a451-0250d03f7447'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH_FIRMA_VALIDA', 'La firma digitale della Dichiarazione d’Onore è valida', '<b>La firma digitale della Dichiarazione d’onore non è valida:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 22, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('2a734bc8-0094-4265-8f9e-f27028d34e22'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH_PROGETTO_COERENTE', 'Il codice progetto della Dichiarazione d’onore corrisponde al codice progetto', '<b>Il codice progetto della Dichiarazione d’onore non corrisponde al codice progetto:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 24, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('d160813b-6687-4a92-a54c-1bf8799f65cd'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_DOH_PROGETTO_LEGGIBILE', 'Il codice di progetto della Dichiarazione d’onore è leggibile', '<b>Il codice di progetto della Dichiarazione d’onore è illeggibile:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 23, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e0b31c58-d672-4405-bd85-b12b7cd01468'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_FL_REPORT_COMPLETO', 'L''Accreditation Progress Report è completo in tutte le sue parti', '<b>L''Accreditation Progress Report non è completo in tutte le sue parti.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('f95a8d15-b7e6-443c-b9d5-3ca2557d2ae4'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_DESC_ELEM_POSITIVI', 'Descrizione elementi particolarmente positivi', NULL, 'HIDDEN_TEXT', 'NO', 40, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('b5431210-2bbf-4236-9e20-afd51bdfdf63'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_DETTAGLIO', 'Dettaglio', NULL, 'TEXT', 'NO', 15, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-10-11 09:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 1000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('f76db585-e2ac-461f-87cb-86558eddb4c1'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_ELEMENTI_POSITIVI', 'Sono stati riscontrati elementi particolarmente positivi', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('9e3e7cf2-71dc-4ac7-8f35-0a853dd701cf'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_NOTE', 'Note', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('fd537248-796e-4707-bc6c-f3cc18954bf3'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_SITO_WEB', 'Sito web', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('d2c2d14a-351c-4467-b246-eefe2b66cacb'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_URL_SITO_WEB', 'URL', NULL, 'HIDDEN_TEXT', 'NO', 60, NULL, NULL, NULL, '\b(?:https?:\/\/|www\.)\S+\b', 'L’indirizzo web inserito non è valido', 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('56237dc0-72e7-408f-8eb8-9bd81ea17999'::uuid, '46afad09-629b-4d05-806a-a804124af40e'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_VALORE', 'Giudizio', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT g.cd_giudizio AS value,
-       g.db_label    AS label
-FROM eplusop.ops_prg_rip_giudizio g
-ORDER BY g.db_ordinamento;', NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('ca68112d-dce2-43f4-8662-944d3cb9832b'::uuid, '4516e7a8-362a-4d7c-9a0f-824a37656a0f'::uuid, 'RIP_ACC_PRG_CHK_NOTE_RICHIESTA_INTEGRAZIONE', 'Note da allegare alla richiesta integrazione', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('5a163c62-ec93-477c-99ba-9c446b781a6d'::uuid, 'a6163e15-b30c-4da7-a670-c113d163ea08'::uuid, 'RIP_ACC_PRG_CHK_REPORT_ASSENTE_FL_REPORT_ASSENTE', 'L''Accreditation Progress Report non è stato inviato', 'L''Accreditation Progress Report non è stato inviato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('c246aaec-e366-40cd-9021-19954056a205'::uuid, '16244a67-5883-4138-ae5d-98e1a4dfd3b8'::uuid, 'RIP_ACC_PRG_CHK_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 45, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-05-20 11:58:41.972', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('707779cd-1aba-4765-b160-b66e6de7531a'::uuid, 'e09ab244-f882-4707-af6f-43f655772653'::uuid, 'RIP_PER_CHK_ESITO_NOTE_INTERNE', 'Note interne', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-15 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('eda5e27d-e5aa-42be-8450-3453238a9a85'::uuid, 'e09ab244-f882-4707-af6f-43f655772653'::uuid, 'RIP_PER_CHK_ESITO_VALORE', 'Esito', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT * FROM ( VALUES (''DV'', ''Da valutare''), (''POS'', ''Valutazione positiva''), (''NEG'', ''Valutazione negativa'') ) AS t(value, label);', NULL, 'DV', NULL, NULL, 'YES', '2026-04-15 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('dd9e506b-f64a-43ce-a420-6e02d3a20a20'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_CORRISP_RAP_LEG', 'Il Rappresentante legale corrisponde a quello indicato nel PMM ', '<b>Il rappresentante legale non corrisponde a quello indicato nel PMM</b>', 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('4537db6a-10b7-4bbf-8e81-0cdb84788b81'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH', 'È stata allegata la Dichiarazione d’Onore', '<b>La Dichiarazione d’onore non è stata allegata:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('43a946f3-1ed3-4607-9d07-769a2158fd97'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH_FIRMA', 'La Dichiarazione d’Onore è stata firmata dal RL', '<b>Nella Dichiarazione d’onore manca la firma del Rappresentante Legale:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 21, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e5567cd9-8ca2-494a-8bd8-c71131533226'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH_FIRMA_COERENTE', 'La Dichiarazione d’onore inviata è stata firmata dal RL risultante nella nostra banca dati', '<b>La Dichiarazione d’onore inviata non è stata firmata dal Rappresentante Legale risultante nella nostra banca dati {{NOME_COGNOME_RL}} ma da altra persona.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una si prega di predisporre dichiarazione, firmata dal Legale Rappresentante, in cui indicate che il firmatario della Dichiarazione d’Onore del report è il nuovo Rappresentante Legale; in caso di persona delegata alla firma in sostituzione del Rappresentante Legale occorre allegare alla candidatura il relativo Decreto di Nomina.', 'BOOLEAN', 'NO', 25, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('b24c1104-d560-4173-a144-5a73e5ccf4d3'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH_FIRMA_VALIDA', 'La firma digitale della Dichiarazione d’Onore è valida', '<b>La firma digitale della Dichiarazione d’onore non è valida:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 22, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('bbe6d7ae-5a22-42f2-b918-a048245b7ba2'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH_PROGETTO_COERENTE', 'Il codice progetto della Dichiarazione d’onore corrisponde al codice progetto', '<b>Il codice progetto della Dichiarazione d’onore non corrisponde al codice progetto:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 24, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('d5851caf-3c5f-4beb-8bbc-a0be74b9e508'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_DOH_PROGETTO_LEGGIBILE', 'Il codice di progetto della Dichiarazione d’onore è leggibile', '<b>Il codice di progetto della Dichiarazione d’onore è illeggibile:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 23, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('ba7d34a2-f151-4062-bd76-6f37efa0ce60'::uuid, '96bd0645-9b94-415e-887a-aa45f4b43b25'::uuid, 'RIP_PER_CHK_FL_REPORT_COMPLETO', 'Il Periodic Report è completo in tutte le sue parti', '<b>Il periodic report non è completo in tutte le sue parti.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('537802b4-0850-40f9-8e76-c8bd4bae25a0'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_GIUDIZIO_DETTAGLIO', 'Dettaglio', NULL, 'TEXT', 'NO', 15, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-10-11 09:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 1000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('931692b4-5826-49b9-9c64-e444ec86ee4f'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_GIUDIZIO_VALORE', 'Giudizio', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT g.cd_giudizio AS value,
-       g.db_label    AS label
-FROM eplusop.ops_prg_rip_giudizio g
-ORDER BY g.db_ordinamento;', NULL, NULL, NULL, NULL, 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('381ab161-ccdd-4175-bb26-b7daafb17e81'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_FL_ALTRO_IMPORTO', 'E'' richiesto un ulteriore pre-finanziamento a Rapporto Periodico', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('7bf5e3e1-07e4-443d-a61c-43ae94c43e13'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_IMPORTO_SPESO_PRIMO_PREF', 'Importo speso primo prefinanziamento', NULL, 'DECIMAL', 'NO', 30, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('41cf7e5f-2a24-4cc0-a74a-dbc83281c3e9'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_IMP_RICHIESTO_SEC_PREF', 'Importo richiesto secondo prefinanziamento', NULL, 'DECIMAL', 'NO', 60, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('7df5a48c-9738-4b5a-a2ec-f2ee1c72ec72'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_IMP_TOT_ACCORDATO', 'Importo totale accordato', NULL, 'DECIMAL', 'NO', 10, NULL, 'select ed.max_amount_of_total_budget_value || ''''  from eu_datasheet ed where ed.project_code = ''{project_code}'' and ed.payment_order_number = 0', NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e819ffda-17e4-4a8d-b245-3d2ec589c3c8'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_PERC_SPESA_PRIMO_PREF', 'Percentuale spesa primo prefinanziamento', NULL, 'NUMBER', 'NO', 40, NULL, NULL, NULL, '^(?:100(?:[.,]0{1,2})?|[1-9]?[0-9](?:[.,][0-9]{1,2})?)$', 'Inserire un valore minore o uguale a 100', 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('445ad34e-4b08-428b-a603-133781c44842'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_PRIMO_PREF', 'Primo prefinanziamento', 'Primo prefinanziamento pagato', 'DECIMAL', 'NO', 20, NULL, 'select ed.prefinancing_payment_amount || '''' from eu_datasheet ed where ed.project_code = ''{project_code}'' and ed.payment_order_number = 0', NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('8e16625d-5bc2-4bf1-b3ff-23c526ebae06'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_SEC_PREF_DA_EROGARE', 'Secondo prefinanziamento da erogare', NULL, 'DECIMAL', 'NO', 80, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('ca87b795-d8b4-465a-b1cb-6cea674ccf00'::uuid, '43513114-d766-4c90-b7ac-b37b82cd86a0'::uuid, 'RIP_PER_CHK_KA171_BUDGET_SEC_PREF_MAX_IMP_SPETT', 'Secondo prefinanziamento spettante (importo massimo)', NULL, 'DECIMAL', 'NO', 70, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('bc9d1f07-06ef-4790-947b-03f8d9fb0e5d'::uuid, '946aae2e-deba-4be3-95c7-9344defef242'::uuid, 'RIP_PER_CHK_KA171_CHANGE_DURATION_GRANT', 'Shorten/prolong grant agreement duration to 24/36 months', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 13:15:17.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('1a6b4cd0-d5fa-4922-8524-cb49f23b1a9d'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 12:01:41.233', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('48a26056-2026-4feb-9c93-389411a93145'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_CORRISP_RAP_LEG', 'Il Rappresentante legale corrisponde a quello indicato nel PMM ', '<b>Il rappresentante legale non corrisponde a quello indicato nel PMM</b>', 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('9034ba84-04c3-4a6d-9d85-61b724c90761'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH', 'È stata allegata la Dichiarazione d’Onore', '<b>La Dichiarazione d’onore non è stata allegata:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('aea90439-ca8a-4750-b466-71c78ca7f45e'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH_FIRMA', 'La Dichiarazione d’Onore è stata firmata dal RL', '<b>Nella Dichiarazione d’onore manca la firma del Rappresentante Legale:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 21, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('af9dd312-9bd0-4368-94fd-80b3f2865740'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH_FIRMA_COERENTE', 'La Dichiarazione d’onore inviata è stata firmata dal RL risultante nella nostra banca dati', '<b>La Dichiarazione d’onore inviata non è stata firmata dal Rappresentante Legale risultante nella nostra banca dati {{NOME_COGNOME_RL}} ma da altra persona.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una si prega di predisporre dichiarazione, firmata dal Legale Rappresentante, in cui indicate che il firmatario della Dichiarazione d’Onore del report è il nuovo Rappresentante Legale; in caso di persona delegata alla firma in sostituzione del Rappresentante Legale occorre allegare alla candidatura il relativo Decreto di Nomina.', 'BOOLEAN', 'NO', 25, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('cd920277-29ee-44d1-947e-4456ddbec565'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH_FIRMA_VALIDA', 'La firma digitale della Dichiarazione d’Onore è valida', '<b>La firma digitale della Dichiarazione d’onore non è valida:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 22, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('d236c426-5c42-4c27-961b-45368b564594'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH_PROGETTO_COERENTE', 'Il codice progetto della Dichiarazione d’onore corrisponde al codice progetto', '<b>Il codice progetto della Dichiarazione d’onore non corrisponde al codice progetto:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 24, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('54b0b5ef-ea32-478f-869d-d9fdfe254f2b'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_DOH_PROGETTO_LEGGIBILE', 'Il codice di progetto della Dichiarazione d’onore è leggibile', '<b>Il codice di progetto della Dichiarazione d’onore è illeggibile:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 23, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('f89794b3-2213-4a14-a299-31eef6826334'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_FL_REPORT_COMPLETO', 'Il Periodic Report è completo in tutte le sue parti', '<b>Il Periodic Report non è completo in tutte le sue parti.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('1193ce41-fed4-4cee-817a-6bfb59ecc630'::uuid, '946aae2e-deba-4be3-95c7-9344defef242'::uuid, 'RIP_PER_CHK_KA171_REQ_ADDITIONAL_FUNDING', 'Request additional funding for your project following a possible redistribution of funds', NULL, 'BOOLEAN', 'NO', 10, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 13:15:17.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('d227bfc7-d640-440b-a779-5cf9efed4d0b'::uuid, '946aae2e-deba-4be3-95c7-9344defef242'::uuid, 'RIP_PER_CHK_KA171_RETURN_FUNDS_AN', 'Return funds to the National Agency', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-05-20 13:15:17.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('c4809799-36de-4470-b2de-11f71ed87d57'::uuid, 'dd6b7fcb-253d-44c0-b328-5cc0961f8cf5'::uuid, 'RIP_PER_CHK_KA171_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 45, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-05-20 11:58:41.972', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('2a434cf8-f290-4918-bbbe-d3f3f2268c4b'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_ALTRE_ATTIVITA', 'Sono descritte le attività svolte da altre organizzazioni eventualmente coinvolte e non formalmente partner del progetto?', NULL, 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('c663e986-b47d-42a7-b50f-77775ab9a70b'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('44b80b70-740e-478d-bccd-4db29498e03a'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_ATTIVITA_MONITORAGGIO', 'Sono state svolte attività di monitoraggio?', 'Dal report si evince che <b>non sono state svolte attività di monitoraggio.</b> Si prega di riaccedere al report in BM, inserire indicazioni sulle attività di monitoraggio o le motivazioni per cui non sono state ancora effettuate e rinviare il report on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato.', 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('fed60519-f604-4b88-8233-69ba8a17409d'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_COLLABORAZIONE_PARTNER', 'La collaborazione dei partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('abdcf9e8-9cbd-4cd1-9b99-2d03a0c46194'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('10d5a747-5440-46fe-914d-5148378aae1e'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('378a0b17-6822-40bc-b3ad-d255d7954cc2'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('09d6927a-38a1-4a74-9579-31003b8b1cb7'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 41, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('61dac7b3-ffca-4102-9183-f9620bc840d4'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_WP_AGGIORNATI', 'Nel BM i WP (descrizione WP, date attività, ecc.) sono aggiornati', '<b>I dati relativi ai WP (descrizione, date attività, ecc.) non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 70, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('8228cc66-2893-40e2-a3f6-d35435c943cd'::uuid, '5024fec7-6d76-4a05-b2b5-447b4be13154'::uuid, 'RIP_PER_CHK_KA220_ADU_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 81, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('c4aa622f-4449-4104-85ee-4bc3f0ac2c15'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_IMP_RICHIESTO_SEC_PREF', 'Importo richiesto secondo prefinanziamento', NULL, 'DECIMAL', 'NO', 40, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('b5919674-18a2-45d9-9e99-4273ce308ad6'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_IMP_TOT_ACCORDATO', 'Importo totale accordato', NULL, 'DECIMAL', 'NO', 10, NULL, 'select ed.max_amount_of_total_budget_value || ''''  from eu_datasheet ed where ed.project_code = ''{project_code}'' and ed.payment_order_number = 0', NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('3bf858bf-084e-4ca1-8483-0f9a25be72ee'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_PERC_SPESA_PRIMO_PREF', 'Percentuale spesa primo prefinanziamento', NULL, 'NUMBER', 'NO', 30, NULL, NULL, NULL, '^(?:100(?:[.,]0{1,2})?|[1-9]?[0-9](?:[.,][0-9]{1,2})?)$', 'Inserire un valore minore o uguale a 100', 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('f0adc86f-3669-4542-ab56-0a908c9ed93d'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_PRIMO_PREF', 'Primo prefinanziamento', 'Primo prefinanziamento pagato', 'DECIMAL', 'NO', 20, NULL, 'select ed.prefinancing_payment_amount || '''' from eu_datasheet ed where ed.project_code = ''{project_code}'' and ed.payment_order_number = 0', NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('3ec56722-68b2-4f86-88fe-20537541df21'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_SEC_PREF_DA_EROGARE', 'Secondo prefinanziamento da erogare', NULL, 'DECIMAL', 'NO', 60, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('c014132c-6c08-44c8-b770-b84cfce26d9b'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_SEC_PREF_MAX_IMP_SPETT', 'Secondo prefinanziamento spettante (importo massimo)', NULL, 'DECIMAL', 'NO', 50, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('ce23502d-8914-499c-bcad-02ff1f946293'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_DESC_ELEMENTI_POSITIVI', 'Descrizione elementi particolarmente positivi', NULL, 'HIDDEN_TEXT', 'NO', 40, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('d4b4b814-d80e-458e-b784-ff31a46878a6'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'Sono stati riscontrati elementi particolarmente positivi', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('1e6e0293-5548-40f7-8279-e1daecafa628'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_SITO_WEB', 'Sito web', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e7f2cf6d-6909-484c-9aa0-80159738daff'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_URL_SITO_WEB', 'URL', NULL, 'HIDDEN_TEXT', 'NO', 60, NULL, NULL, NULL, '\b(?:https?:\/\/|www\.)\S+\b', 'L’indirizzo web inserito non è valido', 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('dc2c114e-5a80-46e1-b8f6-5cd3930c57c3'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_ALTRE_ATTIVITA', 'Sono descritte le attività svolte da altre organizzazioni eventualmente coinvolte e non formalmente partner del progetto ?', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('c2dd426c-5cc4-4996-a9e9-814f64ed7d1a'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 140, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('94c7ffd4-9cc6-4fce-a240-ef4a64111559'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_COLLABORAZIONE_PARTNER', 'La collaborazione dei partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('734dd43e-eb99-47ad-9c02-a18bb96ef30b'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('a957a8ac-ab14-4c6a-a893-641db5931cfb'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 90, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e992abfd-b958-483b-93de-5922d85eaa9c'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_INDICATORI_PROG_OK', 'Il progetto si sta realizzando in linea con gli indicatori specificati in candidatura', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli indicatori specificati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 130, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('1b388b02-665a-457f-8cbc-292d92cd7ac5'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 70, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('c04843b0-c476-4f7f-b2c7-84e62927c49a'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 71, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('9d3dbd03-3096-42b0-b7c1-15765f257029'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_REALIZZAZ_ATT_MON_PARZ', 'La sezione relativa alle attività di monitoraggio è compilata parzialmente', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('adbcf978-4eb3-4d72-aa46-b6278cf73d26'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_REALIZZAZIONE_ATT_MON', 'La sezione relativa alle attività di monitoraggio è compilata ', '<b>La sezione relativa alle attività di monitoraggio non è compilata.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 40, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('34227ddd-492c-408c-86ef-ec9d76a2dff1'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_REALIZZAZIONE_PROGETTO', 'La sezione relativa alla realizzazione del progetto è compilata ', '<b>La sezione relativa alla realizzazione del progetto non è compilata.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('dcd5db45-4d31-4582-bfd5-40f779274ec0'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_REALIZZAZ_PROG_PARZIALE', 'La sezione relativa alla realizzazione del progetto è compilata parzialmente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('64c3a5f8-6b08-42d4-9c97-b944368ef520'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_WP_OBIETTIVI_RAGGIUNTI', 'I WP si stanno realizzando in linea con quanto indicato in candidatura', 'Dal report si evince che <b>i WP e le relative attività non si stanno realizzando in linea con quanto indicato in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 110, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('ae6d6ce4-f857-4ddc-b297-eb7cadc79e75'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_FL_WP_TARGET_AGGIORNATI', 'I target group delle attività dei WP dei risultati progettuali sono stati aggiornati in BM', '<b>I dati relativi  ai target group delle attività dei WP dei risultati progettuali non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 120, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('920e4adc-5af3-497d-8786-39c49792c6af'::uuid, '0125d22f-0d78-4ca7-b2d1-dfc60a2fc0ca'::uuid, 'RIP_PER_CHK_KA220_HED_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 141, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('6c6a107c-d885-4649-b984-f091b77f685d'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_ALTRE_ATTIVITA', 'Sono descritte le attività svolte da altre organizzazioni eventualmente coinvolte e non formalmente partner del progetto ?', NULL, 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('cd1a6f69-4d57-425b-8e4a-5f7ede47c3cd'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('8d598fba-fd63-4ce5-adec-ff1c25c93f4d'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_ATTIVITA_MONITORAGGIO', 'Sono state svolte attività di monitoraggio?', 'Dal report si evince che <b>non sono state svolte attività di monitoraggio.</b> Si prega di riaccedere al report in BM, inserire indicazioni sulle attività di monitoraggio o le motivazioni per cui non sono state ancora effettuate e rinviare il report on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato.', 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('35aad322-f790-42d8-a60e-a1a902c86f97'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_COLLABORAZIONE_PARTNER', 'La collaborazione dei partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('de8a4ce1-eb10-45fa-a720-92686fb33ee9'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('07d010c4-6106-46c8-8606-5e3cb7f37052'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('6ad1c361-b1d0-4900-869c-baf49d18dfdb'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('204a41a6-d535-4d98-b146-92d30f64e1bd'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 41, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('b417bda3-6110-4a52-b190-af7efbfd614c'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_WP_AGGIORNATI', 'Nel BM i WP (descrizione WP, date attività, ecc.) sono aggiornati', '<b>I dati relativi ai WP (descrizione, date attività, ecc.) non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 70, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('abdc2730-06e2-4881-ad6a-9b8c9ad63ea6'::uuid, '22268f83-68c2-442d-8a07-a1d37e2949cc'::uuid, 'RIP_PER_CHK_KA220_SCH_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 81, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('225b2284-21d9-4dd3-ba24-71733e102835'::uuid, '4516e7a8-362a-4d7c-9a0f-824a37656a0f'::uuid, 'RIP_ACC_PRG_CHK_NOTE_CHECKLIST', 'Note da allegare alla checklist', NULL, 'TEXT', 'NO', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-05-20 12:23:31.007', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('ee73971d-a051-4ec6-af7a-d7f701c8066f'::uuid, 'ac4426c4-4ada-43db-89fe-db1ace7b86f5'::uuid, 'RIP_PER_CHK_NOTE_CHECKLIST', 'Note da allegare alla checklist', NULL, 'TEXT', 'NO', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('801081f5-4cda-447e-b4f1-43a3c5586221'::uuid, 'ac4426c4-4ada-43db-89fe-db1ace7b86f5'::uuid, 'RIP_PER_CHK_NOTE_RICHIESTA_INTEGRAZIONE', 'Note da allegare alla richiesta integrazione', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('93125426-07c1-41d4-8698-58cdfd788c84'::uuid, 'f8d1ac50-cae0-4f61-b0ad-352fdd89ba43'::uuid, 'RIP_PER_CHK_REPORT_ASSENTE_FL_REPORT_ASSENTE', 'Il Periodic Report non è stato inviato', 'Il Periodic Report non è stato inviato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('ad67f105-7c8d-45be-a34a-d86b53446f03'::uuid, '072e53f8-d4e9-4ee5-b3aa-cd16db1b75fc'::uuid, 'RIP_PER_KA220_CHK_GIUDIZIO_NOTE', 'Note', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-15 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('4ad86b16-d793-451a-ac9c-b184df924157'::uuid, '98b85833-a03b-45c6-885e-6ccd1ec89e70'::uuid, 'RIP_PRO_CHK_ESITO_NOTE_INTERNE', 'Note interne', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('87527eb8-c8cc-4395-82ba-536f75ee0de4'::uuid, '98b85833-a03b-45c6-885e-6ccd1ec89e70'::uuid, 'RIP_PRO_CHK_ESITO_VALORE', 'Esito', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT * FROM ( VALUES (''DV'', ''Da valutare''), (''POS'', ''Valutazione positiva''), (''NEG'', ''Valutazione negativa'') ) AS t(value, label);', NULL, 'DV', NULL, NULL, 'YES', '2026-04-24 17:33:49.291', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e4989dc7-fd66-4ff9-b60d-f5776a64c42a'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_CORRISP_RAP_LEG', 'Il Rappresentante legale corrisponde a quello indicato nel PMM ', '<b>Il rappresentante legale non corrisponde a quello indicato nel PMM</b>', 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('94233163-dea8-43a0-921d-38868bbde09d'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH', 'È stata allegata la Dichiarazione d’Onore', '<b>La Dichiarazione d’onore non è stata allegata:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('d3161e9a-1c75-4351-be33-47da462d823e'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH_FIRMA', 'La Dichiarazione d’Onore è stata firmata dal RL', '<b>Nella Dichiarazione d’onore manca la firma del Rappresentante Legale:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 21, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('09a4abfd-33e2-40cb-be29-78d87592f0f7'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH_FIRMA_COERENTE', 'La Dichiarazione d’onore inviata è stata firmata dal RL risultante nella nostra banca dati', '<b>La Dichiarazione d’onore inviata non è stata firmata dal Rappresentante Legale risultante nella nostra banca dati {{NOME_COGNOME_RL}} ma da altra persona.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una si prega di predisporre dichiarazione, firmata dal Legale Rappresentante, in cui indicate che il firmatario della Dichiarazione d’Onore del report è il nuovo Rappresentante Legale; in caso di persona delegata alla firma in sostituzione del Rappresentante Legale occorre allegare alla candidatura il relativo Decreto di Nomina.', 'BOOLEAN', 'NO', 25, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('a19f416f-43b6-4d3b-abe3-b6419b2c2549'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH_FIRMA_VALIDA', 'La firma digitale della Dichiarazione d’Onore è valida', '<b>La firma digitale della Dichiarazione d’onore non è valida:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 22, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('5d99ff79-9823-472f-b88c-081b195c728f'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH_PROGETTO_COERENTE', 'Il codice progetto della Dichiarazione d’onore corrisponde al codice progetto', '<b>Il codice progetto della Dichiarazione d’onore non corrisponde al codice progetto:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 24, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('430fde6d-6f36-42ce-9f86-8721dd619221'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_DOH_PROGETTO_LEGGIBILE', 'Il codice di progetto della Dichiarazione d’onore è leggibile', '<b>Il codice di progetto della Dichiarazione d’onore è illeggibile:</b> si prega di accedere in BM scaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla o in modalità autografa o digitale, quindi rinviare il report insieme alla dichiarazione aggiornata', 'BOOLEAN', 'NO', 23, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e3324501-bc86-4e7c-af89-0eaf8c11817d'::uuid, 'b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'RIP_PRO_CHK_FL_REPORT_COMPLETO', 'Il Progress Report è completo in tutte le sue parti', '<b>Il progress report non è completo in tutte le sue parti.</b> Si prega di riaccedere al report in BM e compilarlo in tutte le sue parti e rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-23 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('6b5da912-c34b-4b3b-bb63-c71d1a8f3885'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_GIUDIZIO_DETTAGLIO', 'Dettaglio', NULL, 'TEXT', 'NO', 15, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-10-11 09:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 1000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('47aadfdc-3d69-4e71-b709-580aeb8b18bc'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_GIUDIZIO_VALORE', 'Giudizio', NULL, 'SELECT_QUERY', 'NO', 10, 'SELECT g.cd_giudizio AS value,
-       g.db_label    AS label
-FROM eplusop.ops_prg_rip_giudizio g
-ORDER BY g.db_ordinamento;', NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('05abf254-f2ee-450d-bbcf-97ba0410c861'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_ALTRE_ATTIVITA', 'Sono descritte le attività svolte da altre organizzazioni eventualmente coinvolte e non formalmente partner del progetto?', NULL, 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('94decee0-8766-44de-b93e-591589d139fe'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('385d9e74-5b53-4b68-9e29-dc9ba108744f'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_ATTIVITA_MONITORAGGIO', 'Sono state svolte attività di monitoraggio?', 'Dal report si evince che <b>non sono state svolte attività di monitoraggio.</b> Si prega di riaccedere al report in BM, inserire indicazioni sulle attività di monitoraggio o le motivazioni per cui non sono state ancora effettuate e rinviare il report on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato.', 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('83824d79-fa04-4a50-a4f3-a0892323acc6'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_COLLABORAZIONE_PARTNER', 'La collaborazione dei partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('82c39e26-6763-49df-bcda-3d96bb469df7'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('6ff40e47-1ff1-4de2-8fd6-03ce4fca548b'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('7b620f58-7e02-417a-b9d4-c7d80cf6c993'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('839d83af-115c-476a-9fd2-4af5d2460bb9'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 41, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('f62f03ba-d12a-4ff6-9b4a-ba432cfd274d'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_WP_AGGIORNATI', 'Nel BM i WP (descrizione WP, date attività, ecc.) sono aggiornati', '<b>I dati relativi ai WP (descrizione, date attività, ecc.) non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 70, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('0ab41f4b-a701-41b7-9427-7ea139d7386f'::uuid, 'a7c54143-b31f-4e2f-a1b6-e25367acaeb7'::uuid, 'RIP_PRO_CHK_KA220_ADU_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 81, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('5fd55b0f-9168-4be6-8abf-1ac25cf062cd'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_DESC_ELEMENTI_POSITIVI', 'Descrizione elementi particolarmente positivi', NULL, 'HIDDEN_TEXT', 'NO', 40, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('2f9b8eb6-f2d0-49ae-9f74-1a69d520cb03'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'Sono stati riscontrati elementi particolarmente positivi', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('02fda4e4-f232-4ee3-9e56-d473174041b1'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_SITO_WEB', 'Sito web', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('68bd6901-4746-42f2-afe7-24b2366b8d35'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_URL_SITO_WEB', 'URL', NULL, 'HIDDEN_TEXT', 'NO', 60, NULL, NULL, NULL, '\b(?:https?:\/\/|www\.)\S+\b', 'L’indirizzo web inserito non è valido', 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('19df26fb-3f06-4929-9d39-da4ae1d81900'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 100, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('2c30d851-71be-4deb-a56a-2338edec024c'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_ASSOCIATED_PARTNER', 'Sono previsti associated partner', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('b17be8ed-febf-4c27-8347-d518b24642fa'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_COLLABORAZIONE_PARTNER', 'La collaborazione tra i partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('6b7e8688-af81-401f-8fdf-5fc3519dcd75'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('b74a9fdc-301c-4a7b-9fd5-f450fe067c44'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 90, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('9e9d1911-fbee-4cf7-811e-0e707512be38'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_DESCRIZIONE_WP', 'Sono descritti tutti i work package e le relative attività come da candidatura', 'Dal report si evince che <b>i WP e le relative attività non si stanno realizzando in linea con quanto indicato in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e9374601-1814-4f48-8110-f134608a05d7'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('c0699bc1-e83b-4e1f-844b-0b7c663602f3'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 81, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('c552121a-6b6b-4641-bdf7-66f6486503a3'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_MONITORAGGIO_PROGETTO', 'Il monitoraggio progettuale è in corso ed è implementato in modo soddisfacente', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('0cd3bb6b-620f-4d41-814f-2a2bf6310992'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_PROGETTI_PROMOSSI', 'I risultati progettuali sono promossi e disseminati (se applicabile)', NULL, 'BOOLEAN', 'NO', 82, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('774c02b9-f224-48d6-9c30-edde4715c9bc'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_RAGGIUNGIMENTO_INDICATORI', 'Sono presenti informazioni sul livello di raggiungimento degli indicatori', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli indicatori specificati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 70, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('7e12aac3-79d8-4e75-a782-2e59da966fd9'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_TARGET_GROUP_ATT_WP_RIS', 'Sono descritti i target group delle attività dei WP e dei risultati progettuali', '<b>I dati relativi  ai target group delle attività dei WP e dei risultati progettuali non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('427df0c0-63e8-497b-a002-9471bf782581'::uuid, '24d5c1a3-1e6e-49bf-b576-ecb130f1ac55'::uuid, 'RIP_PRO_CHK_KA220_HED_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 101, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('f1f00d18-3acc-4a30-a98b-68bdb52bf548'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_ALTRE_ATTIVITA', 'Sono descritte le attività svolte da altre organizzazioni eventualmente coinvolte e non formalmente partner del progetto ?', NULL, 'BOOLEAN', 'NO', 60, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('241f2059-2b54-45d8-ace6-495906f6511c'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_ALTRO', 'Altro', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('3cfb65ba-d15c-4e16-be17-3522b16805f4'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_ATTIVITA_MONITORAGGIO', 'Sono state svolte attività di monitoraggio?', 'Dal report si evince che <b>non sono state svolte attività di monitoraggio.</b> Si prega di riaccedere al report in BM, inserire indicazioni sulle attività di monitoraggio o le motivazioni per cui non sono state ancora effettuate e rinviare il report on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato.', 'BOOLEAN', 'NO', 50, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('49a565e8-f242-4ebd-848c-1ebf2e5f1d80'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_COLLABORAZIONE_PARTNER', 'La collaborazione dei partner è soddisfacente', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('39281b60-06c8-4eb0-a434-809d829ee870'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_CORRISP_OBIETTIVI', 'Il progetto si sta realizzando in linea con gli obiettivi posti', 'Dal report si evince che <b>il progetto non si sta realizzando in linea con gli obiettivi indicati in candidatura.</b> E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio degli obiettivi', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('74c033e2-4fc8-464f-975a-f3e7a2f800cd'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_CRITICITA', 'Sono state riscontrate criticità', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('5df13454-9a7b-4843-a0c2-a4dae50d823f'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_MODIFICHE_PARTENARIATO', 'Ci sono state modifiche alla composizione originaria del partenariato ', NULL, 'BOOLEAN', 'NO', 40, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('0ada48e2-6c9c-435b-b5b4-dc6fdb9c125c'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_MOD_PARTENARIATO_COM_AN', 'Se sì, sono state comunicate all’AN', 'Dal report si evince che sono state fatte <b>modifiche alla composizione originaria del partenariato</b> che non sono state comunicate a questa agenzia. E’ necessario inviare tramite myErasmus al link {{URL_SITO}}, sezione {{SEZIONE}} una comunicazione firmata dal Legale Rappresentante in cui si spiegate le motivazioni del cambio di partenariato, se ci sono state rinunce, se questo cambio ha comportato una modifica della distribuzione del budget.', 'BOOLEAN', 'NO', 41, NULL, NULL, 'NO', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e1d48870-5125-4a28-a0df-1ea7080b8956'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_WP_AGGIORNATI', 'Nel BM i WP (descrizione WP, date attività, ecc.) sono aggiornati', '<b>I dati relativi ai WP (descrizione, date attività, ecc.) non sono stati aggiornati in BM.</b> Si prega di riaccedere al report in BM e aggiornare i Work packages secondo quanto realizzato fino ad ora, quindi rinviarlo on line. Ricordiamo inoltre di riscaricare la dichiarazione d’onore, accertandosi dell’effettiva presenza leggibile del codice di progetto corretto, e di firmarla nuovamente o in modalità autografa o digitale prima dell’invio del report rettificato', 'BOOLEAN', 'NO', 70, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('a73db055-58b9-4dbd-8723-5fb6af69558b'::uuid, 'd84c7d2f-85fc-4adc-aa6b-cb940bed317f'::uuid, 'RIP_PRO_CHK_KA220_SCH_TEXT_ALTRO', 'Altro', NULL, 'HIDDEN_TEXT', 'NO', 81, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'YES', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('0af21939-33ca-49bc-a6fc-2d0b1a702f01'::uuid, '4c6533d3-5b43-4d2e-8882-05fb95899e66'::uuid, 'RIP_PRO_CHK_NOTE_CHECKLIST', 'Note da allegare alla checklist', NULL, 'TEXT', 'NO', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('9da0d7e9-3664-4c80-b8b1-920e87624a9e'::uuid, '4c6533d3-5b43-4d2e-8882-05fb95899e66'::uuid, 'RIP_PRO_CHK_NOTE_COMUNICAZIONE_ESITO', 'Note da inserire nella comunicazione di esito', NULL, 'TEXT', 'NO', 30, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('53ee4931-cf2d-4b80-8431-80c16b120a80'::uuid, '4c6533d3-5b43-4d2e-8882-05fb95899e66'::uuid, 'RIP_PRO_CHK_NOTE_RICHIESTA_INTEGRAZIONE', 'Note da allegare alla richiesta integrazione', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('6fa07d5f-bde1-4d7f-9104-edbbba0eb9a8'::uuid, 'a4908423-68fd-4952-be53-864648278a81'::uuid, 'RIP_PRO_CHK_REPORT_ASSENTE_FL_REPORT_ASSENTE', 'Il Progress Report non è stato inviato', 'Il Progress Report non è stato inviato', 'BOOLEAN', 'NO', 10, NULL, NULL, 'YES', NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('90d14c05-e7e5-4caf-b70d-ea230dcad649'::uuid, '784b4b27-01b1-4802-ac4e-8f0faff8cdd3'::uuid, 'RIP_PRO_KA220_CHK_GIUDIZIO_NOTE', 'Note', NULL, 'TEXT', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-04-24 17:15:54.309', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000) ON CONFLICT DO NOTHING;
-
-/* CONFIGURAZIONE RULE CAMPO CHECKLIST */
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('df0d964b-787d-45da-aec5-b55938f7f7c5'::uuid, 'abdc2730-06e2-4881-ad6a-9b8c9ad63ea6'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('3ef16252-252d-4bff-b2ac-3aed0db42528'::uuid, 'abdc2730-06e2-4881-ad6a-9b8c9ad63ea6'::uuid, 'RIP_PER_CHK_KA220_SCH_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('ea225b2a-6939-4b16-8a1d-7e09318b4650'::uuid, '5fd55b0f-9168-4be6-8abf-1ac25cf062cd'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('0acabce1-198d-43f2-ba18-f2e5fabb798c'::uuid, '8228cc66-2893-40e2-a3f6-d35435c943cd'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('6609e5ea-8b89-47a4-b98b-356cbc78e39a'::uuid, '8228cc66-2893-40e2-a3f6-d35435c943cd'::uuid, 'RIP_PER_CHK_KA220_ADU_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('9b4d5372-a8e3-4ba7-aa4e-ac6a34e6a1cf'::uuid, '920e4adc-5af3-497d-8786-39c49792c6af'::uuid, 'RIP_PER_CHK_KA220_HED_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('701d67cc-61db-4488-8b23-9988aa0bb625'::uuid, '920e4adc-5af3-497d-8786-39c49792c6af'::uuid, 'RIP_PER_CHK_KA220_HED_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('fc635797-739d-4c53-b0e7-9ca0e6035cbc'::uuid, 'ce23502d-8914-499c-bcad-02ff1f946293'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('15af7475-5650-486f-8095-840d0e8ab68f'::uuid, 'd2c2d14a-351c-4467-b246-eefe2b66cacb'::uuid, 'RIP_ACC_PRG_CHK_KA220_GIUDIZIO_SITO_WEB', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('1aafc878-757e-491d-9aeb-fb3404e10a1a'::uuid, 'e7f2cf6d-6909-484c-9aa0-80159738daff'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_SITO_WEB', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('4a19501e-ffa6-4f95-8851-222ddc637cf2'::uuid, '68bd6901-4746-42f2-afe7-24b2366b8d35'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_SITO_WEB', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('4f7cc22d-79bc-4eed-bb95-14dccf87d6f2'::uuid, 'f95a8d15-b7e6-443c-b9d5-3ca2557d2ae4'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_ELEMENTI_POSITIVI', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('b946b89c-efc6-4a2a-b388-7da33345e008'::uuid, 'f95a8d15-b7e6-443c-b9d5-3ca2557d2ae4'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_ELEMENTI_POSITIVI', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('abe2595d-ebb7-4ab1-a3be-e2cdd6623013'::uuid, 'c246aaec-e366-40cd-9021-19954056a205'::uuid, 'RIP_ACC_PRG_CHK_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('dcb70dfb-65ad-4547-8b65-23f93aec2718'::uuid, 'c246aaec-e366-40cd-9021-19954056a205'::uuid, 'RIP_ACC_PRG_CHK_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('371d481a-342f-464c-bfee-41cd37d7bb03'::uuid, 'd2c2d14a-351c-4467-b246-eefe2b66cacb'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_SITO_WEB', 'YES', 'TEXT', NULL, 'YES', 2, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('5b4f40f7-db64-43b0-b9ce-6270bec5a658'::uuid, 'd2c2d14a-351c-4467-b246-eefe2b66cacb'::uuid, 'RIP_ACC_PRG_CHK_GIUDIZIO_SITO_WEB', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('373417e0-bb94-401a-b6b2-df431900a99e'::uuid, '5fd55b0f-9168-4be6-8abf-1ac25cf062cd'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('e8af9cb7-ce9e-4f32-bc28-dd40e576ac89'::uuid, 'ce23502d-8914-499c-bcad-02ff1f946293'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_ELEMENTI_POSITIVI', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('f09f40ec-66ae-4a30-a3bf-78cfb99246a9'::uuid, 'd2c2d14a-351c-4467-b246-eefe2b66cacb'::uuid, 'RIP_ACC_PRG_CHK_KA220_GIUDIZIO_SITO_WEB', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('38c2f211-a2d9-4502-92ac-faec6f809784'::uuid, 'e7f2cf6d-6909-484c-9aa0-80159738daff'::uuid, 'RIP_PER_CHK_KA220_GIUDIZIO_SITO_WEB', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('f9a03686-5894-4a28-83a2-391aff62db1d'::uuid, '68bd6901-4746-42f2-afe7-24b2366b8d35'::uuid, 'RIP_PRO_CHK_KA220_GIUDIZIO_SITO_WEB', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('0badae38-1126-4bef-8b76-229f898c3b01'::uuid, 'a73db055-58b9-4dbd-8723-5fb6af69558b'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('af942098-3e3b-414b-8853-ec683a275d83'::uuid, 'a73db055-58b9-4dbd-8723-5fb6af69558b'::uuid, 'RIP_PRO_CHK_KA220_SCH_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('4e88b200-623c-40d7-9dfa-ec491123e102'::uuid, '0ab41f4b-a701-41b7-9427-7ea139d7386f'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('61a41c4f-559a-4289-a41a-7178b4399c0b'::uuid, '0ab41f4b-a701-41b7-9427-7ea139d7386f'::uuid, 'RIP_PRO_CHK_KA220_ADU_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('08582827-5608-4332-80bb-1b5b0f72979b'::uuid, '920e4adc-5af3-497d-8786-39c49792c6af'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('29bb71e1-04e5-4108-a944-7eb4a26a69d3'::uuid, '427df0c0-63e8-497b-a002-9471bf782581'::uuid, 'RIP_PRO_CHK_KA220_HED_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('595173c6-6453-496d-946d-18f3ec86d5d3'::uuid, 'c4809799-36de-4470-b2de-11f71ed87d57'::uuid, 'RIP_PER_CHK_KA171_FL_ALTRO', 'NO', 'HIDDEN_TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-INSERT INTO eplusop.ops_chk_mtd_campo_rule
-(id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('055743f5-ae1b-41c0-9d06-c9e81ee90f2f'::uuid, 'c4809799-36de-4470-b2de-11f71ed87d57'::uuid, 'RIP_PER_CHK_KA171_FL_ALTRO', 'YES', 'TEXT', NULL, 'NO', 1, '2026-04-14 13:14:38.494', NULL)
-    ON CONFLICT (id) DO UPDATE SET
-    id_campo = EXCLUDED.id_campo,
-                            cd_campo_condizione = EXCLUDED.cd_campo_condizione,
-                            vl_condizione = EXCLUDED.vl_condizione,
-                            tp_dato_risultante = EXCLUDED.tp_dato_risultante,
-                            ds_query_sql_risultante = EXCLUDED.ds_query_sql_risultante,
-                            fl_obbligatorio_risultante = EXCLUDED.fl_obbligatorio_risultante,
-                            nr_priorita = EXCLUDED.nr_priorita,
-                            dt_inizio_validita = EXCLUDED.dt_inizio_validita,
-                            dt_fine_validita = EXCLUDED.dt_fine_validita,
-                            id_sezione = EXCLUDED.id_sezione;
-
-/* CONFIGURAZIONE STATO REPORT CHECKLIST */
-INSERT INTO eplusop.ops_chk_mtd_stato
-(id, cd_stato, dl_stato, tp_tipo, nr_ordine, fl_stato_chiusura, fl_disabilitato)
-VALUES('e3d27017-d595-4ff3-8b40-9014906241f7'::uuid, 'DV', 'Da valutare', 'RIP', 10, 'NO', 'NO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_stato
-(id, cd_stato, dl_stato, tp_tipo, nr_ordine, fl_stato_chiusura, fl_disabilitato)
-VALUES('41cc0558-1887-4637-9a77-e2abf1049ad5'::uuid, 'VAL', 'Valutato positivamente', 'RIP', 20, 'YES', 'NO') ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_chk_mtd_stato
-(id, cd_stato, dl_stato, tp_tipo, nr_ordine, fl_stato_chiusura, fl_disabilitato)
-VALUES('c42883f7-99ce-4a40-ac46-963243422c64'::uuid, 'RIF', 'Rifiutato', 'RIP', 20, 'YES', 'NO') ON CONFLICT DO NOTHING;
-
-/* CONFIGURAZIONE PREGRESSO */
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('475321c7-006f-495e-b133-201c1289c8c0'::uuid, 2022, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('05a15ba3-a37f-4826-9271-48ee08d833e7'::uuid, 2023, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('3745eab4-a602-4887-a45a-77e4594290b7'::uuid, 2024, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('6bc86116-829e-43f5-8dd0-a7527972ddbc'::uuid, 2025, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('d2002436-0a2c-419f-9240-449ebdd43037'::uuid, 2020, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('75b67620-13cc-4a06-80eb-8be54fccd4d9'::uuid, 2022, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('61a5fe15-54a4-4f7c-9fa8-2450e0f3b798'::uuid, 2023, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('e72a0400-5fa3-42d5-ae1e-ddd6551ae264'::uuid, 2024, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('87aa2c6b-415d-472d-b59a-aca193744c5c'::uuid, 2020, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('a7a67a65-13f7-413a-b71e-d41d05e11fac'::uuid, 2021, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('5701dff8-e632-4ae7-bf4c-d8b4d27a1c1d'::uuid, 2024, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('ab9ed2ab-4ba5-404e-adbb-15edfee8032f'::uuid, 2025, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('56269d24-41e0-4759-bd42-839cccfd1a5a'::uuid, 2024, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('04da2583-bb55-47a6-a4bc-d35b2bcb6512'::uuid, 2025, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('5b79ce0f-c81e-44f6-ad81-0b5f2d931ede'::uuid, 2024, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('171d543b-8f46-4338-82f9-50f0386679c9'::uuid, 2025, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, '9303fcf2-d1af-429d-9648-02eb569b6001'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('28df1860-4d6f-407f-bac0-fab190f4e9b0'::uuid, 2024, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '0f015950-2ac8-4a61-a1a3-5a6690fe4818'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('175ef256-09d7-4b24-942c-cad68996b405'::uuid, 2025, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '0f015950-2ac8-4a61-a1a3-5a6690fe4818'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('59015e78-cb84-4a39-a7c0-49dfca982581'::uuid, 2024, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('67f9babe-292c-4eab-9327-e4d8c62070f6'::uuid, 2025, 1, 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('a9e490d2-2c63-41ea-a26a-8c4dda271f95'::uuid, 2025, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('4c7bc2bc-e3c5-489e-aeb8-2726dece15d1'::uuid, 2024, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('734f8c61-106c-4ab1-b48a-ccd4377bc9e6'::uuid, 2025, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('41523bb8-9f59-41f3-8de6-18b4b36cf4f6'::uuid, 2024, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, 'd2b55546-7b52-41d1-8402-b71d649bbabb'::uuid, 'YES', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('396642da-733f-47c9-a1c4-5af7d16158f2'::uuid, 2021, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_cfg_reports_intermedi
-(id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
-VALUES('2f4911ac-83bf-424a-b547-b6973bf5be45'::uuid, 2025, 1, 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL) ON CONFLICT DO NOTHING;
-
-/* Giudizi report */
-
-INSERT INTO eplusop.ops_prg_rip_giudizio
-(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
-VALUES('0e19742d-512a-4e22-88ae-51a25e521805'::uuid, 'SC', 'Scarso', '', 1) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_giudizio
-(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
-VALUES('ad5f33f0-a0ca-4122-8845-b89f2b6c0d75'::uuid, 'DE', 'Debole', 'Il Rapporto riporta le informazioni richieste e il quadro generale dello stato di avanzamento del progetto, che tuttavia risulta poco implementato e in ritardo rispetto alla candidatura approvata. Non sono indicate le motivazioni o, se indicate, non sono adeguate a motivare la scarsa implementazione del progetto. In generale le informazioni sono poco esaustive relativamente all’effettiva implementazione delle attività e dei risultati, anche parziali, raggiunti.', 2) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_giudizio
-(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
-VALUES('0342def1-ba28-4480-9ef6-a59cf2d1da39'::uuid, 'SU', 'Sufficiente', 'Il Rapporto riporta le informazioni richieste e il quadro generale dello stato di avanzamento del progetto. Tuttavia in alcune sezioni, queste vengono riportate in maniera estremamente succinta o imprecisa. Informazioni chiare sono descritte con riguardo alle azioni di monitoraggio nonché di disseminazione e promozione del progetto oltre che alla collaborazione dei partner.', 3) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_giudizio
-(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
-VALUES('4082166c-4b9e-4fa6-b7cc-2fcee5f19251'::uuid, 'BU', 'Buono', 'Il Rapporto riporta in maniera chiara e organizzata lo stato dell’arte del progetto e descrive in modo dettagliato tutti gli aspetti rilevanti del progetto nel periodo di riferimento. La procedura di monitoraggio è descritta in modo soddisfacente così come la parte relativa all’impatto e alla disseminazione ed informazione.', 4) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_giudizio
-(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
-VALUES('4e594414-0eb6-4f95-9b41-15a14894fff2'::uuid, 'MB', 'Molto buono', 'Il Rapporto descrive in modo più che soddisfacente le informazioni richieste giungendo ad un elevato grado di dettaglio. Il progetto è strutturato molto bene così come il sistema di monitoraggio e la sinergia tra i partner è elevata. Anche la parte sulla comunicazione e impatto è molto ben strutturata, dando una chiara evidenza delle attività realizzate e degli effetti intermedi del progetto.', 5) ON CONFLICT DO NOTHING;
-
-INSERT INTO eplusop.ops_prg_rip_giudizio
-(id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
-VALUES('51d8e448-eead-4fbd-8530-0a942a969009'::uuid, 'OT', 'Ottimo', 'Il Rapporto descrive in modo eccellente le informazioni richieste ed i risultati intermedi raggiunti grazie all’approccio estremamente logico e ben organizzato utilizzato. Il progetto è strutturato ottimamente, il sistema di monitoraggio è molto chiaro e realistico, così come la sinergia tra i partner, che è molto elevata. Allo stesso modo, la parte sulla comunicazione e impatto è molto ben strutturata, dando un’ottima descrizione delle attività realizzate e degli effetti intermedi del progetto.', 6) ON CONFLICT DO NOTHING;
 
 
 -- ============================================================
