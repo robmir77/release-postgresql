@@ -87,6 +87,20 @@ INSERT INTO eplusop.rol_mtd_pfl_functions_roles
 (id_function, id_role)
 VALUES('be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid) ON CONFLICT DO NOTHING;
 
+/* FUNZIONI IMPORT EMENDAMENTI PREGRESSI
+   Necessarie alle rotte FE/BE definite nello stesso rilascio. */
+INSERT INTO eplusop.rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES
+('7e8785df-d106-4c45-a4ef-41e086c87e59'::uuid, 'FN_ADMIN_IMPORT_EME_PREGRESSI_FULL_ACCESS', 'Funzione BE import emendamenti pregressi', 'd4ffed60-b672-4347-ae30-4d49a8e0a6f5'::uuid)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES
+('7f72eb6a-8859-4f5c-a652-0bd103e82618'::uuid, 'FN_ADMIN_IMPORT_EME_PREGRESSI_ACCESS', 'Funzione FE import emendamenti pregressi', 'd4ffed60-b672-4347-ae30-4d49a8e0a6f5'::uuid)
+ON CONFLICT DO NOTHING;
+
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
 VALUES('9d032859-3636-2039-e5fa-1581e5ef153d'::uuid, '/api/emendamenti/allegati/get/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
