@@ -1,0 +1,7 @@
+/* Configurazione filtri stati pmm progetti interessati dalla funzionalità report intermedi */
+INSERT INTO eplusop.ops_prg_cfg_stati_filtri_pmm
+(cd_filtro, id, eu_status_id)
+VALUES('RIP_DDL_STATI_PMM_PROG', 'a286c50e-d0d6-4d19-9d66-b4f5b15d5cf4'::uuid, 31061365);
+INSERT INTO eplusop.ops_prg_cfg_stati_filtri_pmm
+(cd_filtro, id, eu_status_id)
+VALUES('RIP_DDL_STATI_PMM_PROG', '8b0c1438-4dad-4daf-b028-b7fa3a80fbeb'::uuid, 43414925);

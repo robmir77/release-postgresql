@@ -1,0 +1,43 @@
+/* CONFIGURAZIONE FUNZIONALITA' RICHIESTE MITTENTE */
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('41567154-0175-4082-80f6-76dcfcdf363c'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('fb87edd9-6945-4bc3-b330-6e1d05dfdc49'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('aa0b5585-d927-4f3c-b2a7-86ee2c1d7f72'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('c998edfe-e053-4ccc-a054-e1e3a689f62a'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+/*INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('b916f58c-76ad-48b1-905e-4983aeda2347'::uuid, '39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('2da8b83c-15b8-4698-b874-432b75bcd835'::uuid, '07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);*/
+--  OPS_PIC_CGF_FUNZIONI_RICHIESTE_MITTENTE RIP_SOLL_PROG_RPT
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('769850b8-bc86-46fc-831b-b09395d9eed3'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+--RIP_SOLL_AC_PROG_RPT
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('ceb06c4b-a58a-4c1a-bc95-390281d1a8c2'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+--RIP_SOLL_PER_RPT
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('3d412e1a-c33a-4cc6-80a2-d329cfd6aab3'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('6f22ac16-f4de-4635-9243-891ff51ab21c'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('ab48eb5e-69df-40bf-b6bb-c728e0ba228f'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('c8282af5-01f3-4e7e-a0b2-91226322c89f'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);
+INSERT INTO eplusop.ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('ba274467-e445-42eb-b675-f5e0abed8a03'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid);

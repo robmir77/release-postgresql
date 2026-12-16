@@ -1,0 +1,7 @@
+INSERT INTO eplusop.apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('79d214aa-4696-469a-b30f-73e93c79eccb'::uuid, 'EME_RICH_INT_SOTTOMESSA', 'Email notifica RICHIESTA INTEGRAZIONE sottomessa - allegati richiesti disponibili', NULL, NULL, NULL, NULL, 'MAIL DI DEV La richiesta di integrazione del <br /><br />{{data_invio_richiesta}} relativa al progetto <br /><br />{{projectcode}}  &egrave; stata sottomessa. Gli allegati richiesti sono stati inviati e disponibili nella sezione MyErasmus a Voi riservata', 'NO ', '2026-03-17', '2444-12-31');
+
+INSERT INTO eplusop.apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('4acc8bc3-b468-4ffd-ac0e-462392dd1f66'::uuid, 'EME_RICH_VAR_SOTTOMESSA', 'Email notifica RICHIESTA VARIAZIONE sottomessa - allegati richiesti disponibili', NULL, NULL, NULL, NULL, 'MAIL DI DEV La richiesta di variazone del <br /><br />{{data_invio_richiesta}} relativa al progetto <br /><br />{{projectcode}}  &egrave; stata sottomessa. Gli allegati richiesti sono stati inviati e disponibili nella sezione MyErasmus a Voi riservata', 'NO ', '2026-03-17', '2444-12-31');

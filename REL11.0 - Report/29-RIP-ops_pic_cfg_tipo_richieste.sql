@@ -1,0 +1,40 @@
+/* CONFIGURAZIONE RICHIESTE DI INTEGRAZIONE */
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'RIP_RET_ACC_PROG_RPT', 'Richiesta integrazione Accreditation Progress Report', 'YES', '0096416a-0044-45d5-8df9-61d2e25a965f'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'd78e2ce6-4f9c-4339-912b-3eae36a7549d'::uuid, NULL, 'NO', 2);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('a457b687-734a-4df4-80af-12248998b288'::uuid, 'RIP_RET_PER_RPT', 'Richiesta integrazione Periodic Report', 'YES', 'e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '629b0b42-ccfa-4b57-9075-45346cec3ad9'::uuid, NULL, 'NO', 3);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'RIP_RET_PROG_RPT', 'Richiesta integrazione Progress Report', 'YES', 'ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '49eadc0e-02cb-4b3f-93d3-0908f9e86fe3'::uuid, NULL, 'NO', 1);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'RIP_SOLL_AC_PROG_RPT', 'Sollecito integrazione Accreditation Progress Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '40ed824d-f614-43b7-aefa-fc72d6cfd27b'::uuid, NULL, 'NO', 3);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'RIP_SOLL_INV_RPT', 'Sollecito invio report', 'NO', '267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '6f1a454c-0c8c-42cf-8d32-03a3ffff3ab8'::uuid, NULL, 'NO', 4);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'RIP_SOLL_PER_RPT', 'Sollecito integrazione Periodic Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'b46d540c-096b-4c7e-9218-125cc22e67c8'::uuid, NULL, 'NO', 4);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'RIP_SOLL_PROG_RPT', 'Sollecito integrazione Progress Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'd76c3c0d-eb8e-4397-9567-4206d248ec57'::uuid, NULL, 'NO', 3);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, 'RIP_SOLL_RETT_RPT', 'Sollecito integrazione report Intermedio', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'c731da1b-a17e-4dc5-b6bc-4e2aaa7ec52c'::uuid, NULL, 'NO', 3);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, 'RIP_SOLL_ULTIM_RPT', 'Ultimatum integrazione report intermedio', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '553d237b-5a33-442d-ab9c-b675b6404143'::uuid, NULL, 'NO', 5);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'RIP_ULTIM_AC_PRO_RPT', 'Ultimatum integrazione Accreditation Progress Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '987c4b9e-dd11-463f-b2e5-7c3f72fb59df'::uuid, NULL, 'NO', 5);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'RIP_ULTIM_INV_RPT', 'Sollecito invio report con ultimatum', 'NO', '9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '63a6787b-bf0b-4d7c-b86e-dd8aac5e0d22'::uuid, NULL, 'NO', 4);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'RIP_ULTIM_PER_RPT', 'Ultimatum integrazione Periodic Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '02414983-0ea9-4ddc-8242-45da2f212afe'::uuid, NULL, 'NO', 5);
+INSERT INTO eplusop.ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'RIP_ULTIM_PROG_RPT', 'Ultimatum integrazione Progress Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '4d38946a-dc27-4996-bb40-1089e18f60c7'::uuid, NULL, 'NO', 5);
