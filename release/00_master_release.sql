@@ -30,7 +30,7 @@
 \ir 06_sicurezza_navigazione/01_report_funzioni_menu_rotte.sql
 \ir 05_documenti_template/01_documenti_percorsi_report.sql
 \ir 05_documenti_template/02_template_report_email.sql
-\ir 02_configurazioni_condivise/01_checklist_report.sql
+\ir 04_report/00_checklist_report.sql
 \ir 02_configurazioni_condivise/02_ambiti_macroambiti_testi.sql
 \ir 02_configurazioni_condivise/03_registro_richieste.sql
 \ir 04_report/01_configurazioni_report.sql
