@@ -601,6 +601,7 @@ nr_ordine = EXCLUDED.nr_ordine,
 fl_attiva = EXCLUDED.fl_attiva,
 dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita;
+id_tipo = EXCLUDED.id_tipo;
 
 -- INSERT per ops_chk_mtd_sezione
 -- ============================================================
