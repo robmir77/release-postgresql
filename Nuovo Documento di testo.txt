@@ -1,0 +1,1890 @@
+1 ------ 
+
+EPLUSOP_TU	eplusop	eplusop	eplusop	eplusop, public	PostgreSQL 12.4 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5), 64-bit	2026-12-16 14:50:06.647 +0100 -- ===== CONTEGGIO TABELLE EPLUSOP =====
+
+apl_mtd_doc_job_path_sharepoint | 3 record
+
+apl_mtd_doc_path_sharepoint | 217 record
+
+apl_mtd_doc_tipi_documento | 150 record
+
+apl_mtd_doc_tipidoc_path | 521 record
+
+apl_mtd_eml_template | 50 record
+
+apl_mtd_rpt_signers_unsr | 0 record
+
+apl_mtd_rpt_template | 62 record
+
+ops_cfg_mailinglist_doc | 35 record
+
+ops_chk_cfg_abilitazioni_sezione | 365 record
+
+ops_chk_cfg_tipo_sezione | 1 record
+
+ops_chk_cfg_variazione_sezione | 435 record
+
+ops_chk_ist | 710 record
+
+ops_chk_ist_allegato | 904 record
+
+ops_chk_ist_checklist | 315 record
+
+ops_chk_ist_propagazione | 630 record
+
+ops_chk_ist_stato | 2269 record
+
+ops_chk_ist_valore | 5121 record
+
+ops_chk_mtd_campo | 403 record
+
+ops_chk_mtd_campo_calcolo | 11 record
+
+ops_chk_mtd_campo_rule | 64 record
+
+ops_chk_mtd_gruppo | 50 record
+
+ops_chk_mtd_sezione | 95 record
+
+ops_chk_mtd_sezione_allegato | 90 record
+
+ops_chk_mtd_stato | 12 record
+
+ops_chk_mtd_tipo | 15 record
+
+ops_chk_mtd_workflow | 24 record
+
+ops_ist_cfg_ins_protocolli | 60 record
+
+ops_ist_cfg_unsr_timelines | 40 record
+
+ops_prg_eme_decreti | 0 record
+
+ops_prg_eme_decreto_documenti | 0 record
+
+ops_prg_eme_emendamento | 314 record
+
+ops_prg_rip_cfg_reports_intermedi | 33 record
+
+ops_prg_rip_dati_report_pregressi | 7 record
+
+ops_prg_rip_distinte | 147 record
+
+ops_prg_rip_giudizio | 6 record
+
+ops_prg_rip_reports_intermedi | 91 record
+
+ops_prg_rip_stati_wp | 5 record
+
+ops_prg_rip_tipo_report | 4 record
+
+ops_prg_rip_work_packages | 185 record
+
+rol_mtd_pfl_comandi_ruoli | 57 record
+
+rol_mtd_pfl_functions | 116 record
+
+rol_mtd_pfl_functions_roles | 257 record
+
+rol_mtd_pfl_macroareas | 27 record
+
+rol_mtd_pfl_menu_items | 50 record
+
+rol_mtd_pfl_routes | 786 record
+
+
+
+---------- 2
+
+apl_mtd_doc_job_path_sharepoint	1	id	uuid	uuid				NO	
+apl_mtd_doc_job_path_sharepoint	2	cd_job	character varying	varchar	50			NO	
+apl_mtd_doc_job_path_sharepoint	3	cd_tipo_path	character varying	varchar	30			NO	
+apl_mtd_doc_job_path_sharepoint	4	pt_path	character varying	varchar	500			NO	
+apl_mtd_doc_job_path_sharepoint	5	db_path	character varying	varchar	100			NO	
+apl_mtd_doc_path_sharepoint	1	id	uuid	uuid				NO	
+apl_mtd_doc_path_sharepoint	2	id_unsr	uuid	uuid				YES	
+apl_mtd_doc_path_sharepoint	3	pt_path	character varying	varchar	500			NO	
+apl_mtd_doc_path_sharepoint	4	db_path	character varying	varchar	30			NO	
+apl_mtd_doc_path_sharepoint	5	id_settore	uuid	uuid				YES	
+apl_mtd_doc_tipi_documento	1	id	uuid	uuid				NO	
+apl_mtd_doc_tipi_documento	2	cd_tipo_documento	character varying	varchar	20			NO	
+apl_mtd_doc_tipi_documento	3	db_tipo_documento	character varying	varchar	100			NO	
+apl_mtd_doc_tipi_documento	4	nt_notes	text	text				YES	
+apl_mtd_doc_tipi_documento	5	fl_doc_interno_an	character varying	varchar	3			YES	
+apl_mtd_doc_tipi_documento	6	fl_doc_definitivo	character varying	varchar	3			YES	
+apl_mtd_doc_tipi_documento	7	fl_richiede_firma_digitale	character varying	varchar	3			YES	
+apl_mtd_doc_tipi_documento	8	fl_cades	character varying	varchar	3			YES	
+apl_mtd_doc_tipi_documento	9	fl_pades	character varying	varchar	3			YES	
+apl_mtd_doc_tipi_documento	10	in_num_firme_richieste	integer	int4		32	0	YES	
+apl_mtd_doc_tipi_documento	11	fl_check_rapresentante_legale	character varying	varchar	3			YES	
+apl_mtd_doc_tipi_documento	12	in_gg_validita_firma_error	integer	int4		32	0	YES	
+apl_mtd_doc_tipi_documento	13	in_gg_validita_firma_warning	integer	int4		32	0	YES	
+apl_mtd_doc_tipi_documento	14	in_num_firme_richieste_sup	integer	int4		32	0	YES	
+apl_mtd_doc_tipidoc_path	1	id	uuid	uuid				NO	
+apl_mtd_doc_tipidoc_path	2	id_path	uuid	uuid				NO	
+apl_mtd_doc_tipidoc_path	3	id_tipo_documento	uuid	uuid				NO	
+apl_mtd_eml_template	1	id	uuid	uuid				NO	
+apl_mtd_eml_template	2	cd_codice	character varying	varchar				NO	
+apl_mtd_eml_template	3	dl_descrizione	character varying	varchar	100			NO	
+apl_mtd_eml_template	4	qr_oggetto_query	character varying	varchar	5000			YES	
+apl_mtd_eml_template	5	qr_messaggio_query	character varying	varchar	5000			YES	
+apl_mtd_eml_template	6	qr_cc_query	character varying	varchar	5000			YES	
+apl_mtd_eml_template	7	qr_ccn_query	character varying	varchar	5000			YES	
+apl_mtd_eml_template	8	ht_template	text	text				NO	
+apl_mtd_eml_template	9	fl_allegati	character	bpchar	3			YES	'NO'::bpchar
+apl_mtd_eml_template	10	dt_inizio_validita	date	date				NO	CURRENT_DATE
+apl_mtd_eml_template	11	dt_fine_validita	date	date				NO	'2444-12-31'::date
+apl_mtd_rpt_signers_unsr	1	id	uuid	uuid				NO	
+apl_mtd_rpt_signers_unsr	2	nm_first_name	character varying	varchar	200			NO	
+apl_mtd_rpt_signers_unsr	3	nm_last_name	character varying	varchar	200			NO	
+apl_mtd_rpt_signers_unsr	4	cd_tax_code	character varying	varchar	16			NO	
+apl_mtd_rpt_signers_unsr	5	id_tipo_documento	uuid	uuid				NO	
+apl_mtd_rpt_signers_unsr	6	id_unsr	uuid	uuid				NO	
+apl_mtd_rpt_signers_unsr	7	id_piano	uuid	uuid				NO	
+apl_mtd_rpt_template	1	id	uuid	uuid				NO	(md5(((random())::text || (clock_timestamp())::text)))::uuid
+apl_mtd_rpt_template	2	cd_code	character varying	varchar	50			NO	
+apl_mtd_rpt_template	3	db_desc	character varying	varchar	50			NO	
+apl_mtd_rpt_template	4	xm_template	xml	xml				NO	
+apl_mtd_rpt_template	5	dt_inizio_validita	date	date				NO	CURRENT_DATE
+apl_mtd_rpt_template	6	dt_fine_validita	date	date				NO	'2444-12-31'::date
+apl_mtd_rpt_template	7	id_tipo_documento	uuid	uuid				NO	
+ops_cfg_mailinglist_doc	1	id	uuid	uuid				NO	
+ops_cfg_mailinglist_doc	2	cd_tipo_documento	character varying	varchar				NO	
+ops_cfg_mailinglist_doc	3	ml_mailinglist	character varying	varchar	500			NO	
+ops_cfg_mailinglist_doc	4	fl_settore_sch	character varying	varchar	3			NO	
+ops_cfg_mailinglist_doc	5	fl_settore_adu	character varying	varchar	3			NO	
+ops_cfg_mailinglist_doc	6	fl_settore_hed	character varying	varchar	3			NO	
+ops_chk_cfg_abilitazioni_sezione	1	id	uuid	uuid				NO	
+ops_chk_cfg_abilitazioni_sezione	2	id_sezione	uuid	uuid				NO	
+ops_chk_cfg_abilitazioni_sezione	3	yr_call	integer	int4		32	0	YES	
+ops_chk_cfg_abilitazioni_sezione	4	cd_round	character varying	varchar	3			YES	
+ops_chk_cfg_abilitazioni_sezione	5	cd_settore	character varying	varchar	3			YES	
+ops_chk_cfg_abilitazioni_sezione	6	cd_ka	character varying	varchar	5			YES	
+ops_chk_cfg_abilitazioni_sezione	7	fl_abilitato	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_cfg_abilitazioni_sezione	8	dt_inizio_validita	timestamp without time zone	timestamp				NO	
+ops_chk_cfg_abilitazioni_sezione	9	dt_fine_validita	timestamp without time zone	timestamp				YES	
+ops_chk_cfg_tipo_sezione	1	id	uuid	uuid				NO	
+ops_chk_cfg_tipo_sezione	2	id_tipo	uuid	uuid				NO	
+ops_chk_cfg_tipo_sezione	3	id_sezione	uuid	uuid				NO	
+ops_chk_cfg_tipo_sezione	4	fl_attiva	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_cfg_variazione_sezione	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_cfg_variazione_sezione	2	id_variazione	uuid	uuid				NO	
+ops_chk_cfg_variazione_sezione	3	id_sezione	uuid	uuid				NO	
+ops_chk_cfg_variazione_sezione	4	fl_attiva	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_ist	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_ist	2	id_tipo	uuid	uuid				NO	
+ops_chk_ist	3	id_entita	uuid	uuid				YES	
+ops_chk_ist	4	cd_project_code	character varying	varchar	50			YES	
+ops_chk_ist	5	yr_call	integer	int4		32	0	YES	
+ops_chk_ist	6	cd_round	character varying	varchar	3			YES	
+ops_chk_ist	7	cd_settore	character varying	varchar	3			YES	
+ops_chk_ist	8	cd_ka	character varying	varchar	5			YES	
+ops_chk_ist	9	ts_creazione	timestamp without time zone	timestamp				NO	now()
+ops_chk_ist	10	id_utente_creazione	uuid	uuid				NO	
+ops_chk_ist	11	ts_ultimo_aggiornamento	timestamp without time zone	timestamp				NO	now()
+ops_chk_ist	12	id_utente_ultimo_aggiornamento	uuid	uuid				NO	
+ops_chk_ist	13	ts_chiusura	timestamp without time zone	timestamp				YES	
+ops_chk_ist	14	fl_annullata	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_ist	15	nt_note	text	text				YES	
+ops_chk_ist	16	id_stato_corrente	uuid	uuid				NO	
+ops_chk_ist_allegato	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_ist_allegato	2	id_chk_ist	uuid	uuid				NO	
+ops_chk_ist_allegato	3	id_sezione	uuid	uuid				NO	
+ops_chk_ist_allegato	4	id_tipo_documento	uuid	uuid				NO	
+ops_chk_ist_allegato	5	id_registro_documenti	uuid	uuid				YES	
+ops_chk_ist_allegato	6	fl_obbligatorio	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_ist_allegato	7	fl_presente	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_ist_allegato	8	fl_valido	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_ist_allegato	9	ts_creazione	timestamp without time zone	timestamp				NO	now()
+ops_chk_ist_allegato	10	ts_ultimo_aggiornamento	timestamp without time zone	timestamp				NO	now()
+ops_chk_ist_allegato	11	id_utente_ultimo_aggiornamento	uuid	uuid				YES	
+ops_chk_ist_allegato	12	progressivo	integer	int4		32	0	NO	1
+ops_chk_ist_checklist	1	id_chk_ist	uuid	uuid				NO	
+ops_chk_ist_checklist	2	cd_project_code	character varying	varchar	50			NO	
+ops_chk_ist_checklist	3	cd_entita_riferimento	character varying	varchar	50			NO	
+ops_chk_ist_checklist	4	id_entita_riferimento	uuid	uuid				NO	
+ops_chk_ist_checklist	5	dl_entita_riferimento	character varying	varchar	200			YES	
+ops_chk_ist_checklist	6	yr_call	integer	int4		32	0	YES	
+ops_chk_ist_checklist	7	cd_round	character varying	varchar	3			YES	
+ops_chk_ist_checklist	8	cd_settore	character varying	varchar	3			YES	
+ops_chk_ist_checklist	9	cd_ka	character varying	varchar	5			YES	
+ops_chk_ist_checklist	10	fl_completata	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_ist_checklist	11	ts_completamento	timestamp without time zone	timestamp				YES	
+ops_chk_ist_checklist	12	id_utente_completamento	uuid	uuid				YES	
+ops_chk_ist_checklist	13	nt_note	text	text				YES	
+ops_chk_ist_propagazione	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_ist_propagazione	2	id_chk_ist	uuid	uuid				NO	
+ops_chk_ist_propagazione	3	cd_project_code_target	character varying	varchar	50			NO	
+ops_chk_ist_propagazione	4	ts_creazione	timestamp without time zone	timestamp				NO	now()
+ops_chk_ist_propagazione	5	id_utente	uuid	uuid				NO	
+ops_chk_ist_stato	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_ist_stato	2	id_ist	uuid	uuid				NO	
+ops_chk_ist_stato	3	id_stato	uuid	uuid				NO	
+ops_chk_ist_stato	4	ts_stato	timestamp without time zone	timestamp				NO	now()
+ops_chk_ist_stato	5	id_utente	uuid	uuid				NO	
+ops_chk_ist_stato	6	id_ruolo	uuid	uuid				YES	
+ops_chk_ist_stato	7	nt_note	text	text				YES	
+ops_chk_ist_valore	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_ist_valore	2	id_ist	uuid	uuid				NO	
+ops_chk_ist_valore	3	id_campo	uuid	uuid				YES	
+ops_chk_ist_valore	4	id_checklist_item	uuid	uuid				YES	
+ops_chk_ist_valore	5	vl_valore_iniziale	text	text				YES	
+ops_chk_ist_valore	6	vl_valore	text	text				YES	
+ops_chk_ist_valore	7	ts_aggiornamento	timestamp without time zone	timestamp				NO	now()
+ops_chk_ist_valore	8	id_utente_aggiornamento	uuid	uuid				NO	
+ops_chk_ist_valore	9	esito_an	character varying	varchar	20			YES	
+ops_chk_ist_valore	10	note_an	character varying	varchar	500			YES	
+ops_chk_ist_valore	11	nr_indice_sezione	integer	int4		32	0	NO	0
+ops_chk_mtd_campo	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_mtd_campo	2	id_sezione	uuid	uuid				NO	
+ops_chk_mtd_campo	3	cd_campo	character varying	varchar	50			NO	
+ops_chk_mtd_campo	4	dl_label	character varying	varchar	255			NO	
+ops_chk_mtd_campo	5	dl_print_label	character varying	varchar	2000			YES	
+ops_chk_mtd_campo	6	tp_dato	character varying	varchar	20			NO	
+ops_chk_mtd_campo	7	fl_obbligatorio	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_campo	8	nr_ordine	integer	int4		32	0	NO	
+ops_chk_mtd_campo	9	ds_query_sql	text	text				YES	
+ops_chk_mtd_campo	10	ds_value_query_sql	text	text				YES	
+ops_chk_mtd_campo	11	vl_default	text	text				YES	
+ops_chk_mtd_campo	12	vl_regex	character varying	varchar	500			YES	
+ops_chk_mtd_campo	13	ds_error_message	character varying	varchar	255			YES	
+ops_chk_mtd_campo	14	fl_attivo	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_mtd_campo	15	dt_inizio_validita	timestamp without time zone	timestamp				NO	now()
+ops_chk_mtd_campo	16	dt_fine_validita	timestamp without time zone	timestamp				YES	
+ops_chk_mtd_campo	17	fl_richiesta_integrazione	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_campo	18	id_richiesta_integrazione	uuid	uuid				YES	
+ops_chk_mtd_campo	19	fl_da_confermare	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_campo	20	fl_da_visualizzare	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_mtd_campo	21	fl_multiriga	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_campo	22	nr_max_caratteri	integer	int4		32	0	YES	
+ops_chk_mtd_campo_calcolo	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_mtd_campo_calcolo	2	id_campo_calcolato	uuid	uuid				NO	
+ops_chk_mtd_campo_calcolo	3	cd_campo_trigger	character varying	varchar	50			NO	
+ops_chk_mtd_campo_calcolo	4	tp_calcolo	character varying	varchar	20			NO	
+ops_chk_mtd_campo_calcolo	5	ds_calcolo_sql	text	text				YES	
+ops_chk_mtd_campo_calcolo	6	cd_formula	character varying	varchar	100			YES	
+ops_chk_mtd_campo_calcolo	7	nr_priorita	integer	int4		32	0	NO	1
+ops_chk_mtd_campo_calcolo	8	dt_inizio_validita	timestamp without time zone	timestamp				NO	
+ops_chk_mtd_campo_calcolo	9	dt_fine_validita	timestamp without time zone	timestamp				YES	
+ops_chk_mtd_campo_rule	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_mtd_campo_rule	2	id_campo	uuid	uuid				YES	
+ops_chk_mtd_campo_rule	3	cd_campo_condizione	character varying	varchar	50			YES	
+ops_chk_mtd_campo_rule	4	vl_condizione	character varying	varchar	255			NO	
+ops_chk_mtd_campo_rule	5	tp_dato_risultante	character varying	varchar	20			NO	
+ops_chk_mtd_campo_rule	6	ds_query_sql_risultante	text	text				YES	
+ops_chk_mtd_campo_rule	7	fl_obbligatorio_risultante	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_campo_rule	8	nr_priorita	integer	int4		32	0	NO	
+ops_chk_mtd_campo_rule	9	dt_inizio_validita	timestamp without time zone	timestamp				NO	now()
+ops_chk_mtd_campo_rule	10	dt_fine_validita	timestamp without time zone	timestamp				YES	
+ops_chk_mtd_campo_rule	11	id_sezione	uuid	uuid				YES	
+ops_chk_mtd_gruppo	1	id	uuid	uuid				NO	
+ops_chk_mtd_gruppo	2	cd_gruppo	character varying	varchar	50			NO	
+ops_chk_mtd_gruppo	3	dl_gruppo	character varying	varchar	255			NO	
+ops_chk_mtd_gruppo	4	nt_html_info	text	text				YES	
+ops_chk_mtd_gruppo	5	fl_propagabile_multi_progetto	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_gruppo	6	yr_call	integer	int4		32	0	YES	
+ops_chk_mtd_gruppo	7	cd_round	character varying	varchar	3			YES	
+ops_chk_mtd_gruppo	8	cd_settore	character varying	varchar	3			YES	
+ops_chk_mtd_gruppo	9	cd_ka	character varying	varchar	5			YES	
+ops_chk_mtd_gruppo	10	nr_ordine	integer	int4		32	0	NO	
+ops_chk_mtd_gruppo	11	fl_attiva	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_mtd_gruppo	12	dt_inizio_validita	timestamp without time zone	timestamp				NO	now()
+ops_chk_mtd_gruppo	13	dt_fine_validita	timestamp without time zone	timestamp				YES	
+ops_chk_mtd_sezione	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_mtd_sezione	2	id_gruppo	uuid	uuid				NO	
+ops_chk_mtd_sezione	3	cd_sezione	character varying	varchar	50			NO	
+ops_chk_mtd_sezione	4	dl_descrizione	character varying	varchar	200			NO	
+ops_chk_mtd_sezione	5	nr_ordine	integer	int4		32	0	NO	
+ops_chk_mtd_sezione	6	fl_attiva	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_mtd_sezione	7	fl_minor_change	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_sezione	8	fl_richiede_emendamento	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_mtd_sezione	9	nt_note	text	text				YES	
+ops_chk_mtd_sezione	10	dt_inizio_validita	timestamp without time zone	timestamp				NO	now()
+ops_chk_mtd_sezione	11	dt_fine_validita	timestamp without time zone	timestamp				YES	
+ops_chk_mtd_sezione	12	ts_disabilitazione	timestamp without time zone	timestamp				YES	
+ops_chk_mtd_sezione	13	fl_duplicabile	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_sezione	14	id_tipo	uuid	uuid				YES	
+ops_chk_mtd_sezione	15	fl_abilita_reject	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_sezione_allegato	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_mtd_sezione_allegato	2	id_sezione	uuid	uuid				NO	
+ops_chk_mtd_sezione_allegato	3	id_tipo_documento	uuid	uuid				NO	
+ops_chk_mtd_sezione_allegato	4	fl_obbligatorio	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_mtd_sezione_allegato	5	fl_richiede_firma	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_sezione_allegato	6	fl_sostituibile	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_mtd_sezione_allegato	7	nr_ordine	integer	int4		32	0	NO	
+ops_chk_mtd_sezione_allegato	8	nt_note	text	text				YES	
+ops_chk_mtd_sezione_allegato	9	dt_inizio_validita	timestamp without time zone	timestamp				NO	now()
+ops_chk_mtd_sezione_allegato	10	dt_fine_validita	timestamp without time zone	timestamp				YES	
+ops_chk_mtd_stato	1	id	uuid	uuid				NO	
+ops_chk_mtd_stato	2	cd_stato	character varying	varchar	30			NO	
+ops_chk_mtd_stato	3	dl_stato	character varying	varchar	100			NO	
+ops_chk_mtd_stato	4	tp_tipo	character varying	varchar	30			YES	
+ops_chk_mtd_stato	5	nr_ordine	integer	int4		32	0	NO	
+ops_chk_mtd_stato	6	fl_stato_chiusura	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_stato	7	fl_disabilitato	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_tipo	1	id	uuid	uuid				NO	
+ops_chk_mtd_tipo	2	cd_tipo	character varying	varchar	50			NO	
+ops_chk_mtd_tipo	3	dl_descrizione	character varying	varchar	200			NO	
+ops_chk_mtd_tipo	4	tp_tipo	character varying	varchar	30			NO	
+ops_chk_mtd_tipo	5	fl_richiede_allegati_destinatario	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_tipo	6	fl_richiede_protocollo	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_tipo	7	fl_minor_change	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_tipo	8	fl_richiede_emendamento	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_mtd_tipo	9	tp_invio_tipo_mail	character varying	varchar	50			YES	
+ops_chk_mtd_tipo	10	id_tipo_doc_principale	uuid	uuid				YES	
+ops_chk_mtd_tipo	11	id_oggetto	uuid	uuid				YES	
+ops_chk_mtd_tipo	12	id_route	uuid	uuid				YES	
+ops_chk_mtd_tipo	13	nr_ordine_visualizzazione	integer	int4		32	0	YES	
+ops_chk_mtd_tipo	14	fl_disabilitato	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_tipo	15	ts_disabilitato	timestamp without time zone	timestamp				YES	
+ops_chk_mtd_tipo	16	task_name	character varying	varchar	50			YES	
+ops_chk_mtd_workflow	1	id	uuid	uuid				NO	gen_random_uuid()
+ops_chk_mtd_workflow	2	id_tipo	uuid	uuid				NO	
+ops_chk_mtd_workflow	3	id_stato_from	uuid	uuid				NO	
+ops_chk_mtd_workflow	4	id_stato_to	uuid	uuid				NO	
+ops_chk_mtd_workflow	5	fl_richiede_checklist	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_workflow	6	fl_richiede_firma	character varying	varchar	3			NO	'NO'::character varying
+ops_chk_mtd_workflow	7	id_ruolo	uuid	uuid				YES	
+ops_chk_mtd_workflow	8	nr_priorita	integer	int4		32	0	NO	1
+ops_chk_mtd_workflow	9	fl_attiva	character varying	varchar	3			NO	'YES'::character varying
+ops_chk_mtd_workflow	10	dt_inizio_validita	timestamp without time zone	timestamp				NO	now()
+ops_chk_mtd_workflow	11	dt_fine_validita	timestamp without time zone	timestamp				YES	
+ops_ist_cfg_ins_protocolli	1	id	uuid	uuid				NO	
+ops_ist_cfg_ins_protocolli	2	nu_idaoo	bigint	int8		64	0	NO	
+ops_ist_cfg_ins_protocolli	3	al_sezione	character varying	varchar	50			NO	
+ops_ist_cfg_ins_protocolli	4	db_oggetto	character varying	varchar	500			NO	
+ops_ist_cfg_ins_protocolli	5	db_tipo_mezzo	character varying	varchar	50			NO	
+ops_ist_cfg_ins_protocolli	6	db_tipo_documento	character varying	varchar	50			NO	
+ops_ist_cfg_ins_protocolli	7	id_macroarea	uuid	uuid				NO	
+ops_ist_cfg_ins_protocolli	8	nu_num_uffici_destinatari	integer	int4		32	0	NO	
+ops_ist_cfg_ins_protocolli	9	db_1_ufficio_destinatario	character varying	varchar	50			NO	
+ops_ist_cfg_ins_protocolli	10	fl_1_uff_dest_utenti_co_auto	character varying	varchar	3			NO	
+ops_ist_cfg_ins_protocolli	11	nu_num_corrispondenti	integer	int4		32	0	NO	
+ops_ist_cfg_ins_protocolli	12	db_1_corrispondente_cod_sogg	character varying	varchar	50			NO	
+ops_ist_cfg_ins_protocolli	13	nu_num_allegati	integer	int4		32	0	NO	
+ops_ist_cfg_ins_protocolli	14	al_genera_timbro_digitale	character varying	varchar	50			NO	
+ops_ist_cfg_ins_protocolli	15	db_0_allegato_classif_1	character varying	varchar	50			NO	
+ops_ist_cfg_ins_protocolli	16	id_settore	uuid	uuid				YES	
+ops_ist_cfg_ins_protocolli	17	id_ka	uuid	uuid				YES	
+ops_ist_cfg_ins_protocolli	18	cd_raggruppamento	character varying	varchar	3			YES	
+ops_ist_cfg_unsr_timelines	1	id_unsr	uuid	uuid				NO	
+ops_ist_cfg_unsr_timelines	2	id_timeline	uuid	uuid				NO	
+ops_ist_cfg_unsr_timelines	3	im_budget_etw	numeric	numeric		18	3	YES	
+ops_ist_cfg_unsr_timelines	4	im_budget_er	numeric	numeric		18	3	YES	
+ops_ist_cfg_unsr_timelines	5	id	uuid	uuid				NO	
+ops_prg_eme_decreti	1	id	uuid	uuid				NO	
+ops_prg_eme_decreti	2	yr_call	integer	int4		32	0	NO	
+ops_prg_eme_decreti	3	in_round	integer	int4		32	0	NO	
+ops_prg_eme_decreti	4	id_settore	uuid	uuid				NO	
+ops_prg_eme_decreti	5	id_ka	uuid	uuid				NO	
+ops_prg_eme_decreti	6	id_natura_giuridica	uuid	uuid				NO	
+ops_prg_eme_decreti	7	in_progressivo	integer	int4		32	0	NO	
+ops_prg_eme_decreti	8	ts_data_creazione	timestamp without time zone	timestamp				NO	
+ops_prg_eme_decreti	9	id_utente_creazione	uuid	uuid				NO	
+ops_prg_eme_decreti	10	ts_data_modifica	timestamp without time zone	timestamp				NO	
+ops_prg_eme_decreti	11	id_utente_modifica	uuid	uuid				NO	
+ops_prg_eme_decreto_documenti	1	id	uuid	uuid				NO	
+ops_prg_eme_decreto_documenti	2	id_decreto	uuid	uuid				NO	
+ops_prg_eme_decreto_documenti	3	cd_tipo	character varying	varchar	3			NO	
+ops_prg_eme_decreto_documenti	4	id_registro_documenti	uuid	uuid				YES	
+ops_prg_eme_decreto_documenti	5	fl_dinamico	character varying	varchar	3			NO	
+ops_prg_eme_decreto_documenti	6	db_descrizione	character varying	varchar	100			NO	
+ops_prg_eme_decreto_documenti	7	xm_template	xml	xml				YES	
+ops_prg_eme_decreto_documenti	8	fl_richiesto	character varying	varchar	3			NO	'YES'::character varying
+ops_prg_eme_emendamento	1	id_chk_ist	uuid	uuid				NO	
+ops_prg_eme_emendamento	2	yr_anno_emendamento	integer	int4		32	0	YES	
+ops_prg_eme_emendamento	3	pg_progressivo_anno_emendamento	integer	int4		32	0	YES	
+ops_prg_eme_emendamento	4	ts_data_richiesta	timestamp without time zone	timestamp				NO	
+ops_prg_eme_emendamento	5	id_utente_richiesta	uuid	uuid				NO	
+ops_prg_eme_emendamento	6	id_ruolo_utente_richiesta	uuid	uuid				NO	
+ops_prg_eme_emendamento	7	nt_note_richiesta	text	text				YES	
+ops_prg_eme_emendamento	8	id_tipo_emendamento	uuid	uuid				NO	
+ops_prg_eme_emendamento	9	id_programma_eu	uuid	uuid				NO	
+ops_prg_eme_emendamento	10	cd_project_code	character varying	varchar	50			NO	
+ops_prg_eme_emendamento	11	id_record	uuid	uuid				YES	
+ops_prg_eme_emendamento	12	id_comunicazione	uuid	uuid				YES	
+ops_prg_eme_emendamento	13	va_numero_protocollo	character varying	varchar				YES	
+ops_prg_eme_emendamento	14	ts_data_protocollo	timestamp without time zone	timestamp				YES	
+ops_prg_eme_emendamento	15	tp_invio_tipo_mail	character varying	varchar	20			NO	
+ops_prg_eme_emendamento	16	dl_indirizzi_mail_destinatari	character varying	varchar	500			YES	
+ops_prg_eme_emendamento	17	id_utente_in_carico	uuid	uuid				YES	
+ops_prg_eme_emendamento	18	ts_presa_in_carico	timestamp without time zone	timestamp				YES	
+ops_prg_eme_emendamento	19	fl_has_emendamenti_relati	character varying	varchar	3			NO	'NO'::character varying
+ops_prg_eme_emendamento	20	fl_richiede_allegati_destinatario	character varying	varchar	3			NO	'NO'::character varying
+ops_prg_eme_emendamento	21	id_decreto	uuid	uuid				YES	
+ops_prg_eme_emendamento	22	fl_interim_variazione_budget	character varying	varchar	3			NO	'NO'::character varying
+ops_prg_rip_cfg_reports_intermedi	1	id	uuid	uuid				NO	
+ops_prg_rip_cfg_reports_intermedi	2	yr_call	integer	int4		32	0	NO	
+ops_prg_rip_cfg_reports_intermedi	3	in_round	integer	int4		32	0	NO	
+ops_prg_rip_cfg_reports_intermedi	4	id_settore	uuid	uuid				NO	
+ops_prg_rip_cfg_reports_intermedi	5	id_ka	uuid	uuid				NO	
+ops_prg_rip_cfg_reports_intermedi	6	id_tipo_report	uuid	uuid				NO	
+ops_prg_rip_cfg_reports_intermedi	7	fl_distinta	character varying	varchar	3			NO	'NO'::character varying
+ops_prg_rip_cfg_reports_intermedi	8	ts_creazione	timestamp without time zone	timestamp				NO	now()
+ops_prg_rip_cfg_reports_intermedi	9	id_utente_creazione	uuid	uuid				YES	
+ops_prg_rip_cfg_reports_intermedi	10	ts_ultimo_aggiornamento	timestamp without time zone	timestamp				NO	now()
+ops_prg_rip_cfg_reports_intermedi	11	id_utente_ultimo_aggiornamento	uuid	uuid				YES	
+ops_prg_rip_dati_report_pregressi	1	id	uuid	uuid				NO	
+ops_prg_rip_dati_report_pregressi	2	cd_codice_soggetto_urbi	integer	int4		32	0	NO	
+ops_prg_rip_dati_report_pregressi	3	dl_legal_name	character varying	varchar				NO	
+ops_prg_rip_dati_report_pregressi	4	project_code	character varying	varchar				NO	
+ops_prg_rip_dati_report_pregressi	5	cd_cup	character varying	varchar				NO	
+ops_prg_rip_dati_report_pregressi	6	cd_cf_piva	character varying	varchar	50			NO	
+ops_prg_rip_dati_report_pregressi	7	id_natura_giuridica	uuid	uuid				NO	
+ops_prg_rip_dati_report_pregressi	8	imp_total_budget_approved	numeric	numeric		15	2	NO	
+ops_prg_rip_dati_report_pregressi	9	imp_secondo_prefinanziamento	numeric	numeric		15	2	NO	0
+ops_prg_rip_dati_report_pregressi	10	id_tipologia_pagamento	uuid	uuid				NO	
+ops_prg_rip_dati_report_pregressi	11	cd_iban	character varying	varchar	50			NO	
+ops_prg_rip_dati_report_pregressi	12	cd_cf_piva_quietanzante	character varying	varchar	50			NO	
+ops_prg_rip_dati_report_pregressi	13	dl_denominazione_quietanzante	character varying	varchar				NO	
+ops_prg_rip_dati_report_pregressi	14	cd_codice_soggetto_urbi_quietanzante	integer	int4		32	0	YES	
+ops_prg_rip_dati_report_pregressi	15	dt_data_caricamento	timestamp without time zone	timestamp				NO	now()
+ops_prg_rip_dati_report_pregressi	16	id_distinta	uuid	uuid				YES	
+ops_prg_rip_dati_report_pregressi	17	imp_primo_prefinanziamento	numeric	numeric		15	2	YES	
+ops_prg_rip_dati_report_pregressi	18	dl_banca	character varying	varchar	255			YES	
+ops_prg_rip_distinte	1	id	uuid	uuid				NO	
+ops_prg_rip_distinte	2	yr_call	integer	int4		32	0	NO	
+ops_prg_rip_distinte	3	in_round	integer	int4		32	0	NO	
+ops_prg_rip_distinte	4	id_settore	uuid	uuid				NO	
+ops_prg_rip_distinte	5	id_ka	uuid	uuid				NO	
+ops_prg_rip_distinte	6	id_tipo_report	uuid	uuid				NO	
+ops_prg_rip_distinte	7	in_progressivo	integer	int4		32	0	NO	
+ops_prg_rip_distinte	8	ts_data_creazione	timestamp without time zone	timestamp				NO	
+ops_prg_rip_distinte	9	id_utente_creazione	uuid	uuid				NO	
+ops_prg_rip_distinte	10	ts_data_modifica	timestamp without time zone	timestamp				NO	
+ops_prg_rip_distinte	11	id_utente_modifica	uuid	uuid				NO	
+ops_prg_rip_distinte	12	id_doc_distinta	uuid	uuid				YES	
+ops_prg_rip_giudizio	1	id	uuid	uuid				NO	
+ops_prg_rip_giudizio	2	cd_giudizio	character varying	varchar	10			NO	
+ops_prg_rip_giudizio	3	db_label	character varying	varchar	50			NO	
+ops_prg_rip_giudizio	4	db_descrizione	character varying	varchar	1000			NO	
+ops_prg_rip_giudizio	5	db_ordinamento	integer	int4		32	0	YES	
+ops_prg_rip_reports_intermedi	1	cd_project_code	character varying	varchar	50			NO	
+ops_prg_rip_reports_intermedi	2	cd_stato_report	character varying	varchar	3			NO	
+ops_prg_rip_reports_intermedi	3	id_distinta	uuid	uuid				YES	
+ops_prg_rip_reports_intermedi	4	cd_esito	character varying	varchar	3			YES	
+ops_prg_rip_reports_intermedi	5	ts_data_chiusura	timestamp without time zone	timestamp				YES	
+ops_prg_rip_reports_intermedi	6	id_doc_report	uuid	uuid				YES	
+ops_prg_rip_reports_intermedi	7	im_primo_finanziamento_speso_importo	numeric	numeric		18	2	YES	
+ops_prg_rip_reports_intermedi	8	im_primo_finanziamento_speso_percentuale	numeric	numeric		18	2	YES	
+ops_prg_rip_reports_intermedi	9	im_secondo_finanziamento_richiesto_importo	numeric	numeric		18	2	YES	
+ops_prg_rip_reports_intermedi	10	fl_richiesto_finanziamento_ulteriore	character varying	varchar	3			YES	
+ops_prg_rip_reports_intermedi	11	id_doc_checklist	uuid	uuid				YES	
+ops_prg_rip_reports_intermedi	12	data_lavorazione	timestamp without time zone	timestamp				YES	
+ops_prg_rip_reports_intermedi	13	id_chk_ist	uuid	uuid				NO	
+ops_prg_rip_reports_intermedi	14	fl_dismissione_accordo	character varying	varchar	3			YES	'NO'::character varying
+ops_prg_rip_stati_wp	1	id	uuid	uuid				NO	
+ops_prg_rip_stati_wp	2	cd_stato	character varying	varchar	10			NO	
+ops_prg_rip_stati_wp	3	db_descrizione	character varying	varchar	128			NO	
+ops_prg_rip_stati_wp	4	ordinamento	integer	int4		32	0	YES	
+ops_prg_rip_tipo_report	1	id	uuid	uuid				NO	
+ops_prg_rip_tipo_report	2	cd_codice	character varying	varchar	50			NO	
+ops_prg_rip_tipo_report	3	dl_descrizione	character varying	varchar	512			NO	
+ops_prg_rip_tipo_report	4	task_name	character varying	varchar	50			YES	
+ops_prg_rip_work_packages	1	id	uuid	uuid				NO	
+ops_prg_rip_work_packages	2	nr_numero_wp	integer	int4		32	0	NO	
+ops_prg_rip_work_packages	3	id_stato_wp	uuid	uuid				NO	
+ops_prg_rip_work_packages	4	id_report_intermedio	uuid	uuid				YES	
+ops_prg_rip_work_packages	5	titolo	character varying	varchar	500			NO	
+rol_mtd_pfl_comandi_ruoli	1	id	uuid	uuid				NO	
+rol_mtd_pfl_comandi_ruoli	2	id_ruolo	uuid	uuid				NO	
+rol_mtd_pfl_comandi_ruoli	3	id_comando_applicazione	uuid	uuid				NO	
+rol_mtd_pfl_comandi_ruoli	4	fl_visibile	boolean	bool				YES	
+rol_mtd_pfl_comandi_ruoli	5	fl_logical_deletion	boolean	bool				NO	false
+rol_mtd_pfl_functions	1	id	uuid	uuid				NO	
+rol_mtd_pfl_functions	2	dl_function	character varying	varchar	100			NO	
+rol_mtd_pfl_functions	3	nt_notes	text	text				YES	
+rol_mtd_pfl_functions	4	id_macroarea	uuid	uuid				NO	
+rol_mtd_pfl_functions_roles	1	id_function	uuid	uuid				NO	
+rol_mtd_pfl_functions_roles	2	id_role	uuid	uuid				NO	
+rol_mtd_pfl_macroareas	1	id	uuid	uuid				NO	
+rol_mtd_pfl_macroareas	2	cd_macroarea	character varying	varchar	20			NO	
+rol_mtd_pfl_macroareas	3	db_macroarea	character varying	varchar	50			NO	
+rol_mtd_pfl_menu_items	1	id	uuid	uuid				NO	
+rol_mtd_pfl_menu_items	2	dl_item	character varying	varchar	100			NO	
+rol_mtd_pfl_menu_items	3	id_function	uuid	uuid				YES	
+rol_mtd_pfl_menu_items	4	id_parent	uuid	uuid				YES	
+rol_mtd_pfl_menu_items	5	db_icon	character varying	varchar	30			YES	
+rol_mtd_pfl_menu_items	6	fl_visible	character varying	varchar	4			YES	'YES'::character varying
+rol_mtd_pfl_menu_items	7	pt_help	character varying	varchar	500			YES	
+rol_mtd_pfl_menu_items	8	in_order	integer	int4		32	0	YES	
+rol_mtd_pfl_routes	1	id	uuid	uuid				NO	(md5(((random())::text || (clock_timestamp())::text)))::uuid
+rol_mtd_pfl_routes	2	pt_route	character varying	varchar	500			NO	
+rol_mtd_pfl_routes	3	tp_route	character varying	varchar	8			NO	
+rol_mtd_pfl_routes	4	tp_is_entry_point	character varying	varchar	4			NO	
+rol_mtd_pfl_routes	5	id_function	uuid	uuid				YES	
+rol_mtd_pfl_routes	6	tp_logical_deletion	character varying	varchar	4			NO	'NO'::character varying
+rol_mtd_pfl_routes	7	nt_notes	text	text				YES	
+rol_mtd_pfl_routes	8	fl_unprotected	character varying	varchar	4			NO	'NO'::character varying -- eplusop	apl_mtd_doc_job_path_sharepoint	apl_mtd_doc_job_path_sharepoint_job_idx	CREATE INDEX apl_mtd_doc_job_path_sharepoint_job_idx ON eplusop.apl_mtd_doc_job_path_sharepoint USING btree (cd_job)
+eplusop	apl_mtd_doc_job_path_sharepoint	apl_mtd_doc_job_path_sharepoint_pk	CREATE UNIQUE INDEX apl_mtd_doc_job_path_sharepoint_pk ON eplusop.apl_mtd_doc_job_path_sharepoint USING btree (id)
+eplusop	apl_mtd_doc_job_path_sharepoint	apl_mtd_doc_job_path_sharepoint_uk	CREATE UNIQUE INDEX apl_mtd_doc_job_path_sharepoint_uk ON eplusop.apl_mtd_doc_job_path_sharepoint USING btree (cd_job, cd_tipo_path)
+eplusop	apl_mtd_doc_path_sharepoint	apl_mtd_doc_path_sharepoint_id_settore_idx	CREATE INDEX apl_mtd_doc_path_sharepoint_id_settore_idx ON eplusop.apl_mtd_doc_path_sharepoint USING btree (id_settore)
+eplusop	apl_mtd_doc_path_sharepoint	apl_mtd_doc_path_sharepoint_pk	CREATE UNIQUE INDEX apl_mtd_doc_path_sharepoint_pk ON eplusop.apl_mtd_doc_path_sharepoint USING btree (id)
+eplusop	apl_mtd_doc_tipi_documento	apl_mtd_doc_tipi_documento_ak1	CREATE UNIQUE INDEX apl_mtd_doc_tipi_documento_ak1 ON eplusop.apl_mtd_doc_tipi_documento USING btree (cd_tipo_documento)
+eplusop	apl_mtd_doc_tipi_documento	apl_mtd_doc_tipi_documento_ak2	CREATE UNIQUE INDEX apl_mtd_doc_tipi_documento_ak2 ON eplusop.apl_mtd_doc_tipi_documento USING btree (db_tipo_documento)
+eplusop	apl_mtd_doc_tipi_documento	apl_mtd_doc_tipi_documento_pk	CREATE UNIQUE INDEX apl_mtd_doc_tipi_documento_pk ON eplusop.apl_mtd_doc_tipi_documento USING btree (id)
+eplusop	apl_mtd_doc_tipidoc_path	apl_mtd_doc_tipidoc_sharepoint_pk	CREATE UNIQUE INDEX apl_mtd_doc_tipidoc_sharepoint_pk ON eplusop.apl_mtd_doc_tipidoc_path USING btree (id)
+eplusop	apl_mtd_eml_template	apl_mtd_eml_template_ak1	CREATE UNIQUE INDEX apl_mtd_eml_template_ak1 ON eplusop.apl_mtd_eml_template USING btree (cd_codice)
+eplusop	apl_mtd_eml_template	apl_mtd_eml_template_pkey	CREATE UNIQUE INDEX apl_mtd_eml_template_pkey ON eplusop.apl_mtd_eml_template USING btree (id)
+eplusop	apl_mtd_rpt_signers_unsr	apl_mtd_rpt_signers_usr_pkey	CREATE UNIQUE INDEX apl_mtd_rpt_signers_usr_pkey ON eplusop.apl_mtd_rpt_signers_unsr USING btree (id)
+eplusop	apl_mtd_rpt_template	apl_mtd_rpt_template_ak1	CREATE UNIQUE INDEX apl_mtd_rpt_template_ak1 ON eplusop.apl_mtd_rpt_template USING btree (cd_code)
+eplusop	apl_mtd_rpt_template	apl_mtd_rpt_template_ak2	CREATE UNIQUE INDEX apl_mtd_rpt_template_ak2 ON eplusop.apl_mtd_rpt_template USING btree (db_desc)
+eplusop	apl_mtd_rpt_template	apl_mtd_rpt_template_pkey	CREATE UNIQUE INDEX apl_mtd_rpt_template_pkey ON eplusop.apl_mtd_rpt_template USING btree (id)
+eplusop	ops_chk_cfg_abilitazioni_sezione	ops_chk_cfg_abil_sezione_contesto_idx	CREATE INDEX ops_chk_cfg_abil_sezione_contesto_idx ON eplusop.ops_chk_cfg_abilitazioni_sezione USING btree (id_sezione, fl_abilitato, yr_call, cd_round, cd_settore, cd_ka)
+eplusop	ops_chk_cfg_abilitazioni_sezione	ops_chk_cfg_abil_sezione_pk	CREATE UNIQUE INDEX ops_chk_cfg_abil_sezione_pk ON eplusop.ops_chk_cfg_abilitazioni_sezione USING btree (id)
+eplusop	ops_chk_cfg_abilitazioni_sezione	ops_chk_cfg_abil_sezione_sezione_idx	CREATE INDEX ops_chk_cfg_abil_sezione_sezione_idx ON eplusop.ops_chk_cfg_abilitazioni_sezione USING btree (id_sezione)
+eplusop	ops_chk_cfg_abilitazioni_sezione	ops_chk_cfg_abil_sezione_validita_idx	CREATE INDEX ops_chk_cfg_abil_sezione_validita_idx ON eplusop.ops_chk_cfg_abilitazioni_sezione USING btree (dt_inizio_validita, dt_fine_validita)
+eplusop	ops_chk_cfg_tipo_sezione	idx_ops_chk_cfg_tipo_sezione_tipo	CREATE INDEX idx_ops_chk_cfg_tipo_sezione_tipo ON eplusop.ops_chk_cfg_tipo_sezione USING btree (id_tipo)
+eplusop	ops_chk_cfg_tipo_sezione	ops_chk_cfg_tipo_sezione_pkey	CREATE UNIQUE INDEX ops_chk_cfg_tipo_sezione_pkey ON eplusop.ops_chk_cfg_tipo_sezione USING btree (id)
+eplusop	ops_chk_cfg_tipo_sezione	uk_ops_chk_cfg_tipo_sezione	CREATE UNIQUE INDEX uk_ops_chk_cfg_tipo_sezione ON eplusop.ops_chk_cfg_tipo_sezione USING btree (id_tipo, id_sezione)
+eplusop	ops_chk_cfg_variazione_sezione	pk_ops_chk_cfg_variazione_sezione	CREATE UNIQUE INDEX pk_ops_chk_cfg_variazione_sezione ON eplusop.ops_chk_cfg_variazione_sezione USING btree (id)
+eplusop	ops_chk_cfg_variazione_sezione	uk_cfg_variazione_sezione	CREATE UNIQUE INDEX uk_cfg_variazione_sezione ON eplusop.ops_chk_cfg_variazione_sezione USING btree (id_variazione, id_sezione)
+eplusop	ops_chk_ist	ops_chk_ist_attive_idx	CREATE INDEX ops_chk_ist_attive_idx ON eplusop.ops_chk_ist USING btree (fl_annullata) WHERE ((fl_annullata)::text = 'NO'::text)
+eplusop	ops_chk_ist	ops_chk_ist_pk	CREATE UNIQUE INDEX ops_chk_ist_pk ON eplusop.ops_chk_ist USING btree (id)
+eplusop	ops_chk_ist	ops_chk_ist_progetto_idx	CREATE INDEX ops_chk_ist_progetto_idx ON eplusop.ops_chk_ist USING btree (id_entita)
+eplusop	ops_chk_ist	ops_chk_ist_project_code_idx	CREATE INDEX ops_chk_ist_project_code_idx ON eplusop.ops_chk_ist USING btree (cd_project_code)
+eplusop	ops_chk_ist	ops_chk_ist_stato_corr_idx	CREATE INDEX ops_chk_ist_stato_corr_idx ON eplusop.ops_chk_ist USING btree (id_stato_corrente)
+eplusop	ops_chk_ist	ops_chk_ist_tipo_idx	CREATE INDEX ops_chk_ist_tipo_idx ON eplusop.ops_chk_ist USING btree (id_tipo)
+eplusop	ops_chk_ist_allegato	ops_chk_ist_allegato_doc_idx	CREATE INDEX ops_chk_ist_allegato_doc_idx ON eplusop.ops_chk_ist_allegato USING btree (id_registro_documenti)
+eplusop	ops_chk_ist_allegato	ops_chk_ist_allegato_ist_idx	CREATE INDEX ops_chk_ist_allegato_ist_idx ON eplusop.ops_chk_ist_allegato USING btree (id_chk_ist)
+eplusop	ops_chk_ist_allegato	ops_chk_ist_allegato_obbl_idx	CREATE INDEX ops_chk_ist_allegato_obbl_idx ON eplusop.ops_chk_ist_allegato USING btree (fl_obbligatorio) WHERE ((fl_obbligatorio)::text = 'YES'::text)
+eplusop	ops_chk_ist_allegato	ops_chk_ist_allegato_pk	CREATE UNIQUE INDEX ops_chk_ist_allegato_pk ON eplusop.ops_chk_ist_allegato USING btree (id)
+eplusop	ops_chk_ist_allegato	ops_chk_ist_allegato_sezione_idx	CREATE INDEX ops_chk_ist_allegato_sezione_idx ON eplusop.ops_chk_ist_allegato USING btree (id_sezione)
+eplusop	ops_chk_ist_allegato	ops_chk_ist_allegato_tipo_doc_idx	CREATE INDEX ops_chk_ist_allegato_tipo_doc_idx ON eplusop.ops_chk_ist_allegato USING btree (id_tipo_documento)
+eplusop	ops_chk_ist_allegato	ops_chk_ist_allegato_uk	CREATE UNIQUE INDEX ops_chk_ist_allegato_uk ON eplusop.ops_chk_ist_allegato USING btree (id_chk_ist, id_sezione, id_tipo_documento, progressivo)
+eplusop	ops_chk_ist_checklist	ops_chk_ist_checklist_ambito_idx	CREATE INDEX ops_chk_ist_checklist_ambito_idx ON eplusop.ops_chk_ist_checklist USING btree (yr_call, cd_round, cd_settore, cd_ka)
+eplusop	ops_chk_ist_checklist	ops_chk_ist_checklist_completata_idx	CREATE INDEX ops_chk_ist_checklist_completata_idx ON eplusop.ops_chk_ist_checklist USING btree (fl_completata)
+eplusop	ops_chk_ist_checklist	ops_chk_ist_checklist_entita_idx	CREATE INDEX ops_chk_ist_checklist_entita_idx ON eplusop.ops_chk_ist_checklist USING btree (cd_entita_riferimento, id_entita_riferimento)
+eplusop	ops_chk_ist_checklist	ops_chk_ist_checklist_pk	CREATE UNIQUE INDEX ops_chk_ist_checklist_pk ON eplusop.ops_chk_ist_checklist USING btree (id_chk_ist)
+eplusop	ops_chk_ist_checklist	ops_chk_ist_checklist_project_code_idx	CREATE INDEX ops_chk_ist_checklist_project_code_idx ON eplusop.ops_chk_ist_checklist USING btree (cd_project_code)
+eplusop	ops_chk_ist_propagazione	ops_chk_ist_prop_chk_ist_idx	CREATE INDEX ops_chk_ist_prop_chk_ist_idx ON eplusop.ops_chk_ist_propagazione USING btree (id_chk_ist)
+eplusop	ops_chk_ist_propagazione	ops_chk_ist_prop_project_code_idx	CREATE INDEX ops_chk_ist_prop_project_code_idx ON eplusop.ops_chk_ist_propagazione USING btree (cd_project_code_target)
+eplusop	ops_chk_ist_propagazione	ops_chk_ist_propagazione_pk	CREATE UNIQUE INDEX ops_chk_ist_propagazione_pk ON eplusop.ops_chk_ist_propagazione USING btree (id)
+eplusop	ops_chk_ist_propagazione	ops_chk_ist_propagazione_uk	CREATE UNIQUE INDEX ops_chk_ist_propagazione_uk ON eplusop.ops_chk_ist_propagazione USING btree (id_chk_ist, cd_project_code_target)
+eplusop	ops_chk_ist_stato	ops_chk_ist_stato_corrente_idx	CREATE INDEX ops_chk_ist_stato_corrente_idx ON eplusop.ops_chk_ist_stato USING btree (id_ist, ts_stato DESC)
+eplusop	ops_chk_ist_stato	ops_chk_ist_stato_pk	CREATE UNIQUE INDEX ops_chk_ist_stato_pk ON eplusop.ops_chk_ist_stato USING btree (id)
+eplusop	ops_chk_ist_stato	ops_chk_ist_stato_stato_idx	CREATE INDEX ops_chk_ist_stato_stato_idx ON eplusop.ops_chk_ist_stato USING btree (id_stato)
+eplusop	ops_chk_ist_stato	ops_chk_ist_stato_utente_idx	CREATE INDEX ops_chk_ist_stato_utente_idx ON eplusop.ops_chk_ist_stato USING btree (id_utente)
+eplusop	ops_chk_ist_valore	idx_chk_valore_check_lookup	CREATE INDEX idx_chk_valore_check_lookup ON eplusop.ops_chk_ist_valore USING btree (id_ist, id_checklist_item, nr_indice_sezione)
+eplusop	ops_chk_ist_valore	idx_chk_valore_lookup	CREATE INDEX idx_chk_valore_lookup ON eplusop.ops_chk_ist_valore USING btree (id_ist, id_campo, nr_indice_sezione)
+eplusop	ops_chk_ist_valore	ops_chk_ist_valore_pkey	CREATE UNIQUE INDEX ops_chk_ist_valore_pkey ON eplusop.ops_chk_ist_valore USING btree (id)
+eplusop	ops_chk_ist_valore	ops_chk_ist_valore_un_campo_idx	CREATE UNIQUE INDEX ops_chk_ist_valore_un_campo_idx ON eplusop.ops_chk_ist_valore USING btree (id_ist, id_campo, nr_indice_sezione)
+eplusop	ops_chk_ist_valore	ops_chk_ist_valore_un_check_idx	CREATE UNIQUE INDEX ops_chk_ist_valore_un_check_idx ON eplusop.ops_chk_ist_valore USING btree (id_ist, id_checklist_item, nr_indice_sezione)
+eplusop	ops_chk_mtd_campo	ops_chk_mtd_campo_attivo_idx	CREATE INDEX ops_chk_mtd_campo_attivo_idx ON eplusop.ops_chk_mtd_campo USING btree (fl_attivo)
+eplusop	ops_chk_mtd_campo	ops_chk_mtd_campo_obbl_idx	CREATE INDEX ops_chk_mtd_campo_obbl_idx ON eplusop.ops_chk_mtd_campo USING btree (fl_obbligatorio)
+eplusop	ops_chk_mtd_campo	ops_chk_mtd_campo_ordine_idx	CREATE INDEX ops_chk_mtd_campo_ordine_idx ON eplusop.ops_chk_mtd_campo USING btree (id_sezione, nr_ordine)
+eplusop	ops_chk_mtd_campo	ops_chk_mtd_campo_pk	CREATE UNIQUE INDEX ops_chk_mtd_campo_pk ON eplusop.ops_chk_mtd_campo USING btree (id)
+eplusop	ops_chk_mtd_campo	ops_chk_mtd_campo_rich_int_idx	CREATE INDEX ops_chk_mtd_campo_rich_int_idx ON eplusop.ops_chk_mtd_campo USING btree (id_richiesta_integrazione)
+eplusop	ops_chk_mtd_campo	ops_chk_mtd_campo_sezione_idx	CREATE INDEX ops_chk_mtd_campo_sezione_idx ON eplusop.ops_chk_mtd_campo USING btree (id_sezione)
+eplusop	ops_chk_mtd_campo	ops_chk_mtd_campo_uk	CREATE UNIQUE INDEX ops_chk_mtd_campo_uk ON eplusop.ops_chk_mtd_campo USING btree (id_sezione, cd_campo)
+eplusop	ops_chk_mtd_campo_calcolo	ops_chk_mtd_campo_calcolo_pkey	CREATE UNIQUE INDEX ops_chk_mtd_campo_calcolo_pkey ON eplusop.ops_chk_mtd_campo_calcolo USING btree (id)
+eplusop	ops_chk_mtd_campo_rule	idx_campo_rule_sezione	CREATE INDEX idx_campo_rule_sezione ON eplusop.ops_chk_mtd_campo_rule USING btree (id_sezione)
+eplusop	ops_chk_mtd_campo_rule	ops_chk_mtd_campo_rule_campo_idx	CREATE INDEX ops_chk_mtd_campo_rule_campo_idx ON eplusop.ops_chk_mtd_campo_rule USING btree (id_campo)
+eplusop	ops_chk_mtd_campo_rule	ops_chk_mtd_campo_rule_pk	CREATE UNIQUE INDEX ops_chk_mtd_campo_rule_pk ON eplusop.ops_chk_mtd_campo_rule USING btree (id)
+eplusop	ops_chk_mtd_campo_rule	ops_chk_mtd_campo_rule_priorita_idx	CREATE INDEX ops_chk_mtd_campo_rule_priorita_idx ON eplusop.ops_chk_mtd_campo_rule USING btree (id_campo, nr_priorita)
+eplusop	ops_chk_mtd_gruppo	ops_chk_mtd_gruppo_ambito_idx	CREATE INDEX ops_chk_mtd_gruppo_ambito_idx ON eplusop.ops_chk_mtd_gruppo USING btree (yr_call, cd_round, cd_settore, cd_ka)
+eplusop	ops_chk_mtd_gruppo	ops_chk_mtd_gruppo_attive_ord_idx	CREATE INDEX ops_chk_mtd_gruppo_attive_ord_idx ON eplusop.ops_chk_mtd_gruppo USING btree (fl_attiva, nr_ordine)
+eplusop	ops_chk_mtd_gruppo	ops_chk_mtd_gruppo_cd_uk	CREATE UNIQUE INDEX ops_chk_mtd_gruppo_cd_uk ON eplusop.ops_chk_mtd_gruppo USING btree (cd_gruppo)
+eplusop	ops_chk_mtd_gruppo	ops_chk_mtd_gruppo_pk	CREATE UNIQUE INDEX ops_chk_mtd_gruppo_pk ON eplusop.ops_chk_mtd_gruppo USING btree (id)
+eplusop	ops_chk_mtd_gruppo	ops_chk_mtd_gruppo_prop_idx	CREATE INDEX ops_chk_mtd_gruppo_prop_idx ON eplusop.ops_chk_mtd_gruppo USING btree (fl_propagabile_multi_progetto) WHERE ((fl_attiva)::text = 'YES'::text)
+eplusop	ops_chk_mtd_sezione	ops_chk_mtd_sezione_attive_ord_idx	CREATE INDEX ops_chk_mtd_sezione_attive_ord_idx ON eplusop.ops_chk_mtd_sezione USING btree (fl_attiva, nr_ordine)
+eplusop	ops_chk_mtd_sezione	ops_chk_mtd_sezione_cd_uk	CREATE UNIQUE INDEX ops_chk_mtd_sezione_cd_uk ON eplusop.ops_chk_mtd_sezione USING btree (cd_sezione)
+eplusop	ops_chk_mtd_sezione	ops_chk_mtd_sezione_fl_attiva_idx	CREATE INDEX ops_chk_mtd_sezione_fl_attiva_idx ON eplusop.ops_chk_mtd_sezione USING btree (fl_attiva)
+eplusop	ops_chk_mtd_sezione	ops_chk_mtd_sezione_fl_minor_change_idx	CREATE INDEX ops_chk_mtd_sezione_fl_minor_change_idx ON eplusop.ops_chk_mtd_sezione USING btree (fl_minor_change)
+eplusop	ops_chk_mtd_sezione	ops_chk_mtd_sezione_gruppo_idx	CREATE INDEX ops_chk_mtd_sezione_gruppo_idx ON eplusop.ops_chk_mtd_sezione USING btree (id_gruppo)
+eplusop	ops_chk_mtd_sezione	ops_chk_mtd_sezione_pk	CREATE UNIQUE INDEX ops_chk_mtd_sezione_pk ON eplusop.ops_chk_mtd_sezione USING btree (id)
+eplusop	ops_chk_mtd_sezione_allegato	ops_chk_mtd_sez_all_obbl_idx	CREATE INDEX ops_chk_mtd_sez_all_obbl_idx ON eplusop.ops_chk_mtd_sezione_allegato USING btree (fl_obbligatorio) WHERE ((fl_obbligatorio)::text = 'YES'::text)
+eplusop	ops_chk_mtd_sezione_allegato	ops_chk_mtd_sez_all_pk	CREATE UNIQUE INDEX ops_chk_mtd_sez_all_pk ON eplusop.ops_chk_mtd_sezione_allegato USING btree (id)
+eplusop	ops_chk_mtd_sezione_allegato	ops_chk_mtd_sez_all_sezione_idx	CREATE INDEX ops_chk_mtd_sez_all_sezione_idx ON eplusop.ops_chk_mtd_sezione_allegato USING btree (id_sezione)
+eplusop	ops_chk_mtd_sezione_allegato	ops_chk_mtd_sez_all_tipo_doc_idx	CREATE INDEX ops_chk_mtd_sez_all_tipo_doc_idx ON eplusop.ops_chk_mtd_sezione_allegato USING btree (id_tipo_documento)
+eplusop	ops_chk_mtd_sezione_allegato	ops_chk_mtd_sez_all_uk	CREATE UNIQUE INDEX ops_chk_mtd_sez_all_uk ON eplusop.ops_chk_mtd_sezione_allegato USING btree (id_sezione, id_tipo_documento)
+eplusop	ops_chk_mtd_sezione_allegato	ops_chk_mtd_sez_all_validi_idx	CREATE INDEX ops_chk_mtd_sez_all_validi_idx ON eplusop.ops_chk_mtd_sezione_allegato USING btree (dt_inizio_validita, dt_fine_validita)
+eplusop	ops_chk_mtd_stato	ops_chk_mtd_stato_attivi_idx	CREATE INDEX ops_chk_mtd_stato_attivi_idx ON eplusop.ops_chk_mtd_stato USING btree (fl_disabilitato) WHERE ((fl_disabilitato)::text = 'NO'::text)
+eplusop	ops_chk_mtd_stato	ops_chk_mtd_stato_cd_uk	CREATE UNIQUE INDEX ops_chk_mtd_stato_cd_uk ON eplusop.ops_chk_mtd_stato USING btree (cd_stato)
+eplusop	ops_chk_mtd_stato	ops_chk_mtd_stato_pk	CREATE UNIQUE INDEX ops_chk_mtd_stato_pk ON eplusop.ops_chk_mtd_stato USING btree (id)
+eplusop	ops_chk_mtd_stato	ops_chk_mtd_stato_tipo_ord_idx	CREATE INDEX ops_chk_mtd_stato_tipo_ord_idx ON eplusop.ops_chk_mtd_stato USING btree (tp_tipo, nr_ordine)
+eplusop	ops_chk_mtd_tipo	ops_chk_mtd_tipo_cd_uk	CREATE UNIQUE INDEX ops_chk_mtd_tipo_cd_uk ON eplusop.ops_chk_mtd_tipo USING btree (cd_tipo)
+eplusop	ops_chk_mtd_tipo	ops_chk_mtd_tipo_pk	CREATE UNIQUE INDEX ops_chk_mtd_tipo_pk ON eplusop.ops_chk_mtd_tipo USING btree (id)
+eplusop	ops_chk_mtd_tipo	ops_chk_tipo_tipo_doc_principale_idx	CREATE INDEX ops_chk_tipo_tipo_doc_principale_idx ON eplusop.ops_chk_mtd_tipo USING btree (id_tipo_doc_principale)
+eplusop	ops_chk_mtd_workflow	ops_chk_mtd_workflow_attive_idx	CREATE INDEX ops_chk_mtd_workflow_attive_idx ON eplusop.ops_chk_mtd_workflow USING btree (fl_attiva) WHERE ((fl_attiva)::text = 'YES'::text)
+eplusop	ops_chk_mtd_workflow	ops_chk_mtd_workflow_from_to_idx	CREATE INDEX ops_chk_mtd_workflow_from_to_idx ON eplusop.ops_chk_mtd_workflow USING btree (id_stato_from, id_stato_to)
+eplusop	ops_chk_mtd_workflow	ops_chk_mtd_workflow_pk	CREATE UNIQUE INDEX ops_chk_mtd_workflow_pk ON eplusop.ops_chk_mtd_workflow USING btree (id)
+eplusop	ops_chk_mtd_workflow	ops_chk_mtd_workflow_ruolo_idx	CREATE INDEX ops_chk_mtd_workflow_ruolo_idx ON eplusop.ops_chk_mtd_workflow USING btree (id_ruolo)
+eplusop	ops_chk_mtd_workflow	ops_chk_mtd_workflow_tipo_idx	CREATE INDEX ops_chk_mtd_workflow_tipo_idx ON eplusop.ops_chk_mtd_workflow USING btree (id_tipo)
+eplusop	ops_prg_eme_decreti	ops_prg_eme_decreti_id_ka_idx	CREATE INDEX ops_prg_eme_decreti_id_ka_idx ON eplusop.ops_prg_eme_decreti USING btree (id_ka)
+eplusop	ops_prg_eme_decreti	ops_prg_eme_decreti_id_natura_giuridica_idx	CREATE INDEX ops_prg_eme_decreti_id_natura_giuridica_idx ON eplusop.ops_prg_eme_decreti USING btree (id_natura_giuridica)
+eplusop	ops_prg_eme_decreti	ops_prg_eme_decreti_id_settore_idx	CREATE INDEX ops_prg_eme_decreti_id_settore_idx ON eplusop.ops_prg_eme_decreti USING btree (id_settore)
+eplusop	ops_prg_eme_decreti	ops_prg_eme_decreti_id_utente_creazione_idx	CREATE INDEX ops_prg_eme_decreti_id_utente_creazione_idx ON eplusop.ops_prg_eme_decreti USING btree (id_utente_creazione)
+eplusop	ops_prg_eme_decreti	ops_prg_eme_decreti_id_utente_modifica_idx	CREATE INDEX ops_prg_eme_decreti_id_utente_modifica_idx ON eplusop.ops_prg_eme_decreti USING btree (id_utente_modifica)
+eplusop	ops_prg_eme_decreti	ops_prg_eme_decreti_pk	CREATE UNIQUE INDEX ops_prg_eme_decreti_pk ON eplusop.ops_prg_eme_decreti USING btree (id)
+eplusop	ops_prg_eme_decreti	ops_prg_eme_decreti_unique	CREATE UNIQUE INDEX ops_prg_eme_decreti_unique ON eplusop.ops_prg_eme_decreti USING btree (yr_call, in_round, id_settore, id_ka, id_natura_giuridica, in_progressivo)
+eplusop	ops_prg_eme_decreto_documenti	ops_prg_eme_decreto_documenti_id_decreto_idx	CREATE INDEX ops_prg_eme_decreto_documenti_id_decreto_idx ON eplusop.ops_prg_eme_decreto_documenti USING btree (id_decreto)
+eplusop	ops_prg_eme_decreto_documenti	ops_prg_eme_decreto_documenti_pk	CREATE UNIQUE INDEX ops_prg_eme_decreto_documenti_pk ON eplusop.ops_prg_eme_decreto_documenti USING btree (id)
+eplusop	ops_prg_eme_emendamento	ix_eme_progressivo_lookup	CREATE INDEX ix_eme_progressivo_lookup ON eplusop.ops_prg_eme_emendamento USING btree (yr_anno_emendamento, pg_progressivo_anno_emendamento)
+eplusop	ops_prg_eme_emendamento	ops_prg_eme_emendamento_anno_idx	CREATE INDEX ops_prg_eme_emendamento_anno_idx ON eplusop.ops_prg_eme_emendamento USING btree (yr_anno_emendamento)
+eplusop	ops_prg_eme_emendamento	ops_prg_eme_emendamento_pk	CREATE UNIQUE INDEX ops_prg_eme_emendamento_pk ON eplusop.ops_prg_eme_emendamento USING btree (id_chk_ist)
+eplusop	ops_prg_eme_emendamento	ops_prg_eme_emendamento_project_code_idx	CREATE INDEX ops_prg_eme_emendamento_project_code_idx ON eplusop.ops_prg_eme_emendamento USING btree (cd_project_code)
+eplusop	ops_prg_eme_emendamento	ops_prg_eme_emendamento_protocollo_idx	CREATE INDEX ops_prg_eme_emendamento_protocollo_idx ON eplusop.ops_prg_eme_emendamento USING btree (va_numero_protocollo)
+eplusop	ops_prg_eme_emendamento	ops_prg_eme_emendamento_tipo_idx	CREATE INDEX ops_prg_eme_emendamento_tipo_idx ON eplusop.ops_prg_eme_emendamento USING btree (id_tipo_emendamento)
+eplusop	ops_prg_eme_emendamento	ops_prg_eme_emendamento_usr_carico_idx	CREATE INDEX ops_prg_eme_emendamento_usr_carico_idx ON eplusop.ops_prg_eme_emendamento USING btree (id_utente_in_carico)
+eplusop	ops_prg_eme_emendamento	ux_eme_progressivo_annuale	CREATE UNIQUE INDEX ux_eme_progressivo_annuale ON eplusop.ops_prg_eme_emendamento USING btree (yr_anno_emendamento, cd_project_code, pg_progressivo_anno_emendamento) WHERE (pg_progressivo_anno_emendamento IS NOT NULL)
+eplusop	ops_prg_rip_cfg_reports_intermedi	ops_prg_rip_cfg_reports_intermedi_pk	CREATE UNIQUE INDEX ops_prg_rip_cfg_reports_intermedi_pk ON eplusop.ops_prg_rip_cfg_reports_intermedi USING btree (id)
+eplusop	ops_prg_rip_cfg_reports_intermedi	ops_prg_rip_cfg_reports_intermedi_unique	CREATE UNIQUE INDEX ops_prg_rip_cfg_reports_intermedi_unique ON eplusop.ops_prg_rip_cfg_reports_intermedi USING btree (yr_call, in_round, id_settore, id_ka, id_tipo_report)
+eplusop	ops_prg_rip_dati_report_pregressi	ops_prg_rip_dati_report_pregressi_pk	CREATE UNIQUE INDEX ops_prg_rip_dati_report_pregressi_pk ON eplusop.ops_prg_rip_dati_report_pregressi USING btree (id)
+eplusop	ops_prg_rip_distinte	ops_prg_rip_distinte_pk	CREATE UNIQUE INDEX ops_prg_rip_distinte_pk ON eplusop.ops_prg_rip_distinte USING btree (id)
+eplusop	ops_prg_rip_distinte	ops_prg_rip_distinte_unique	CREATE UNIQUE INDEX ops_prg_rip_distinte_unique ON eplusop.ops_prg_rip_distinte USING btree (yr_call, in_round, id_settore, id_ka, id_tipo_report, in_progressivo)
+eplusop	ops_prg_rip_giudizio	ops_prg_rip_giudizio_pk	CREATE UNIQUE INDEX ops_prg_rip_giudizio_pk ON eplusop.ops_prg_rip_giudizio USING btree (id)
+eplusop	ops_prg_rip_giudizio	ops_prg_rip_giudizio_unique	CREATE UNIQUE INDEX ops_prg_rip_giudizio_unique ON eplusop.ops_prg_rip_giudizio USING btree (cd_giudizio)
+eplusop	ops_prg_rip_reports_intermedi	ops_prg_rip_reports_intermedi_pk	CREATE UNIQUE INDEX ops_prg_rip_reports_intermedi_pk ON eplusop.ops_prg_rip_reports_intermedi USING btree (id_chk_ist)
+eplusop	ops_prg_rip_stati_wp	ops_prg_rip_stati_wp_pk	CREATE UNIQUE INDEX ops_prg_rip_stati_wp_pk ON eplusop.ops_prg_rip_stati_wp USING btree (id)
+eplusop	ops_prg_rip_stati_wp	ops_prg_rip_stati_wp_unique	CREATE UNIQUE INDEX ops_prg_rip_stati_wp_unique ON eplusop.ops_prg_rip_stati_wp USING btree (cd_stato)
+eplusop	ops_prg_rip_tipo_report	ops_prg_rip_tipo_report_pk	CREATE UNIQUE INDEX ops_prg_rip_tipo_report_pk ON eplusop.ops_prg_rip_tipo_report USING btree (id)
+eplusop	ops_prg_rip_work_packages	ops_prg_rip_work_packages_pk	CREATE UNIQUE INDEX ops_prg_rip_work_packages_pk ON eplusop.ops_prg_rip_work_packages USING btree (id)
+eplusop	rol_mtd_pfl_comandi_ruoli	apl_config_comandi_ruoli_ak	CREATE UNIQUE INDEX apl_config_comandi_ruoli_ak ON eplusop.rol_mtd_pfl_comandi_ruoli USING btree (id_ruolo, id_comando_applicazione)
+eplusop	rol_mtd_pfl_comandi_ruoli	apl_config_comandi_ruoli_pk	CREATE UNIQUE INDEX apl_config_comandi_ruoli_pk ON eplusop.rol_mtd_pfl_comandi_ruoli USING btree (id)
+eplusop	rol_mtd_pfl_functions	rol_mtd_pfl_functions_pk	CREATE UNIQUE INDEX rol_mtd_pfl_functions_pk ON eplusop.rol_mtd_pfl_functions USING btree (id)
+eplusop	rol_mtd_pfl_functions_roles	rol_mtd_pfl_functions_roles_pk	CREATE UNIQUE INDEX rol_mtd_pfl_functions_roles_pk ON eplusop.rol_mtd_pfl_functions_roles USING btree (id_function, id_role)
+eplusop	rol_mtd_pfl_macroareas	rol_mtd_pfl_macroareas_ak1	CREATE UNIQUE INDEX rol_mtd_pfl_macroareas_ak1 ON eplusop.rol_mtd_pfl_macroareas USING btree (cd_macroarea)
+eplusop	rol_mtd_pfl_macroareas	rol_mtd_pfl_macroareas_pk	CREATE UNIQUE INDEX rol_mtd_pfl_macroareas_pk ON eplusop.rol_mtd_pfl_macroareas USING btree (id)
+eplusop	rol_mtd_pfl_menu_items	rol_mtd_pfl_menu_items_pk	CREATE UNIQUE INDEX rol_mtd_pfl_menu_items_pk ON eplusop.rol_mtd_pfl_menu_items USING btree (id)
+eplusop	rol_mtd_pfl_routes	rol_mtd_pfl_routes_pk	CREATE UNIQUE INDEX rol_mtd_pfl_routes_pk ON eplusop.rol_mtd_pfl_routes USING btree (id)
+eplusop	rol_mtd_pfl_routes	rol_mtd_pfl_routes_pt_route_idx	CREATE UNIQUE INDEX rol_mtd_pfl_routes_pt_route_idx ON eplusop.rol_mtd_pfl_routes USING btree (pt_route) ------ eplusop	vw_ops_chk_emendamenti_an	 SELECT eme.cd_project_code AS col_project_code,
+    eo.legal_name AS col_legal_name,
+    tipo.dl_descrizione AS col_tipo,
+    stato_inviato.ts_inviata AS col_data_richiesta,
+    (((creatore.nm_last_name)::text || ' '::text) || (creatore.nm_first_name)::text) AS col_creatore,
+    stato.dl_stato AS col_stato,
+    chk.ts_ultimo_aggiornamento AS col_data_stato,
+    COALESCE((((usr_stato.nm_last_name)::text || ' '::text) || (usr_stato.nm_first_name)::text), ''::text) AS col_autore,
+    eme.id_chk_ist AS col_id,
+    eme.id_decreto AS col_id_decreto,
+    chk.yr_call,
+    chk.cd_round,
+    chk.cd_settore AS col_settore,
+    chk.cd_ka AS col_ka,
+    ng_dec.dl_descrizione AS col_natura_giuridica,
+    set_chk.id AS id_settore_chk
+   FROM (((((((((((((ops_prg_eme_emendamento eme
+     JOIN ops_chk_ist chk ON ((chk.id = eme.id_chk_ist)))
+     LEFT JOIN ops_chk_mtd_stato stato ON ((stato.id = chk.id_stato_corrente)))
+     LEFT JOIN ops_chk_mtd_tipo tipo ON ((tipo.id = chk.id_tipo)))
+     LEFT JOIN vw_eu_organisation_project eo ON ((((eo.project_code)::text = (eme.cd_project_code)::text) AND ((eo.role_code)::text = 'APP'::text))))
+     LEFT JOIN lgn_ist_usr_users creatore ON ((creatore.id = eme.id_utente_richiesta)))
+     LEFT JOIN ( SELECT s.id_ist,
+            min(s.ts_stato) AS ts_inviata
+           FROM (ops_chk_ist_stato s
+             JOIN ops_chk_mtd_stato st ON ((st.id = s.id_stato)))
+          WHERE ((st.cd_stato)::text = 'INVIATA'::text)
+          GROUP BY s.id_ist) stato_inviato ON ((stato_inviato.id_ist = chk.id)))
+     LEFT JOIN LATERAL ( SELECT s.id_utente
+           FROM ops_chk_ist_stato s
+          WHERE ((s.id_ist = chk.id) AND (s.id_stato = chk.id_stato_corrente))
+          ORDER BY s.ts_stato DESC
+         LIMIT 1) ist_stato ON (true))
+     LEFT JOIN lgn_ist_usr_users usr_stato ON ((usr_stato.id = ist_stato.id_utente)))
+     LEFT JOIN ops_prg_eme_decreti "dec" ON (("dec".id = eme.id_decreto)))
+     LEFT JOIN ops_prg_mtd_ka ka_dec ON ((ka_dec.id = "dec".id_ka)))
+     LEFT JOIN rol_mtd_settori set_dec ON ((set_dec.id = "dec".id_settore)))
+     LEFT JOIN rol_mtd_settori set_chk ON (((set_chk.cd_codice)::text = (chk.cd_settore)::text)))
+     LEFT JOIN apl_mtd_natura_giuridica ng_dec ON ((ng_dec.id = "dec".id_natura_giuridica)))
+  WHERE (((chk.fl_annullata)::text = 'NO'::text) AND ((stato.cd_stato IS NULL) OR ((stato.cd_stato)::text <> 'BOZZA'::text)));
+eplusop	vw_ops_chk_ist_checklist_items	 SELECT i.id_ist,
+    i.id_sezione,
+    i.cd_sezione,
+    c.id AS id_campo,
+    c.cd_campo,
+    c.dl_label,
+    c.fl_obbligatorio,
+    i.fl_minor_change,
+    c.nr_ordine,
+    c.tp_dato
+   FROM (vw_ops_chk_ist_sezioni_richieste i
+     JOIN ops_chk_mtd_campo c ON (((c.id_sezione = i.id_sezione) AND ((c.fl_attivo)::text = 'YES'::text) AND ((c.dt_fine_validita IS NULL) OR (c.dt_fine_validita >= now())))));
+eplusop	vw_ops_chk_ist_sezioni_richieste	 SELECT DISTINCT chk_checklist.id_chk_ist AS id_ist,
+    s.id AS id_sezione,
+    s.cd_sezione,
+    s.fl_minor_change,
+    s.fl_richiede_emendamento,
+    s.id_gruppo
+   FROM (((((ops_chk_ist chk_emendamento
+     JOIN ops_chk_ist_valore v ON ((v.id_ist = chk_emendamento.id)))
+     JOIN ops_chk_cfg_variazione_sezione vs ON (((vs.id_variazione = v.id_campo) AND ((vs.fl_attiva)::text = 'YES'::text))))
+     JOIN ops_chk_mtd_sezione s ON ((s.id = vs.id_sezione)))
+     JOIN ops_chk_ist_checklist chk_checklist ON ((chk_checklist.id_entita_riferimento = chk_emendamento.id)))
+     JOIN ops_chk_mtd_tipo t ON (((t.id = s.id_tipo) AND ((t.tp_tipo)::text = 'CHECKLIST'::text))));
+eplusop	vw_ops_chk_ist_stato_corrente	 SELECT DISTINCT ON (s.id_ist) s.id_ist,
+    s.id_stato,
+    m.cd_stato,
+    m.dl_stato,
+    m.fl_stato_chiusura,
+    s.ts_stato,
+    s.id_utente,
+    s.id_ruolo,
+    s.nt_note
+   FROM (ops_chk_ist_stato s
+     JOIN ops_chk_mtd_stato m ON ((m.id = s.id_stato)))
+  ORDER BY s.id_ist, s.ts_stato DESC;
+eplusop	vw_ops_chk_valori_full	 SELECT v.id AS id_valore,
+    v.id_ist,
+    v.id_campo,
+    c.cd_campo,
+    c.dl_label,
+    c.fl_obbligatorio,
+    c.fl_da_confermare,
+    s.fl_minor_change,
+    c.tp_dato,
+    c.nr_ordine,
+    s.id AS id_sezione,
+    s.cd_sezione,
+    g.id AS id_gruppo,
+    g.cd_gruppo,
+    s.id_tipo,
+    t.cd_tipo,
+    v.vl_valore,
+    v.vl_valore_iniziale,
+    v.esito_an,
+    v.note_an,
+    v.nr_indice_sezione,
+    v.ts_aggiornamento,
+    v.id_utente_aggiornamento,
+    s.nr_ordine AS ordine_sezione,
+    s.dl_descrizione AS lebel_sezione,
+    c.fl_da_visualizzare
+   FROM ((((ops_chk_ist_valore v
+     JOIN ops_chk_mtd_campo c ON (((c.id = v.id_campo) AND (v.id_campo IS NOT NULL) AND ((c.fl_attivo)::text = 'YES'::text) AND (c.dt_inizio_validita <= now()) AND ((c.dt_fine_validita IS NULL) OR (c.dt_fine_validita >= now())))))
+     JOIN ops_chk_mtd_sezione s ON (((s.id = c.id_sezione) AND ((s.fl_attiva)::text = 'YES'::text) AND (s.dt_inizio_validita <= now()) AND ((s.dt_fine_validita IS NULL) OR (s.dt_fine_validita >= now())))))
+     JOIN ops_chk_mtd_gruppo g ON (((g.id = s.id_gruppo) AND ((g.fl_attiva)::text = 'YES'::text) AND (g.dt_inizio_validita <= now()) AND ((g.dt_fine_validita IS NULL) OR (g.dt_fine_validita >= now())))))
+     LEFT JOIN ops_chk_mtd_tipo t ON ((t.id = s.id_tipo)))
+  ORDER BY s.nr_ordine, c.nr_ordine; ----- il 6 non da risultati ----- eplusop	cancella_richiesta_completa	p_id uuid		PROCEDURE	"CREATE OR REPLACE PROCEDURE eplusop.cancella_richiesta_completa(p_id uuid)
+ LANGUAGE plpgsql
+AS $procedure$
+
+DECLARE
+
+v_id_doc_principale 
+UUID;
+
+v_id_comunicazione 
+UUID;
+
+BEGIN
+
+
+
+
+SELECT id_registro_documenti_doc_principale, id_comunicazione
+
+INTO v_id_doc_principale, v_id_comunicazione
+
+FROM eplusop.ops_pic_registro_richieste
+
+WHERE id = p_id;
+
+
+
+
+DELETE
+FROM eplusop.ops_pic_registro_richieste_allegati_destinatario
+
+WHERE id_registro_richieste = p_id;
+
+IF
+NOT 
+FOUND THEN
+
+RAISE
+NOTICE 
+'Nessun allegato trovato con ID: %', p_id;
+
+ELSE
+
+RAISE
+NOTICE 
+'Allegati eliminati per ID: %', p_id;
+
+END
+IF;
+
+
+
+
+DELETE
+FROM eplusop.ops_pic_registro_richieste_ruoli
+
+WHERE id_ist_richiesta = p_id;
+
+IF
+NOT 
+FOUND THEN
+
+RAISE
+NOTICE 
+'Nessun ruolo trovato con ID: %', p_id;
+
+ELSE
+
+RAISE
+NOTICE 
+'Ruoli eliminati per ID: %', p_id;
+
+END
+IF;
+
+
+
+
+DELETE
+FROM eplusop.ops_pic_registro_richieste_stati
+
+WHERE id_registro_richiesta = p_id;
+
+IF
+NOT 
+FOUND THEN
+
+RAISE
+NOTICE 
+'Nessuno stato trovato con ID: %', p_id;
+
+ELSE
+
+RAISE
+NOTICE 
+'Stati eliminati per ID: %', p_id;
+
+END
+IF;
+
+
+
+
+DELETE
+FROM eplusop.ops_pic_registro_richieste
+
+WHERE id = p_id;
+
+IF
+NOT 
+FOUND THEN
+
+RAISE
+NOTICE 
+'Nessuna richiesta trovata con ID: %', p_id;
+
+ELSE
+
+RAISE
+NOTICE 
+'Richiesta eliminata per ID: %', p_id;
+
+END
+IF;
+
+
+
+
+IF v_id_doc_principale
+IS 
+NOT NULL 
+THEN
+
+DELETE
+FROM ops_ist_doc_registro_documenti
+
+WHERE id = v_id_doc_principale;
+
+IF
+NOT 
+FOUND THEN
+
+RAISE
+NOTICE 
+'Nessun documento principale trovato con ID: %', v_id_doc_principale;
+
+ELSE
+
+RAISE
+NOTICE 
+'Documento principale eliminato per ID: %', v_id_doc_principale;
+
+END
+IF;
+
+ELSE
+
+RAISE
+NOTICE 
+'Nessun documento principale associato per richiesta ID: %', p_id;
+
+END
+IF;
+
+
+
+
+IF v_id_comunicazione
+IS 
+NOT NULL 
+THEN
+
+DELETE
+FROM com_ist_org_destinatari
+
+WHERE id_comunicazione = v_id_comunicazione;
+
+RAISE
+NOTICE 
+'Figli comunicazione eliminati per ID: %', v_id_comunicazione;
+
+
+
+
+DELETE
+FROM com_ist_prg_comunicazioni
+
+WHERE id_comunicazione = v_id_comunicazione;
+
+RAISE
+NOTICE 
+'Figli comunicazione eliminati per ID: %', v_id_comunicazione;
+
+
+
+
+DELETE
+FROM com_ist_reg_registro_comunicazioni
+
+WHERE id = v_id_comunicazione;
+
+RAISE
+NOTICE 
+'Comunicazione eliminata ID: %', v_id_comunicazione;
+
+ELSE
+
+RAISE
+NOTICE 
+'Nessuna comunicazione associata per richiesta ID: %', p_id;
+
+END
+IF;
+
+
+
+
+END;
+
+$procedure$
+"
+eplusop	fn_ops_chk_ist_stato_audit		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.fn_ops_chk_ist_stato_audit()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+BEGIN
+
+    -- Caso INSERT → crea prima riga storico
+    IF TG_OP = 'INSERT' THEN
+
+        INSERT INTO eplusop.ops_chk_ist_stato (
+            id_ist,
+            id_stato,
+            ts_stato,
+            id_utente
+        )
+        VALUES (
+            NEW.id,
+            NEW.id_stato_corrente,
+            now(),
+            NEW.id_utente_creazione
+        );
+
+        RETURN NEW;
+    END IF;
+
+    -- Caso UPDATE stato
+    IF TG_OP = 'UPDATE' THEN
+
+        IF NEW.id_stato_corrente IS DISTINCT FROM OLD.id_stato_corrente THEN
+
+            INSERT INTO eplusop.ops_chk_ist_stato (
+                id_ist,
+                id_stato,
+                ts_stato,
+                id_utente
+            )
+            VALUES (
+                NEW.id,
+                NEW.id_stato_corrente,
+                now(),
+                NEW.id_utente_ultimo_aggiornamento
+            );
+
+        END IF;
+
+        RETURN NEW;
+    END IF;
+
+    RETURN NEW;
+END;
+$function$
+"
+eplusop	fun_gestione_csi_log_audit_ops_prg_stato_corrente_progetto		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.fun_gestione_csi_log_audit_ops_prg_stato_corrente_progetto()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    tipo_oper TEXT;
+    VAR_ID UUID;
+    Var_utente TEXT;
+    var_idldap_utente TEXT;
+    var_cf_utente TEXT;
+    ldapute TEXT;
+    var_concat_riga TEXT;
+    var_ogg_oper TEXT;
+    var_key_oper TEXT;
+ 
+
+BEGIN
+ --PREPARA LE VARIABILI DA INSERIRE NELLA CSI_LOG_AUDIT
+
+---  Il tipo di operazione del trigger
+IF TG_OP = 'INSERT' 
+THEN 
+   VAR_ID = NEW.id;
+   tipo_oper := concat('INS ', TG_TABLE_NAME);
+   select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_modifica;
+   var_ogg_oper:= concat('PRJ=',New.id_progetto,' STA=',New.id_stato);
+
+ELSIF TG_OP = 'UPDATE' 
+THEN 
+    VAR_ID = NEW.id;
+	tipo_oper := concat('UPD ', TG_TABLE_NAME);
+    select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_modifica;
+	var_ogg_oper:= concat('PRJ=',New.id_progetto,' STA=',New.id_stato);
+
+ELSIF TG_OP = 'DELETE' 
+ THEN 
+   tipo_oper := concat('DEL ', TG_TABLE_NAME);
+   var_cf_utente:= 'SYSTEM DB' ;
+   var_idldap_utente :='SYSTEM DB'; 
+   var_id = OLD.id;
+   var_ogg_oper:= concat('PRJ=',OLD.id_progetto,' STA=',OLD.id_stato);
+  
+END IF;
+
+--- l'utente che effettua l'operazione può avere valorizzato uno tra ldpap o cf
+
+if var_idldap_utente is not null then var_utente :=var_idldap_utente::TEXT;
+ else var_utente:= var_cf_utente ;
+end if;
+
+if var_idldap_utente is null and var_cf_utente is null then var_utente :='SYSTEM DB';
+end if;
+--- il nome della tabella su cui scatta il trigger
+
+var_key_oper:= concat (TG_TABLE_NAME,'  ', var_id);
+
+---  crea record nella csi:log_audit
+ INSERT INTO csi_log_audit (id_app,utente,operazione,ogg_oper,key_oper) VALUES ('myErasmus',Var_utente ,tipo_oper,var_ogg_oper,var_key_oper);
+    RETURN NEW;
+END;
+$function$
+"
+eplusop	fun_gestione_ops_prg_storico_stato_progetto		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.fun_gestione_ops_prg_storico_stato_progetto()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+
+BEGIN
+ INSERT INTO ops_prg_storico_stato_progetto (id_progetto,id_stato,id_utente_modifica,ts_data_modifica) VALUES (NEW.id_progetto,new.id_stato,new.id_utente_modifica,new.ts_data_aggiornamento);
+    RETURN NEW;
+END;
+$function$
+"
+eplusop	gestione_csi_log_audit_ops_pic_registro_richieste		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.gestione_csi_log_audit_ops_pic_registro_richieste()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    tipo_oper TEXT;
+    VAR_ID UUID;
+    Var_utente TEXT;
+    var_idldap_utente TEXT;
+    var_cf_utente TEXT;
+    ldapute TEXT;
+    var_concat_riga TEXT;
+    var_ogg_oper TEXT;
+    var_key_oper TEXT;
+  --  VAR_data_log TIMESTAMP;
+ 
+
+BEGIN
+ --PREPARA LE VARIABILI DA INSERIRE NELLA CSI_LOG_AUDIT
+
+---  Il tipo di operazione del trigger
+IF TG_OP = 'INSERT' 
+THEN 
+   VAR_ID = NEW.id;
+   --VAR_data_log:=NEW.ts_data_inserimento;
+   tipo_oper := concat('INS ', TG_TABLE_NAME);
+   select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_richiesta;
+   
+   var_ogg_oper:= concat('PRG=',New.yr_anno_richiesta,'/',New.pg_progressivo_anno_richiesta,' TRIC=',New.ts_data_richiesta,' TSC=',New.ts_data_scadenza,  ' UTR=',New.id_utente_richiesta, ' RTR=',New.id_ruolo_utente_richiesta,' PRJ=',New.cd_project_code,' RTR=',New.id_piano_regionale,' OID=',New.oid, ' NPR=',New.va_numero_protocollo, ' TPR=',New.ts_data_protocollo, ' TRI=',New.cd_tipologia_richiesta,' DRI=',New.dl_descr_tipologia_richiesta, ' FEV=',New.fl_evasa, ' COM=',New.id_comunicazione, ' DOC=',New.id_registro_documenti_doc_principale,' CLL=',New.yr_anno_call, ' SET=',New.cd_settore,' KA=',New.cd_ka);
+
+ELSIF TG_OP = 'UPDATE' 
+THEN 
+    VAR_ID = NEW.id;
+    --VAR_data_log:=NEW.ts_data_modifica;
+	 tipo_oper := concat('UPD ', TG_TABLE_NAME);
+    select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_richiesta;
+	
+   var_ogg_oper:= concat('PRG=',New.yr_anno_richiesta,'/',New.pg_progressivo_anno_richiesta,' TRIC=',New.ts_data_richiesta,' TSC=',New.ts_data_scadenza,  ' UTR=',New.id_utente_richiesta, ' RTR=',New.id_ruolo_utente_richiesta,' PRJ=',New.cd_project_code,' RTR=',New.id_piano_regionale,' OID=',New.oid, ' NPR=',New.va_numero_protocollo, ' TPR=',New.ts_data_protocollo, ' TRI=',New.cd_tipologia_richiesta,' DRI=',New.dl_descr_tipologia_richiesta, ' FEV=',New.fl_evasa, ' COM=',New.id_comunicazione, ' DOC=',New.id_registro_documenti_doc_principale,' CLL=',New.yr_anno_call, ' SET=',New.cd_settore,' KA=',New.cd_ka);
+
+ELSIF TG_OP = 'DELETE' 
+ THEN 
+   tipo_oper := concat('DEL ', TG_TABLE_NAME);
+--   VAR_data_log:=OLD.ts_data_modifica;
+   var_cf_utente:= 'SYSTEM DB' ;
+   var_idldap_utente :='SYSTEM DB'; 
+   var_id = OLD.id;
+   
+ var_ogg_oper:= concat('PRG=',Old.yr_anno_richiesta,'/',Old.pg_progressivo_anno_richiesta,' TRIC=',Old.ts_data_richiesta,' TSC=',Old.ts_data_scadenza,  ' UTR=',Old.id_utente_richiesta, ' RTR=',Old.id_ruolo_utente_richiesta,' PRJ=',Old.cd_project_code,' RTR=',Old.id_piano_regionale,' OID=',Old.oid, ' NPR=',Old.va_numero_protocollo, ' TPR=',Old.ts_data_protocollo, ' TRI=',Old.cd_tipologia_richiesta,' DRI=',Old.dl_descr_tipologia_richiesta, ' FEV=',Old.fl_evasa, ' COM=',Old.id_comunicazione, ' DOC=',Old.id_registro_documenti_doc_principale,' CLL=',Old.yr_anno_call, ' SET=',Old.cd_settore,' KA=',Old.cd_ka);
+  
+END IF;
+
+--- l'utente che effettua l'operazione può avere valorizzato uno tra ldpap o cf
+
+if var_idldap_utente is not null then var_utente :=var_idldap_utente::TEXT;
+ else var_utente:= var_cf_utente ;
+end if;
+
+--- il nome della tabella su cui scatta il trigger
+
+var_key_oper:= concat (TG_TABLE_NAME,'  ', var_id);
+
+---  crea record nella csi:log_audit
+ INSERT INTO csi_log_audit (id_app,utente,operazione,ogg_oper,key_oper) VALUES ('myErasmus',Var_utente ,tipo_oper,var_ogg_oper,var_key_oper);
+    RETURN NEW;
+END;
+$function$
+"
+eplusop	gestione_csi_log_audit_ops_prg_asi_fabbisogno		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.gestione_csi_log_audit_ops_prg_asi_fabbisogno()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    tipo_oper TEXT;
+    VAR_ID UUID;
+    Var_utente TEXT;
+    var_idldap_utente TEXT;
+    var_cf_utente TEXT;
+    ldapute TEXT;
+    var_concat_riga TEXT;
+    var_ogg_oper TEXT;
+    var_key_oper TEXT;
+   -- VAR_data_log TIMESTAMP;
+ 
+
+BEGIN
+ --PREPARA LE VARIABILI DA INSERIRE NELLA CSI_LOG_AUDIT
+
+---  Il tipo di operazione del trigger
+IF TG_OP = 'INSERT' 
+THEN 
+   VAR_ID = NEW.id;
+ --  VAR_data_log:=NEW.ts_calcolo_fabbisogno;
+   tipo_oper := concat('INS ', TG_TABLE_NAME);
+   select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_modifica;
+   var_ogg_oper:= concat('CAL=',New.yr_call,' CHK=',New.in_round,' FSL=',New.cd_settore,' ka=',New.cd_ka,' FAB=',New.in_fabbisogno,' NPJ=',New.in_num_progetti,' PXT=',New.in_perc_extra);
+
+ELSIF TG_OP = 'UPDATE' 
+THEN 
+    VAR_ID = NEW.id;
+--	VAR_data_log:=NEW.ts_calcolo_fabbisogno;
+	tipo_oper := concat('UPD ', TG_TABLE_NAME);
+    select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_modifica;
+    var_ogg_oper:= concat('CAL=',New.yr_call,' CHK=',New.in_round,' FSL=',New.cd_settore,' ka=',New.cd_ka,' FAB=',New.in_fabbisogno,' NPJ=',New.in_num_progetti,' PXT=',New.in_perc_extra);
+
+ELSIF TG_OP = 'DELETE' 
+ THEN 
+   tipo_oper := concat('DEL ', TG_TABLE_NAME);
+  -- VAR_data_log:=OLD.ts_calcolo_fabbisogno;
+   var_cf_utente:= 'SYSTEM DB' ;
+   var_idldap_utente :='SYSTEM DB'; 
+   var_id = OLD.id;
+   var_ogg_oper:= concat('CAL=',Old.yr_call,' CHK=',old.in_round,' FSL=',old.cd_settore,' ka=',old.cd_ka,' FAB=',old.in_fabbisogno,' NPJ=',old.in_num_progetti,' PXT=',old.in_perc_extra);
+  
+END IF;
+
+--- l'utente che effettua l'operazione può avere valorizzato uno tra ldpap o cf
+if var_idldap_utente is not null then var_utente :=var_idldap_utente::TEXT;
+ else var_utente:= var_cf_utente ;
+end if;
+
+--- il nome della tabella su cui scatta il trigger
+
+var_key_oper:= concat (TG_TABLE_NAME,'  ', var_id);
+
+---  crea record nella csi:log_audit
+
+ INSERT INTO csi_log_audit (id_app,utente,operazione,ogg_oper,key_oper) VALUES ('myErasmus',Var_utente ,tipo_oper,var_ogg_oper,var_key_oper);
+    RETURN NEW;
+END;
+$function$
+"
+eplusop	gestione_csi_log_audit_ops_prg_asi_valutatori_ext		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.gestione_csi_log_audit_ops_prg_asi_valutatori_ext()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    tipo_oper TEXT;
+    VAR_ID UUID;
+    Var_utente TEXT;
+    var_idldap_utente TEXT;
+    var_cf_utente TEXT;
+    ldapute TEXT;
+    var_concat_riga TEXT;
+    var_ogg_oper TEXT;
+    var_key_oper TEXT;
+  --  VAR_data_log TIMESTAMP;
+ 
+
+BEGIN
+ --PREPARA LE VARIABILI DA INSERIRE NELLA CSI_LOG_AUDIT
+
+---  Il tipo di operazione del trigger
+IF TG_OP = 'INSERT' 
+THEN 
+   VAR_ID = NEW.id;
+ --  VAR_data_log:=NEW.ts_data_modifica;
+   tipo_oper := concat('INS ', TG_TABLE_NAME);
+   select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_aggiornamento;
+
+   var_ogg_oper:= concat('CFV=',New.cd_cf_valutatore,' ESP=',New.fl_esperto,' IFR=',New.im_fascia_retributiva,' NPJ=',New.in_num_max_progetti,' EML=',New.ml_email_am);
+
+ELSIF TG_OP = 'UPDATE' 
+THEN 
+    VAR_ID = NEW.id;
+--	VAR_data_log:=NEW.ts_data_modifica;
+	tipo_oper := concat('UPD ', TG_TABLE_NAME);
+    select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_aggiornamento;
+	var_ogg_oper:= concat('CFV=',New.cd_cf_valutatore,' ESP=',New.fl_esperto,' IFR=',New.im_fascia_retributiva,' NPJ=',New.in_num_max_progetti,' EML=',New.ml_email_am);
+
+
+ELSIF TG_OP = 'DELETE' 
+ THEN 
+   tipo_oper := concat('DEL ', TG_TABLE_NAME);
+ --  VAR_data_log:=OLD.ts_data_modifica;
+   var_cf_utente:= 'SYSTEM DB' ;
+   var_idldap_utente :='SYSTEM DB'; 
+   var_id = OLD.id;
+   var_ogg_oper:= concat('CFV=',Old.cd_cf_valutatore,' ESP=',Old.fl_esperto,' IFR=',Old.im_fascia_retributiva,' NPJ=',Old.in_num_max_progetti,' EML=',Old.ml_email_am);
+
+  
+END IF;
+
+--- l'utente che effettua l'operazione può avere valorizzato uno tra ldpap o cf
+
+if var_idldap_utente is not null then var_utente :=var_idldap_utente::TEXT;
+ else var_utente:= var_cf_utente ;
+end if;
+
+if var_idldap_utente is  null and var_cf_utente is null then var_utente :='SYSTEM DB' ;
+end if;
+
+--- il nome della tabella su cui scatta il trigger
+var_key_oper:= concat (TG_TABLE_NAME,'  ', var_id);
+
+---  crea record nella csi:log_audit
+ INSERT INTO csi_log_audit (id_app,utente,operazione,ogg_oper,key_oper) VALUES ('myErasmus',Var_utente ,tipo_oper,var_ogg_oper,var_key_oper);
+    RETURN NEW;
+END;
+$function$
+"
+eplusop	gestione_csi_log_audit_ops_prg_asi_valutatori_progetti		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.gestione_csi_log_audit_ops_prg_asi_valutatori_progetti()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    tipo_oper TEXT;
+    VAR_ID UUID;
+    Var_utente TEXT;
+    var_idldap_utente TEXT;
+    var_cf_utente TEXT;
+    ldapute TEXT;
+    var_concat_riga TEXT;
+    var_ogg_oper TEXT;
+    var_key_oper TEXT;
+  --  VAR_data_log TIMESTAMP;
+ 
+
+BEGIN
+ --PREPARA LE VARIABILI DA INSERIRE NELLA CSI_LOG_AUDIT
+
+---  Il tipo di operazione del trigger
+IF TG_OP = 'INSERT' 
+THEN 
+   VAR_ID = NEW.id;
+ --  VAR_data_log:=NEW.ts_data_modifica;
+   tipo_oper := concat('INS ', TG_TABLE_NAME);
+   select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_modifica;
+
+   var_ogg_oper:= concat('CAL=',New.id_cfg_call,' PRJ=',New.id_progetto,' CFV=',New.cd_cf_valutatore,' RET=',New.im_retribuzione,' ALT=',New.tp_alternanza_valutatore,' NGG=',New.in_numero_regioni,' ASA=',New.fl_assegnazione_automatica);
+
+ELSIF TG_OP = 'UPDATE' 
+THEN 
+    VAR_ID = NEW.id;
+--	VAR_data_log:=NEW.ts_data_modifica;
+	tipo_oper := concat('UPD ', TG_TABLE_NAME);
+    select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_modifica;
+	var_ogg_oper:= concat('CAL=',New.id_cfg_call,' PRJ=',New.id_progetto,' CFV=',New.cd_cf_valutatore,' RET=',New.im_retribuzione,' ALT=',New.tp_alternanza_valutatore,' NGG=',New.in_numero_regioni,' ASA=',New.fl_assegnazione_automatica);
+
+
+ELSIF TG_OP = 'DELETE' 
+ THEN 
+   tipo_oper := concat('DEL ', TG_TABLE_NAME);
+ --  VAR_data_log:=OLD.ts_data_modifica;
+   var_cf_utente:= 'SYSTEM DB';
+   var_idldap_utente :='SYSTEM DB'; 
+   var_id = OLD.id;
+   var_ogg_oper:= concat('CAL=',Old.id_cfg_call,' PRJ=',Old.id_progetto,' CFV=',Old.cd_cf_valutatore,' RET=',Old.im_retribuzione,' ALT=',Old.tp_alternanza_valutatore,' NGG=',Old.in_numero_regioni,' ASA=',Old.fl_assegnazione_automatica);
+
+  
+END IF;
+
+--- l'utente che effettua l'operazione può avere valorizzato uno tra ldpap o cf
+
+if var_idldap_utente is not null then var_utente :=var_idldap_utente::TEXT;
+ else var_utente:= var_cf_utente ;
+end if;
+
+--- il nome della tabella su cui scatta il trigger
+
+var_key_oper:= concat (TG_TABLE_NAME,'  ', var_id);
+
+---  crea record nella csi:log_audit
+ INSERT INTO csi_log_audit (id_app,utente,operazione,ogg_oper,key_oper) VALUES ('myErasmus',Var_utente ,tipo_oper,var_ogg_oper,var_key_oper);
+    RETURN NEW;
+END;
+$function$
+"
+eplusop	gestione_csi_log_audit_ops_prg_vap_org_financial_capacity		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.gestione_csi_log_audit_ops_prg_vap_org_financial_capacity()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    tipo_oper TEXT;
+    VAR_ID UUID;
+    Var_utente TEXT;
+    var_idldap_utente TEXT;
+    var_cf_utente TEXT;
+    ldapute TEXT;
+    var_concat_riga TEXT;
+    var_ogg_oper TEXT;
+    var_key_oper TEXT;
+  --  VAR_data_log TIMESTAMP;
+ 
+
+BEGIN
+ --PREPARA LE VARIABILI DA INSERIRE NELLA CSI_LOG_AUDIT
+
+---  Il tipo di operazione del trigger
+IF TG_OP = 'INSERT' 
+THEN 
+   VAR_ID = NEW.id;
+   --VAR_data_log:=NEW.ts_data_inserimento;
+   tipo_oper := concat('INS ', TG_TABLE_NAME);
+   select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_inserimento;
+   
+   var_ogg_oper:= concat('OID=',New.OID,' YRR=',New.yr_anno_rif_rendiconto,' TTP=',New.im_sf_tot_patrimonio_netto,' TTA=',New.im_sf_tot_attivo,' RIS=',New.nu_sf_risultato ,' PTG=',New.nu_sf_punteggio ,' LQC=',New.im_liq_crediti, ' LQL=',New.im_liq_liquidita, ' DEC=',New.im_liq_debiti_correnti,' LRI=',New.nu_liq_risultato,' LPT=',New.nu_liq_punteggio, ' FPT=',New.nu_fvs_punteggio, ' FES=',New.db_fvs_esito);
+
+ELSIF TG_OP = 'UPDATE' 
+THEN 
+    VAR_ID = NEW.id;
+    --VAR_data_log:=NEW.ts_data_modifica;
+	 tipo_oper := concat('UPD ', TG_TABLE_NAME);
+    select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_modifica;
+	
+     var_ogg_oper:= concat('OID=',New.OID,' YRR=',New.yr_anno_rif_rendiconto,' TTP=',New.im_sf_tot_patrimonio_netto,' TTA=',New.im_sf_tot_attivo,' RIS=',New.nu_sf_risultato ,' PTG=',New.nu_sf_punteggio ,' LQC=',New.im_liq_crediti, ' LQL=',New.im_liq_liquidita, ' DEC=',New.im_liq_debiti_correnti,' LRI=',New.nu_liq_risultato,' LPT=',New.nu_liq_punteggio, ' FPT=',New.nu_fvs_punteggio, ' FES=',New.db_fvs_esito);
+
+ELSIF TG_OP = 'DELETE' 
+ THEN 
+   tipo_oper := concat('DEL ', TG_TABLE_NAME);
+--   VAR_data_log:=OLD.ts_data_modifica;
+   var_cf_utente:= 'USER DB' ;
+   var_idldap_utente :='USER DB'; 
+   var_id = OLD.id;
+   
+  var_ogg_oper:= concat('OID=',OLD.OID,' YRR=',OLD.yr_anno_rif_rendiconto,' TTP=',OLD.im_sf_tot_patrimonio_netto,' TTA=',OLD.im_sf_tot_attivo,' RIS=',OLD.nu_sf_risultato ,' PTG=',OLD.nu_sf_punteggio ,' LQC=',OLD.im_liq_crediti, ' LQL=',OLD.im_liq_liquidita, ' DEC=',OLD.im_liq_debiti_correnti,' LRI=',OLD.nu_liq_risultato,' LPT=',OLD.nu_liq_punteggio, ' FPT=',OLD.nu_fvs_punteggio, ' FES=',OLD.db_fvs_esito);
+  
+END IF;
+
+--- l'utente che effettua l'operazione può avere valorizzato uno tra ldpap o cf
+
+if var_idldap_utente is not null then var_utente :=var_idldap_utente::TEXT;
+ else var_utente:= var_cf_utente ;
+end if;
+
+--- il nome della tabella su cui scatta il trigger
+
+var_key_oper:= concat (TG_TABLE_NAME,'  ', var_id);
+
+---  crea record nella csi:log_audit
+ INSERT INTO csi_log_audit (id_app,utente,operazione,ogg_oper,key_oper) VALUES ('myErasmus',Var_utente ,tipo_oper,var_ogg_oper,var_key_oper);
+    RETURN NEW;
+END;
+$function$
+"
+eplusop	gestione_csi_log_audit_ops_prg_vap_valutazione_finanziaria		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.gestione_csi_log_audit_ops_prg_vap_valutazione_finanziaria()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    tipo_oper TEXT;
+    VAR_ID UUID;
+    Var_utente TEXT;
+    var_idldap_utente TEXT;
+    var_cf_utente TEXT;
+    ldapute TEXT;
+    var_concat_riga TEXT;
+    var_ogg_oper TEXT;
+    var_key_oper TEXT;
+  --  VAR_data_log TIMESTAMP;
+ 
+
+BEGIN
+ --PREPARA LE VARIABILI DA INSERIRE NELLA CSI_LOG_AUDIT
+
+---  Il tipo di operazione del trigger
+IF TG_OP = 'INSERT' 
+THEN 
+   VAR_ID = NEW.id;
+   --VAR_data_log:=NEW.ts_data_inserimento;
+   tipo_oper := concat('INS ', TG_TABLE_NAME);
+   select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_inserimento;
+   
+   var_ogg_oper:= concat('OFC=',New.id_org_financial_capacity,' PRG=',New.id_progetto);
+
+ELSIF TG_OP = 'UPDATE' 
+THEN 
+    VAR_ID = NEW.id;
+    --VAR_data_log:=NEW.ts_data_modifica;
+	 tipo_oper := concat('UPD ', TG_TABLE_NAME);
+    select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_modifica;
+	
+    var_ogg_oper:= concat('OFC=',New.id_org_financial_capacity,' PRG=',New.id_progetto);
+
+ELSIF TG_OP = 'DELETE' 
+ THEN 
+   tipo_oper := concat('DEL ', TG_TABLE_NAME);
+--   VAR_data_log:=OLD.ts_data_modifica;
+   var_cf_utente:= 'SYSTEM DB' ;
+   var_idldap_utente :='SYSTEM DB'; 
+   var_id = OLD.id;
+   
+ var_ogg_oper:= concat('OFC=',Old.id_org_financial_capacity,' PRG=',old.id_progetto);
+  
+END IF;
+
+--- l'utente che effettua l'operazione può avere valorizzato uno tra ldpap o cf
+
+if var_idldap_utente is not null then var_utente :=var_idldap_utente::TEXT;
+ else var_utente:= var_cf_utente ;
+end if;
+
+--- il nome della tabella su cui scatta il trigger
+
+var_key_oper:= concat (TG_TABLE_NAME,'  ', var_id);
+
+---  crea record nella csi:log_audit
+ INSERT INTO csi_log_audit (id_app,utente,operazione,ogg_oper,key_oper) VALUES ('myErasmus',Var_utente ,tipo_oper,var_ogg_oper,var_key_oper);
+    RETURN NEW;
+END;
+$function$
+"
+eplusop	gestione_csi_log_audit_vap_chk_val		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.gestione_csi_log_audit_vap_chk_val()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    tipo_oper TEXT;
+    VAR_ID UUID;
+    Var_utente TEXT;
+    var_idldap_utente TEXT;
+    var_cf_utente TEXT;
+    ldapute TEXT;
+    var_concat_riga TEXT;
+    var_ogg_oper TEXT;
+    var_key_oper TEXT;
+    VAR_data_log TIMESTAMP;
+ 
+
+BEGIN
+ --PREPARA LE VARIABILI DA INSERIRE NELLA CSI_LOG_AUDIT
+
+---  Il tipo di operazione del trigger
+IF TG_OP = 'INSERT' 
+THEN 
+   VAR_ID = NEW.id;
+   VAR_data_log:=NEW.ts_data_modifica;
+   tipo_oper := concat('INS ', TG_TABLE_NAME);
+   select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_modifica;
+   var_ogg_oper:= concat('PRJ=',New.id_progetto,' CHK=',New.cd_check,' FSL=',New.fl_selected);
+
+ELSIF TG_OP = 'UPDATE' 
+THEN 
+    VAR_ID = NEW.id;
+    VAR_data_log:=NEW.ts_data_modifica;
+	tipo_oper := concat('UPD ', TG_TABLE_NAME);
+    select cd_tax_code, uuid_ldap::TEXT into var_cf_utente, var_idldap_utente from lgn_ist_usr_users where id = NEW.id_utente_modifica;
+    var_ogg_oper:= concat('PRJ=',New.id_progetto,' CHK=',New.cd_check,' FSL=',New.fl_selected);
+
+ELSIF TG_OP = 'DELETE' 
+ THEN 
+   tipo_oper := concat('DEL ', TG_TABLE_NAME);
+   VAR_data_log:=OLD.ts_data_modifica;
+   var_cf_utente:= 'USER DB' ;
+   var_idldap_utente :='USER DB'; 
+   var_id = OLD.id;
+   var_ogg_oper:= concat('PRJ=',OLD.id_progetto,' CHK=',OLD.cd_check,' FSL=',OLD.fl_selected);
+  
+END IF;
+
+--- l'utente che effettua l'operazione può avere valorizzato uno tra ldpap o cf
+if var_idldap_utente is not null then var_utente :=var_idldap_utente::TEXT;
+ else var_utente:= var_cf_utente ;
+end if;
+
+--- il nome della tabella su cui scatta il trigger
+
+var_key_oper:= concat (TG_TABLE_NAME,'  ', var_id);
+
+---  crea record nella csi:log_audit
+ INSERT INTO csi_log_audit (data_ora,id_app,utente,operazione,ogg_oper,key_oper) VALUES (VAR_data_log,'myErasmus',Var_utente ,tipo_oper,var_ogg_oper,var_key_oper);
+    RETURN NEW;
+END;
+$function$
+"
+eplusop	rollback_onboarding	p_id_eu_individual bigint	json	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.rollback_onboarding(p_id_eu_individual bigint)
+ RETURNS json
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    v_stg_individuo_id UUID;
+    v_onboarding_id UUID;
+    v_user_id UUID;
+    v_tax_code VARCHAR(20);
+    v_result JSON;
+    v_deleted_tokens INTEGER;
+    v_deleted_otps INTEGER;
+    v_deleted_pwds INTEGER;
+    v_deleted_user_roles_org INTEGER;
+    v_deleted_visibilita INTEGER;
+    v_deleted_onboardings INTEGER;
+    v_updated_individui INTEGER;
+BEGIN
+    RAISE NOTICE '=== INIZIO ROLLBACK ONBOARDING ===';
+    RAISE NOTICE 'id_eu_individual: %', p_id_eu_individual;
+    
+    -- Recupera l'ID dello stg_individuo dall'id_eu_individual
+    SELECT id INTO v_stg_individuo_id
+    FROM eplusop.stg_individui
+    WHERE id_eu_individual = p_id_eu_individual;
+    
+    RAISE NOTICE 'v_stg_individuo_id: %', v_stg_individuo_id;
+    
+    IF v_stg_individuo_id IS NULL THEN
+        RAISE EXCEPTION 'Nessun stg_individuo trovato per id_eu_individual: %', p_id_eu_individual;
+    END IF;
+    
+    -- Recupera l'ID dell'onboarding e il tax code
+    SELECT id, ch_tax_code INTO v_onboarding_id, v_tax_code
+    FROM eplusop.lgn_ist_usr_onboardings
+    WHERE id_stg_individuo = v_stg_individuo_id;
+    
+    RAISE NOTICE 'v_onboarding_id: %', v_onboarding_id;
+    RAISE NOTICE 'v_tax_code: %', v_tax_code;
+    
+    -- VALIDAZIONE: Verifica se esiste un onboarding prima di procedere
+    IF v_onboarding_id IS NULL THEN
+        RAISE EXCEPTION 'Nessun onboarding trovato per stg_individuo_id: %', v_stg_individuo_id;
+    END IF;
+    
+    -- Recupera l'ID dell'utente usando il tax code (come nel codice Java)
+    IF v_tax_code IS NOT NULL THEN
+        SELECT id INTO v_user_id
+        FROM eplusop.lgn_ist_usr_users
+        WHERE cd_tax_code = v_tax_code
+        LIMIT 1;
+        
+        RAISE NOTICE 'v_user_id: %', v_user_id;
+    ELSE
+        RAISE NOTICE 'Nessun tax code trovato nell onboarding, skip recupero user';
+    END IF;
+    
+    -- 1. DELETE lgn_ist_usr_tokens
+    RAISE NOTICE 'Cancellazione tokens per onboarding_id: %', v_onboarding_id;
+    DELETE FROM eplusop.lgn_ist_usr_tokens
+    WHERE id_onboarding = v_onboarding_id;
+    
+    GET DIAGNOSTICS v_deleted_tokens = ROW_COUNT;
+    RAISE NOTICE 'Tokens cancellati: %', v_deleted_tokens;
+    
+    -- 2. DELETE lgn_ist_usr_otps
+    RAISE NOTICE 'Cancellazione OTPs per onboarding_id: %', v_onboarding_id;
+    DELETE FROM eplusop.lgn_ist_usr_otps
+    WHERE id_onboarding = v_onboarding_id;
+    
+    GET DIAGNOSTICS v_deleted_otps = ROW_COUNT;
+    RAISE NOTICE 'OTPs cancellati: %', v_deleted_otps;
+    
+    -- 3. DELETE lgn_ist_usr_pwds (password)
+    RAISE NOTICE 'Cancellazione password per onboarding_id: %', v_onboarding_id;
+    DELETE FROM eplusop.lgn_ist_usr_pwds
+    WHERE id_onboarding = v_onboarding_id;
+    
+    GET DIAGNOSTICS v_deleted_pwds = ROW_COUNT;
+    RAISE NOTICE 'Password cancellate: %', v_deleted_pwds;
+    
+    -- 4. DELETE rol_mtd_usr_users_roles_orgs (ruoli utente per organizzazione)
+    IF v_user_id IS NOT NULL THEN
+        RAISE NOTICE 'Cancellazione ruoli utente per user_id: %', v_user_id;
+        DELETE FROM eplusop.rol_mtd_usr_users_roles_orgs
+        WHERE id_user = v_user_id;
+        
+        GET DIAGNOSTICS v_deleted_user_roles_org = ROW_COUNT;
+        RAISE NOTICE 'Ruoli utente cancellati: %', v_deleted_user_roles_org;
+    ELSE
+        RAISE NOTICE 'Nessun user_id trovato, skip cancellazione ruoli';
+    END IF;
+    
+    -- 5. DELETE ops_lgn_visibilita_utenti_progetti
+    -- Cancelliamo le visibilità progetti per l'utente associato all'onboarding
+    IF v_user_id IS NOT NULL THEN
+        RAISE NOTICE 'Cancellazione visibilità progetti per user_id: %', v_user_id;
+        DELETE FROM eplusop.ops_lgn_visibilita_utenti_progetti
+        WHERE id_utente = v_user_id
+        AND tp_da_onboarding = 'Y'; -- Cancelliamo solo le visibilità create dall'onboarding
+        
+        GET DIAGNOSTICS v_deleted_visibilita = ROW_COUNT;
+        RAISE NOTICE 'Visibilità progetti cancellate: %', v_deleted_visibilita;
+    ELSE
+        RAISE NOTICE 'Nessun user_id trovato, skip cancellazione visibilità progetti';
+    END IF;
+    
+    -- 6. DELETE lgn_ist_usr_onboardings
+    RAISE NOTICE 'Cancellazione onboardings per stg_individuo_id: %', v_stg_individuo_id;
+    DELETE FROM eplusop.lgn_ist_usr_onboardings
+    WHERE id_stg_individuo = v_stg_individuo_id;
+    
+    GET DIAGNOSTICS v_deleted_onboardings = ROW_COUNT;
+    RAISE NOTICE 'Onboardings cancellati: %', v_deleted_onboardings;
+    
+    -- 7. UPDATE stg_individui - Reset colonne di stato
+    RAISE NOTICE 'Reset stato individuo per stg_individuo_id: %', v_stg_individuo_id;
+    UPDATE eplusop.stg_individui
+    SET 
+        fl_mail_inviata = false,
+        ts_data_invio_mail = NULL,
+        dl_status_queue = NULL,
+        dl_queue_errore = NULL
+    WHERE id = v_stg_individuo_id;
+    
+    GET DIAGNOSTICS v_updated_individui = ROW_COUNT;
+    RAISE NOTICE 'Individui aggiornati: %', v_updated_individui;
+    
+    -- Costruisci il risultato JSON
+    v_result := json_build_object(
+        'success', true,
+        'id_eu_individual', p_id_eu_individual,
+        'id_stg_individuo', v_stg_individuo_id,
+        'deleted_tokens', v_deleted_tokens,
+        'deleted_otps', v_deleted_otps,
+        'deleted_pwds', v_deleted_pwds,
+        'deleted_user_roles_org', v_deleted_user_roles_org,
+        'deleted_visibilita_progetti', v_deleted_visibilita,
+        'deleted_onboardings', v_deleted_onboardings,
+        'updated_individui', v_updated_individui
+    );
+    
+    RAISE NOTICE '=== ROLLBACK ONBOARDING COMPLETATO CON SUCCESSO ===';
+    RETURN v_result;
+    
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE NOTICE '=== ERRORE ROLLBACK ONBOARDING ===';
+        RAISE NOTICE 'Errore: %', SQLERRM;
+        RETURN json_build_object(
+            'success', false,
+            'error', SQLERRM,
+            'id_eu_individual', p_id_eu_individual
+        );
+END;
+$function$
+"
+eplusop	set_progetto_assegnato_lgn_ist_usr_onboardings		trigger	FUNCTION	"CREATE OR REPLACE FUNCTION eplusop.set_progetto_assegnato_lgn_ist_usr_onboardings()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+var_project_code TEXT;
+
+
+BEGIN
+
+if new.tp_verified ='DNE' then
+select project_code::TEXT into var_project_code from stg_individui where id = NEW.id_stg_individuo;
+update stg_individui set fl_progetto_accreditato = 'OK' where project_code = var_project_code and fl_progetto_accreditato IS NULL ;
+end if;
+RETURN NEW;
+END;
+$function$
+" ------ eplusop	lgn_ist_usr_onboardings	trg_set_progetto_assegnato_lgn_ist_usr_onboardings	CREATE TRIGGER trg_set_progetto_assegnato_lgn_ist_usr_onboardings AFTER UPDATE ON eplusop.lgn_ist_usr_onboardings FOR EACH ROW EXECUTE FUNCTION set_progetto_assegnato_lgn_ist_usr_onboardings()	O
+eplusop	ops_chk_ist	trg_ops_chk_ist_stato_audit	CREATE TRIGGER trg_ops_chk_ist_stato_audit AFTER INSERT OR UPDATE ON eplusop.ops_chk_ist FOR EACH ROW EXECUTE FUNCTION fn_ops_chk_ist_stato_audit()	O
+eplusop	ops_pic_registro_richieste	trg_log_audit_aft_del_ops_pic_registro_richieste	CREATE TRIGGER trg_log_audit_aft_del_ops_pic_registro_richieste AFTER DELETE ON eplusop.ops_pic_registro_richieste FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_pic_registro_richieste()	O
+eplusop	ops_pic_registro_richieste	trg_log_audit_aft_ins_ops_pic_registro_richieste	CREATE TRIGGER trg_log_audit_aft_ins_ops_pic_registro_richieste AFTER INSERT ON eplusop.ops_pic_registro_richieste FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_pic_registro_richieste()	O
+eplusop	ops_pic_registro_richieste	trg_log_audit_aft_upd_ops_pic_registro_richieste	CREATE TRIGGER trg_log_audit_aft_upd_ops_pic_registro_richieste AFTER UPDATE ON eplusop.ops_pic_registro_richieste FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_pic_registro_richieste()	O
+eplusop	ops_prg_asi_fabbisogno	trg_log_audit_aft_del_ops_prg_asi_fabbisogno	CREATE TRIGGER trg_log_audit_aft_del_ops_prg_asi_fabbisogno AFTER DELETE ON eplusop.ops_prg_asi_fabbisogno FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_asi_fabbisogno()	O
+eplusop	ops_prg_asi_fabbisogno	trg_log_audit_aft_ins_ops_prg_asi_fabbisogno	CREATE TRIGGER trg_log_audit_aft_ins_ops_prg_asi_fabbisogno AFTER INSERT ON eplusop.ops_prg_asi_fabbisogno FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_asi_fabbisogno()	O
+eplusop	ops_prg_asi_fabbisogno	trg_log_audit_aft_upd_ops_prg_asi_fabbisogno	CREATE TRIGGER trg_log_audit_aft_upd_ops_prg_asi_fabbisogno AFTER UPDATE ON eplusop.ops_prg_asi_fabbisogno FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_asi_fabbisogno()	O
+eplusop	ops_prg_asi_valutatori_ext	trg_log_audit_aft_del_ops_prg_asi_valutatori_ext	CREATE TRIGGER trg_log_audit_aft_del_ops_prg_asi_valutatori_ext AFTER DELETE ON eplusop.ops_prg_asi_valutatori_ext FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_asi_valutatori_ext()	O
+eplusop	ops_prg_asi_valutatori_ext	trg_log_audit_aft_ins_ops_prg_asi_valutatori_ext	CREATE TRIGGER trg_log_audit_aft_ins_ops_prg_asi_valutatori_ext AFTER INSERT ON eplusop.ops_prg_asi_valutatori_ext FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_asi_valutatori_ext()	O
+eplusop	ops_prg_asi_valutatori_ext	trg_log_audit_aft_upd_ops_prg_asi_valutatori_ext	CREATE TRIGGER trg_log_audit_aft_upd_ops_prg_asi_valutatori_ext AFTER UPDATE ON eplusop.ops_prg_asi_valutatori_ext FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_asi_valutatori_ext()	O
+eplusop	ops_prg_asi_valutatori_progetti	trg_log_audit_aft_del_ops_prg_asi_valutatori_progetti	CREATE TRIGGER trg_log_audit_aft_del_ops_prg_asi_valutatori_progetti AFTER DELETE ON eplusop.ops_prg_asi_valutatori_progetti FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_asi_valutatori_progetti()	O
+eplusop	ops_prg_asi_valutatori_progetti	trg_log_audit_aft_ins_ops_prg_asi_valutatori_progetti	CREATE TRIGGER trg_log_audit_aft_ins_ops_prg_asi_valutatori_progetti AFTER INSERT ON eplusop.ops_prg_asi_valutatori_progetti FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_asi_valutatori_progetti()	O
+eplusop	ops_prg_asi_valutatori_progetti	trg_log_audit_aft_upd_ops_prg_asi_valutatori_progetti	CREATE TRIGGER trg_log_audit_aft_upd_ops_prg_asi_valutatori_progetti AFTER UPDATE ON eplusop.ops_prg_asi_valutatori_progetti FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_asi_valutatori_progetti()	O
+eplusop	ops_prg_stato_corrente_progetto	trg_log_audit_aft_del_ops_prg_stato_corrente_progetto	CREATE TRIGGER trg_log_audit_aft_del_ops_prg_stato_corrente_progetto AFTER DELETE ON eplusop.ops_prg_stato_corrente_progetto FOR EACH ROW EXECUTE FUNCTION fun_gestione_csi_log_audit_ops_prg_stato_corrente_progetto()	O
+eplusop	ops_prg_stato_corrente_progetto	trg_log_audit_aft_ins_ops_prg_stato_corrente_progetto	CREATE TRIGGER trg_log_audit_aft_ins_ops_prg_stato_corrente_progetto AFTER INSERT ON eplusop.ops_prg_stato_corrente_progetto FOR EACH ROW EXECUTE FUNCTION fun_gestione_csi_log_audit_ops_prg_stato_corrente_progetto()	O
+eplusop	ops_prg_stato_corrente_progetto	trg_log_audit_aft_upd_ops_prg_stato_corrente_progetto	CREATE TRIGGER trg_log_audit_aft_upd_ops_prg_stato_corrente_progetto AFTER UPDATE ON eplusop.ops_prg_stato_corrente_progetto FOR EACH ROW EXECUTE FUNCTION fun_gestione_csi_log_audit_ops_prg_stato_corrente_progetto()	O
+eplusop	ops_prg_stato_corrente_progetto	trg_prg_storico_stati_progetti_aft_ins_stato_corrente_progetto	CREATE TRIGGER trg_prg_storico_stati_progetti_aft_ins_stato_corrente_progetto AFTER INSERT ON eplusop.ops_prg_stato_corrente_progetto FOR EACH ROW EXECUTE FUNCTION fun_gestione_ops_prg_storico_stato_progetto()	O
+eplusop	ops_prg_stato_corrente_progetto	trg_prg_storico_stati_progetti_aft_upd_stato_corrente_progetto	CREATE TRIGGER trg_prg_storico_stati_progetti_aft_upd_stato_corrente_progetto AFTER UPDATE ON eplusop.ops_prg_stato_corrente_progetto FOR EACH ROW EXECUTE FUNCTION fun_gestione_ops_prg_storico_stato_progetto()	O
+eplusop	ops_prg_vap_check_valutazioni	trg_log_audit_aft_del_prg_vap_chk_valutazioni	CREATE TRIGGER trg_log_audit_aft_del_prg_vap_chk_valutazioni AFTER DELETE ON eplusop.ops_prg_vap_check_valutazioni FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_vap_chk_val()	O
+eplusop	ops_prg_vap_check_valutazioni	trg_log_audit_aft_ins_prg_vap_chk_valutazioni	CREATE TRIGGER trg_log_audit_aft_ins_prg_vap_chk_valutazioni AFTER INSERT ON eplusop.ops_prg_vap_check_valutazioni FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_vap_chk_val()	O
+eplusop	ops_prg_vap_check_valutazioni	trg_log_audit_aft_upd_prg_vap_chk_valutazioni	CREATE TRIGGER trg_log_audit_aft_upd_prg_vap_chk_valutazioni AFTER UPDATE ON eplusop.ops_prg_vap_check_valutazioni FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_vap_chk_val()	O
+eplusop	ops_prg_vap_org_financial_capacity	trg_log_audit_aft_del_ops_prg_vap_org_financial_capacity	CREATE TRIGGER trg_log_audit_aft_del_ops_prg_vap_org_financial_capacity AFTER DELETE ON eplusop.ops_prg_vap_org_financial_capacity FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_vap_org_financial_capacity()	O
+eplusop	ops_prg_vap_org_financial_capacity	trg_log_audit_aft_ins_ops_prg_vap_org_financial_capacity	CREATE TRIGGER trg_log_audit_aft_ins_ops_prg_vap_org_financial_capacity AFTER INSERT ON eplusop.ops_prg_vap_org_financial_capacity FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_vap_org_financial_capacity()	O
+eplusop	ops_prg_vap_org_financial_capacity	trg_log_audit_aft_upd_ops_prg_vap_org_financial_capacity	CREATE TRIGGER trg_log_audit_aft_upd_ops_prg_vap_org_financial_capacity AFTER UPDATE ON eplusop.ops_prg_vap_org_financial_capacity FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_vap_org_financial_capacity()	O
+eplusop	ops_prg_vap_valutazione_finanziaria	trg_log_audit_aft_del_ops_prg_vap_valutazione_finanziaria	CREATE TRIGGER trg_log_audit_aft_del_ops_prg_vap_valutazione_finanziaria AFTER DELETE ON eplusop.ops_prg_vap_valutazione_finanziaria FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_vap_valutazione_finanziaria()	O
+eplusop	ops_prg_vap_valutazione_finanziaria	trg_log_audit_aft_ins_ops_prg_vap_valutazione_finanziaria	CREATE TRIGGER trg_log_audit_aft_ins_ops_prg_vap_valutazione_finanziaria AFTER INSERT ON eplusop.ops_prg_vap_valutazione_finanziaria FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_vap_valutazione_finanziaria()	O
+eplusop	ops_prg_vap_valutazione_finanziaria	trg_log_audit_aft_upd_ops_prg_vap_valutazione_finanziaria	CREATE TRIGGER trg_log_audit_aft_upd_ops_prg_vap_valutazione_finanziaria AFTER UPDATE ON eplusop.ops_prg_vap_valutazione_finanziaria FOR EACH ROW EXECUTE FUNCTION gestione_csi_log_audit_ops_prg_vap_valutazione_finanziaria()	O -------------- eplusop	csi_log_audit_id_seq	integer	1	1	2147483647	1	false	1
+eplusop	csi_log_audit_id_seq1	bigint	1	1	2147483647	1	false	1
+eplusop	csi_log_audit_seq	bigint	1	1	9223372036854775807	1	false	1
+eplusop	mail_audit_log_id_seq	bigint	1	1	9223372036854775807	1	false	1
+eplusop	mail_log_id_seq	bigint	1	1	9223372036854775807	1	false	1
+eplusop	s_ops_rtt_ape_storico_stati	bigint	1	1	9223372036854775807	1	false	1
+eplusop	s_ops_rtt_ppe_eventi	bigint	1	1	9223372036854775807	1	false	1
+eplusop	s_ops_rtt_ppe_spese	bigint	1	1	9223372036854775807	1	false	1
+eplusop	s_ops_rtt_ppe_storico_stati	bigint	1	1	9223372036854775807	1	false	1 ----- 070af1ef-c41f-4b82-9121-f7296ea9877c	xm_template=bf356535a83a193f996c705144d8d946
+08a839dd-2d40-4245-bae9-bec2a5e324f6	xm_template=d4f5b89ff7204dc84649704ea58b3d74
+0d59514b-01a9-9f24-066c-3bdb55d63ddf	xm_template=aed3821d3e77e12ac59276fa5e76e10c
+0efdc42e-ac8f-480e-b3db-acaec3c56dbd	xm_template=bc86432ea5617515bec95651fb5b75d1
+133a4343-91f0-4a3d-ac8f-4dd07360e12b	xm_template=c5afe93b175eb0f5157f025a31a75011
+14602d41-1625-98af-0cc9-87767f349328	xm_template=dc1607a6c80cfcbded3c8d22c38fa0cf
+170a4972-283a-4220-b48d-84f9404fbdd9	xm_template=ff5377b20ef911164cda8e6be061f0a2
+1c5980b4-0a46-42ee-8713-07c24e020e6c	xm_template=d41d8cd98f00b204e9800998ecf8427e
+23621497-fd9d-4436-ac90-029b9a20c9d1	xm_template=40022f9478da17dcd7bac1ddf97029b8
+24fc78ed-e14e-449e-9d95-20d612ec789a	xm_template=7dfb119a355bfbc7eff7b89131866d31
+25fd5f9d-6c96-4a06-a3cf-1358c628c5e9	xm_template=98da13b1f7a71e2172c30e69f12c15f2
+267c13ee-3064-4135-bd32-9a125ba0043f	xm_template=98586154baa1fd5c05dcd5858fc256c7
+37804320-78ab-462c-b364-95c1104a46b9	xm_template=eebbd12ed8b07b4f594ad184ccc2ea17
+3998a2fd-3835-23fc-60aa-0a7e14dd0a9e	xm_template=c7bcc6b7753d89082846ce1e8307fee3
+3a719716-9874-4bf3-9987-4fba93a79e13	xm_template=e7f2323d0657a378419122fbb6758cff
+3c2a8ae2-03c5-8463-c651-2f8e11bd8ef4	xm_template=de85ddf128840d8f8e92fbef6de5d505
+45bca277-7b81-48c6-88e0-7602b9658c31	xm_template=429236bcf85f66fd1cb192fa441eacca
+45df5bfa-313f-6abf-e9b9-7d41ea6f0e11	xm_template=d03fe26852116a0dc82942c3d865d208
+4aca04f8-972b-4197-91fd-7e25de425bcb	xm_template=29da6db533d30109e57a134b8207d9c0
+4bcb45aa-8a8a-42fa-840f-3a3510c9e699	xm_template=dd38cdfffe4e85add829e1a4a740f619
+4d2e2c3a-79a7-44ea-8f94-7fb31e08dd15	xm_template=dfb700c305a2affd4240d5afe0a0976d
+4de12758-35eb-491e-9bb0-dafe2377534c	xm_template=594fc2920c573c2e12e7d0452c51e626
+4fa08b59-70b9-855c-b5b1-1936d0e4c49f	xm_template=b665d0fe5a28d38d6573e4dcb564564d
+542e69fb-6686-f9f1-9965-622fc7c3c0bc	xm_template=76165f557164d1fb634d78bfcc3d903f
+57d61bf3-665a-488d-b8e1-acf8772da298	xm_template=6beabc5534b0d1c748a5225d4f043b82
+5a4eb2d4-f291-a6c6-fc1b-66b606ecd544	xm_template=ca1661654e861752a6856baa6f52e452
+6230bb2b-f4a7-4ecf-8256-34ab8273e398	xm_template=3efc1d0e983e91f6ad0596492c010b1c
+6401969d-7837-64b8-e6df-b4c4d716a6ab	xm_template=5e3d7cce012d0d44b2a8269a772f91fd
+661f4f4c-c972-4b94-9020-955126722025	xm_template=f79ce263aa80d5e469a90bbadd31bad4
+66c389d9-0c77-4f60-901b-357dae770b02	xm_template=ad9ae11105b062921e327424994737c1
+6b8b5aa1-f913-155e-9b02-29ea0069d838	xm_template=81c57280d561573a7cd2869e6e7104cf
+6edb2a8b-3f64-3a23-e374-f846950e993f	xm_template=295baa06fff47dcc2572c86c4e9bb985
+74cceaaa-8911-45bc-b44c-cf5fec3291f7	xm_template=535cfe15057e635dce12876da6f013d4
+773ce17e-02b6-47eb-9745-6185cceed30d	xm_template=35d2cf6fc627cf1283a15fe233313702
+814d68c8-cd18-9a5a-9488-2e83d8b66a1e	xm_template=d9be3bcf9cae52300cab5a1062a597a5
+90c1b25f-8736-4375-b95a-14a26008aa5a	xm_template=7e9b8fd24d21ce7ad3c0588b6a1dccb3
+989e75ea-f88e-4e31-995f-049971dbe046	xm_template=729d3aa8e811d5f8d9caa4c76b10b332
+a57d660f-cc49-4ff1-9b94-cb49f26771a6	xm_template=2512d90aa25ec0e976e87544c86e3e4f
+aa7d41ae-4f21-4424-a805-2595cdb7c5d2	xm_template=a9329a3b5bc51a191ee872c896676027
+ac1c9bb9-40f0-7c75-1fbb-dba326849af8	xm_template=11b81ffa44fcb55aed25f972cc45586b
+ac6ca178-702c-80a6-140d-fade5e362cdc	xm_template=583eda5be694c22078168fe7c449f878
+b9d93d08-3289-4c65-9a4e-6b6218fb661d	xm_template=1aeea8e98c179a7d1028cc6461fe1b39
+bb405f8e-cffa-4c2c-bcad-909394e2eda0	xm_template=239811643770a813ec77f7bededb8a08
+bb955592-65bc-4157-a174-cc383d60b8c9	xm_template=e5a4f3a6f4ee45c5c42eed355639f69d
+bc15d694-30d3-4042-2158-94d010d4bd84	xm_template=f21125e4779595efa8a73ba72bb51d0a
+bfda0a11-05c1-4501-8ae2-3f9ef46b199d	xm_template=8e88c943a1a19f35e4a50ef7a919d391
+c06dc221-facd-42a4-856e-df2a41cadfd0	xm_template=40218da9aa1ab4289b6a9b1b67cac046
+c7d960e7-ae3b-431a-9e2d-ea72ef3ce3f8	xm_template=9bd1fc59a7f3caa903155387f1324700
+c93735ef-018c-6f8c-2a60-99e7a89965ff	xm_template=a39d8deb59af0ae52478c715e40b9014
+cb3aea0f-1316-49ac-a966-aee4222e6987	xm_template=e55bfbb938d65c28f763d212fd2257e0
+cdb7a6a1-4568-4624-8a59-b70547e62901	xm_template=17c16f5649662fd9e62044d33698970b
+cf3b33a6-390d-4b61-95ae-7af64098accc	xm_template=516091c0f18f71d08cdb336630e9feb6
+d988b5b0-29e9-401a-8dba-3a18c5c594a1	xm_template=300dd02a935415dd8d81a517f7a56471
+dbc34b7a-afee-1d6d-09c8-70a11d095ec8	xm_template=e13d1584a5b4985b0e61cff094c4513a
+dda9c581-c681-4c04-a5c6-8eb9c2c49b03	xm_template=768fef8a9359b1da0750b235482539e5
+e4914abc-0beb-e386-5d74-adfa1ab1f149	xm_template=976a5075e7cad229b35a773cb4d186d5
+ec19f2bd-c04d-4140-9f36-8bbf19d97941	xm_template=2e21dee9a44a0bbfeeec552c9c806116
+ecef8a70-cc22-4827-8fb7-20576f5865f3	xm_template=174d3f72fa618adac4dc56561a781bf6
+f0002971-ad4b-4027-a587-e7c6d1a76f43	xm_template=02af64857e15ce5427bb5614e6efe173
+f428f17d-2cc6-4a53-ac49-423220acb341	xm_template=ab1eb72a81b66de83c8382728cdaab50
+fe92a1d2-4a21-4e2e-bcce-c057143b8418	xm_template=d2173018da6b3bd45dab4fa9c60200ea
+ff4475ac-0b7d-4775-a6b9-045eb3bd26de	xm_template=2797960b9e2332f6b35cad06935dd903  --------- 179cfb52-d961-1178-bd19-445000a28761	ht_template=e5104e4390d9ea805ed50e376f63ab19
+e75983ff-20f5-cfb8-2dab-95429ad0fbb8	ht_template=b473c1de9cd472af2c60a13b60a6a028
+1e610a95-0c9a-3b5c-82e7-aadd0d7577c1	ht_template=d5beacdefdaab47dbf88970481a5321f
+c534219d-6b9a-4f3b-b64f-7f5b2f20d338	ht_template=4d7047c32fce9ee31ce154fa32e5e8f3
+38d2846e-06c9-4769-b673-82ed6589f173	ht_template=df78c7e39ce990e39338c36c997d48a8
+602b8721-3fb8-4283-92e4-071d3e662f88	ht_template=e7b32ae650b1a2c61eaf3c2115d93b4d
+a484acc6-758e-44bf-9659-700cb79f487a	ht_template=05988ea26ba87c19f007587a956f552c
+e61d6e90-fc02-4a07-bfb1-a5192cf14025	ht_template=456ef4ff17c9aa72360e55cfa8c3747d
+7e96acd0-5921-4d99-bd6d-2c04c3ccfc1c	ht_template=be6b80fe807e3311693a6d37fa8c5224
+93a5471d-5e2f-4a6d-8977-b2d519867b57	ht_template=be6b80fe807e3311693a6d37fa8c5224
+af94da2c-cc7c-43c3-b86d-0c6c4eeb92d3	ht_template=17c3126dcdbcf93373ccb50ab7a9c9ff
+d7a39fcc-9788-4fcb-8cc5-412f7e97855c	ht_template=9c763f4344053ee6c42ac914ee8d192a
+f4d53237-d832-4fd7-89bb-e8c3dd55140e	ht_template=e9ce41a9fc1b790187bcb3cc9aa601d7
+d77de870-eb3b-4783-83bc-2e11770a9ad6	ht_template=d415a398b34f64d5484733f79279f867
+b6dd2741-15e4-47c8-861b-72c6ceafd8be	ht_template=57ac57ffa5ee6885928c8a207bad0e96
+f57ecafb-fcfa-4f69-9a55-4c491e634876	ht_template=cb7a6ba0ca20eb8a45a7039f841b1441
+6abaf2a4-c58e-46dd-9686-8491e496092d	ht_template=862f694bc865b7f797963daf3f446240
+c9d20861-0853-4adf-9d9e-89190862ea16	ht_template=256f1da71e335607b5ce34b2f8a4746c
+2a91abc7-cce8-4eb4-ac7c-2c88470f7dc6	ht_template=df86f76afcb6771a2a2fccc4bcf8e5ed
+fea6e20a-d108-4f4c-bea5-99ffc225c6fd	ht_template=34c8b6137ca1c205d642581656cd6c5f
+d7648b41-2e45-e112-3fbb-8d26d74ac650	ht_template=cb9a87a14a7a405c7b2778566a247ef3
+03ff66ee-c4a6-4649-a771-fed722f11d47	ht_template=be6b80fe807e3311693a6d37fa8c5224
+a80cf47e-005a-41a5-a3d3-719cff6ccec2	ht_template=be6b80fe807e3311693a6d37fa8c5224
+9a358c39-a908-42bd-8fb1-e9cc256cbeff	ht_template=be6b80fe807e3311693a6d37fa8c5224
+6a4ec5be-45d0-4c45-886b-3bc50f1d3ad9	ht_template=f9514ed3507514c417050ecb65701ade
+e11aa6af-a637-4845-aa25-49d070dfce37	ht_template=55bccb595b5045ca739a09884eaa7cdd
+ede31fcc-bb03-4170-a28c-646d44365d0e	ht_template=ca77155c2b7f9e8dc63180838053ccd8
+ce2def3b-5770-4035-9a6e-e93ad1c054d0	ht_template=e525876add1e58a79f766e4a92286b97
+a151c244-b665-4017-887e-dfe0c656552f	ht_template=308c71675ea0cac1d43afb65df1bcf02
+e5ef8d60-d194-40e9-aad1-d7e05d359969	ht_template=4fe3ce827e57e60faeed337f692816b5
+782dcb4b-f186-6ac7-3c2a-027b0278667e	ht_template=c521dca618ee33dc0a5031a958ed847b
+1128e7e9-1a66-4741-a0c4-b6ac7c1fe670	ht_template=8cc97cd3c5d81fc85c869ce3bd719ade
+9230573f-a8b7-40f0-9a79-7914242bb5c3	ht_template=ccdbd7700594ea4489b5547757b6da72
+e8682547-a71a-4509-8de4-25f600719138	ht_template=3486c351a1441659565b2cca24cfa52e
+c8863ef1-80fc-4f68-aca0-1342035b7398	ht_template=2a53f00c2f2a449213eb5c5b5165ee2e
+9eb22ba2-f6c0-4b56-ba23-37c72187624a	ht_template=a718aff4f7da4f6a14b2890619ba697d
+79d214aa-4696-469a-b30f-73e93c79eccb	ht_template=a6723957f4ad47dcfaa8d99056acabe9
+bf758287-0df0-4b2f-ad72-8e458ebd950b	ht_template=45543a374a338065ac6915ed9a18c172
+4acc8bc3-b468-4ffd-ac0e-462392dd1f66	ht_template=cd95fa7b4c7d95525512073db9fd600a
+341753ba-8cca-48c0-bb4e-b92292f1eb8b	ht_template=8c769e17d2578760cb26587e747b3566
+2475cd51-6c16-4b71-acf2-7c52ca9fb4ef	ht_template=8fb8be71068e9a8db3ed100051cc02a9
+d0d5698f-1306-445b-8314-14ee3ac67748	ht_template=fa487b8b8ddb955203678f3ca05dcc99
+18bb0713-ca2c-42d6-bacd-0841b513779e	ht_template=3331bbbaeffc1a3109c56e53a8a0c3a3
+d9d364c2-23c2-4a08-bab8-6ace2748b445	ht_template=f776ee7d89a191c6bc63ebedb837a4e1
+4e437351-7291-41cb-a881-0e10a009d81e	ht_template=29db93fbab2e47902fe09ee0ba67441e
+f439f062-997e-f36c-c328-ef774374b01c	ht_template=8089ccc104fefb824c5c0166239d6008
+b57ecee1-75bb-4886-80bb-946711af4739	ht_template=25d2304279360601f7d831598dc3b20e
+f909c838-9cee-46b5-aa23-10c2e95d58e1	ht_template=ae42896971bc0e930880908789956516
+0274600c-6c88-4966-b762-f14067448376	ht_template=3331bbbaeffc1a3109c56e53a8a0c3a3
+f4360f15-ed2e-4fc6-bebc-86505f894566	ht_template=3331bbbaeffc1a3109c56e53a8a0c3a3 ---- SELECT
+    to_jsonb(t) AS route_configuration
+FROM eplusop.rol_mtd_pfl_routes t
+ORDER BY t.id; 
