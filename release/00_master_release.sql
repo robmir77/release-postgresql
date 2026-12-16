@@ -18,6 +18,7 @@
 \ir 01_ddl/03_incrementali_emendamenti.sql
 \ir 01_ddl/02_report.sql
 \ir 03_emendamenti/01_rotte_backend.sql
+\ir 02_configurazioni_condivise/01_checklist_report.sql
 \ir 03_emendamenti/02_configurazioni_emendamenti.sql
 \ir 99_verifiche/02_postflight.sql
 
