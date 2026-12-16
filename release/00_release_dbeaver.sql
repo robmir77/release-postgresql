@@ -3447,10 +3447,7 @@ VALUES('1a382cf9-1477-44cd-9f5a-f2f320aae435'::uuid, 'EME_DECRETO', 'EME - Decre
     ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
 
 -- Tipologie Emendamenti: precedono i gruppi che le referenziano.
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, 'EME_UNILATERALE', 'EME - Emendamento Unilaterale', 'Emendamento unilaterale', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL)
-ON CONFLICT DO NOTHING;
+
 
 INSERT INTO eplusop.ops_chk_mtd_tipo
 (id, cd_tipo, dl_descrizione, tp_tipo, fl_richiede_allegati_destinatario, fl_richiede_protocollo, fl_minor_change, fl_richiede_emendamento, tp_invio_tipo_mail, id_tipo_doc_principale, id_oggetto, id_route, nr_ordine_visualizzazione, fl_disabilitato, ts_disabilitato, task_name)
