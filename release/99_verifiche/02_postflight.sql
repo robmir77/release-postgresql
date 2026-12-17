@@ -105,6 +105,7 @@ WHERE n.nspname = 'eplusop'
       OR c.relname LIKE 'ops_prg_rip_%'
       OR c.relname LIKE 'rol_mtd_pfl_%'
       OR c.relname LIKE 'apl_mtd_doc_%'
+      OR c.relname = 'apl_mtd_rpt_template'
       OR c.relname = 'ops_pic_cfg_tipo_richieste'
   )
 ORDER BY c.relname;
@@ -138,6 +139,7 @@ WITH attesi(nome, famiglia, obbligatorieta) AS (
       ('ops_prg_rip_distinte', 'Report intermedi RIP', 'CONDIZIONALE'),
       ('ops_prg_rip_reports_intermedi', 'Report intermedi RIP', 'CONDIZIONALE'),
       ('apl_mtd_doc_tipi_documento', 'Documenti', 'CORE'),
+      ('apl_mtd_rpt_template', 'Template report/email', 'CORE'),
       ('apl_mtd_doc_path_sharepoint', 'Documenti e SharePoint', 'CORE'),
       ('apl_mtd_doc_tipidoc_path', 'Documenti e SharePoint', 'CORE'),
       ('ops_pic_cfg_tipo_richieste', 'Registro richieste', 'CORE')
@@ -434,16 +436,27 @@ WITH righe AS (
       WHERE n.nspname='eplusop' AND (NOT i.indisvalid OR NOT i.indisready))
 
     UNION ALL
-    SELECT 11, 0, '[11] RIEPILOGO FINALE'
+    SELECT 11, 0, '[11] VERIFICA TEMPLATE REPORT/EMAIL'
     UNION ALL
-    SELECT 11, 1, format('tabelle=%s | viste=%s | foreign_key=%s | vincoli_non_validati=%s | indici_non_validi=%s',
+    SELECT 11, 1, format('righe=%s | codici_distinti=%s | UUID_distinti=%s | esito=%s',
+      (SELECT count(*) FROM eplusop.apl_mtd_rpt_template),
+      (SELECT count(DISTINCT cd_code) FROM eplusop.apl_mtd_rpt_template),
+      (SELECT count(DISTINCT id) FROM eplusop.apl_mtd_rpt_template),
+      CASE WHEN (SELECT count(*) FROM eplusop.apl_mtd_rpt_template)=12
+             AND (SELECT count(DISTINCT cd_code) FROM eplusop.apl_mtd_rpt_template)=12
+             AND (SELECT count(DISTINCT id) FROM eplusop.apl_mtd_rpt_template)=12
+           THEN 'OK - 12 template univoci' ELSE 'WARNING - verificare numero o duplicati' END)
+    UNION ALL
+    SELECT 12, 0, '[12] RIEPILOGO FINALE'
+    UNION ALL
+    SELECT 12, 1, format('tabelle=%s | viste=%s | foreign_key=%s | vincoli_non_validati=%s | indici_non_validi=%s',
       (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='eplusop' AND c.relkind IN ('r','p')),
       (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='eplusop' AND c.relkind='v'),
       (SELECT count(*) FROM pg_constraint con JOIN pg_namespace n ON n.oid=con.connamespace WHERE n.nspname='eplusop' AND con.contype='f'),
       (SELECT count(*) FROM pg_constraint con JOIN pg_namespace n ON n.oid=con.connamespace WHERE n.nspname='eplusop' AND NOT con.convalidated),
       (SELECT count(*) FROM pg_index i JOIN pg_class ci ON ci.oid=i.indexrelid JOIN pg_namespace ni ON ni.oid=ci.relnamespace WHERE ni.nspname='eplusop' AND (NOT i.indisvalid OR NOT i.indisready)))
     UNION ALL
-    SELECT 11, 2, 'Esito ambiente: ' ||
+    SELECT 12, 2, 'Esito ambiente: ' ||
       CASE WHEN current_setting('server_version_num')::integer BETWEEN 120000 AND 129999
         THEN 'OK - PostgreSQL 12.x'
         WHEN current_setting('server_version_num')::integer BETWEEN 170000 AND 179999
