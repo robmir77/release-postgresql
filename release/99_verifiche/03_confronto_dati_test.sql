@@ -19,7 +19,7 @@ Non eseguire su produzione: è uno strumento di verifica per il database di test
 
 -- TEST source: estrazioni_test/01_ops_chk_mtd_tipo.sql (1 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_mtd_tipo;
-CREATE TEMP TABLE cmp_ops_chk_mtd_tipo (LIKE eplusop.ops_chk_mtd_tipo) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_chk_mtd_tipo (LIKE eplusop.ops_chk_mtd_tipo INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 -- Estrazioni dati ambiente TEST
 -- Tabella: eplusop.ops_chk_mtd_tipo
 -- Fonte: estrazione DBeaver fornita dall'utente.
@@ -48,7 +48,7 @@ VALUES
 
 -- TEST source: estrazioni_test/02_ops_chk_mtd_gruppo.sql (1 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_mtd_gruppo;
-CREATE TEMP TABLE cmp_ops_chk_mtd_gruppo (LIKE eplusop.ops_chk_mtd_gruppo) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_chk_mtd_gruppo (LIKE eplusop.ops_chk_mtd_gruppo INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 -- Estrazioni dati ambiente TEST
 -- Tabella: eplusop.ops_chk_mtd_gruppo
 -- Fonte: dump/estrazione DBeaver fornita dall'utente.
@@ -150,7 +150,7 @@ VALUES
 
 -- TEST source: estrazioni_test/03_ops_chk_mtd_sezione.sql (95 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_mtd_sezione;
-CREATE TEMP TABLE cmp_ops_chk_mtd_sezione (LIKE eplusop.ops_chk_mtd_sezione) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_chk_mtd_sezione (LIKE eplusop.ops_chk_mtd_sezione INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_chk_mtd_sezione
 (id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
 VALUES('dcd9ecf2-117d-430a-a64d-6d91b49bbfb9'::uuid, '0e97fb20-95d6-4f9d-978b-c836d10f9ab7'::uuid, 'EME_CHK_KA220', 'Verifica dati KA220', 10, 'YES', 'NO', 'YES', NULL, '2026-03-11 15:11:35.655', NULL, NULL, 'NO', '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid, 'NO');
@@ -439,7 +439,7 @@ VALUES('b22e6bc5-7e6c-4b7a-b35d-5a7e5f97a683'::uuid, 'f423de10-56d6-42b2-aae7-f3
 
 -- TEST source: estrazioni_test/04_ops_chk_mtd_campo.sql (404 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_mtd_campo;
-CREATE TEMP TABLE cmp_ops_chk_mtd_campo (LIKE eplusop.ops_chk_mtd_campo) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_chk_mtd_campo (LIKE eplusop.ops_chk_mtd_campo INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('444812fe-af38-41ee-89c1-6ec73e6b5e84'::uuid, '1fa6bf83-fddb-4336-bea4-cc8684fef747'::uuid, 'EME_CHK_IS_NUOVO_INDIRIZZO', 'È riportato il nuovo indirizzo completo', NULL, 'BOOLEAN', 'NO', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-10 15:36:42.649', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
@@ -1669,7 +1669,7 @@ VALUES('ff945fc9-1a3e-4785-88e6-5f6673c57614'::uuid, '57a1d956-27b2-4bc1-b1ff-e4
 
 -- TEST source: estrazioni_test/05_ops_chk_mtd_campo_rule.sql (66 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_mtd_campo_rule;
-CREATE TEMP TABLE cmp_ops_chk_mtd_campo_rule (LIKE eplusop.ops_chk_mtd_campo_rule) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_chk_mtd_campo_rule (LIKE eplusop.ops_chk_mtd_campo_rule INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_chk_mtd_campo_rule
 (id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita, id_sezione)
 VALUES('65b93f40-fcbb-4965-a30e-dc89dc0b16a2'::uuid, '12210b15-f712-48a3-987d-4df724dfdd0c'::uuid, 'EME_RV_CDO_CIS_NAZIONE', '!=ITALIA', 'TEXT', NULL, 'YES', 2, '2026-02-03 12:26:28.837', NULL, NULL);
@@ -1873,7 +1873,7 @@ VALUES('aabbccdd-eeff-4488-99aa-bbccddeeff10'::uuid, 'aabbccdd-eeff-4488-99aa-bb
 
 -- TEST source: estrazioni_test/06_ops_chk_mtd_campo_calcolo.sql (11 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_mtd_campo_calcolo;
-CREATE TEMP TABLE cmp_ops_chk_mtd_campo_calcolo (LIKE eplusop.ops_chk_mtd_campo_calcolo) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_chk_mtd_campo_calcolo (LIKE eplusop.ops_chk_mtd_campo_calcolo INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_chk_mtd_campo_calcolo
 (id, id_campo_calcolato, cd_campo_trigger, tp_calcolo, ds_calcolo_sql, cd_formula, nr_priorita, dt_inizio_validita, dt_fine_validita)
 VALUES('f1f2f3f4-f5f6-f7f8-f9f0-f1f2f3f4f5f6'::uuid, 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'::uuid, 'EME_RV_MAP_PDP_DURATA_PROROGA', 'SQL_QUERY', 'SELECT TO_CHAR(p.project_start_date, ''YYYY-MM-DD'') FROM eplusop.eu_project p WHERE p.project_code = ''{project_code}'' LIMIT 1', NULL, 10, '2026-10-27 00:00:00.000', NULL);
@@ -1916,7 +1916,7 @@ VALUES('c3d4e5f6-a7b8-4c5d-0e1f-2a3b4c5d6e7f'::uuid, 'b2c3d4e5-f6a7-4b5c-9d0e-1f
 
 -- TEST source: estrazioni_test/07_ops_chk_mtd_sezione_allegato.sql (90 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_mtd_sezione_allegato;
-CREATE TEMP TABLE cmp_ops_chk_mtd_sezione_allegato (LIKE eplusop.ops_chk_mtd_sezione_allegato) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_chk_mtd_sezione_allegato (LIKE eplusop.ops_chk_mtd_sezione_allegato INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_chk_mtd_sezione_allegato
 (id, id_sezione, id_tipo_documento, fl_obbligatorio, fl_richiede_firma, fl_sostituibile, nr_ordine, nt_note, dt_inizio_validita, dt_fine_validita)
 VALUES('199ab005-e65e-46c8-9ede-f7a006b42dfc'::uuid, 'a4f9c4e3-9eaf-466d-a20f-5b72a5168f55'::uuid, 'f9fe7389-f712-4f54-a154-e552c0ba7ec8'::uuid, 'NO', 'NO', 'YES', 50, NULL, '2026-10-29 11:09:59.830', NULL);
@@ -2190,7 +2190,7 @@ VALUES('13a08292-5db5-42ec-ba89-7c0fcd40f61f'::uuid, 'c2c1e1ae-87ae-4d2b-9c70-9c
 
 -- TEST source: estrazioni_test/08_ops_chk_cfg_abilitazioni_sezione.sql (365 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_cfg_abilitazioni_sezione;
-CREATE TEMP TABLE cmp_ops_chk_cfg_abilitazioni_sezione (LIKE eplusop.ops_chk_cfg_abilitazioni_sezione) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_chk_cfg_abilitazioni_sezione (LIKE eplusop.ops_chk_cfg_abilitazioni_sezione INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_chk_cfg_abilitazioni_sezione
 (id, id_sezione, yr_call, cd_round, cd_settore, cd_ka, fl_abilitato, dt_inizio_validita, dt_fine_validita)
 VALUES('81234f51-a81c-4319-afc9-3f65574a5629'::uuid, 'c2c1e1ae-87ae-4d2b-9c70-9c84321b7d3f'::uuid, NULL, NULL, 'ADU', 'KA120', 'YES', '2026-01-23 10:28:51.072', NULL);
@@ -3289,7 +3289,7 @@ VALUES('b1c2d3e4-f5a6-4b5c-9d0e-1f2a3b4c5d6f'::uuid, '0ed70b4f-9b1e-4370-8f8a-3a
 
 -- TEST source: estrazioni_test/09_ops_chk_mtd_stato.sql (12 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_mtd_stato;
-CREATE TEMP TABLE cmp_ops_chk_mtd_stato (LIKE eplusop.ops_chk_mtd_stato) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_chk_mtd_stato (LIKE eplusop.ops_chk_mtd_stato INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_chk_mtd_stato
 (id, cd_stato, dl_stato, tp_tipo, nr_ordine, fl_stato_chiusura, fl_disabilitato)
 VALUES('b37daafe-04ae-473b-aa09-b1fa392ee573'::uuid, 'BOZZA', 'In stato Bozza', 'EMENDAMENTO', 10, 'NO', 'NO');
@@ -3329,7 +3329,7 @@ VALUES('2260af1f-a700-4e2f-ab1d-69179b319136'::uuid, 'DAFIRM', 'Da Firmare', 'EM
 
 -- TEST source: estrazioni_test/10_ops_prg_rip_cfg_reports_intermedi.sql (33 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_prg_rip_cfg_reports_intermedi;
-CREATE TEMP TABLE cmp_ops_prg_rip_cfg_reports_intermedi (LIKE eplusop.ops_prg_rip_cfg_reports_intermedi) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_prg_rip_cfg_reports_intermedi (LIKE eplusop.ops_prg_rip_cfg_reports_intermedi INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_prg_rip_cfg_reports_intermedi
 (id, yr_call, in_round, id_settore, id_ka, id_tipo_report, fl_distinta, ts_creazione, id_utente_creazione, ts_ultimo_aggiornamento, id_utente_ultimo_aggiornamento)
 VALUES('475321c7-006f-495e-b133-201c1289c8c0'::uuid, 2022, 1, '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '783ef9e0-e7da-40cf-a098-0c97a76cfdc9'::uuid, '8494e080-15a4-4b86-971b-21a119e57bc9'::uuid, 'NO', '2026-06-23 14:51:42.366', NULL, '2026-06-23 14:53:35.927', NULL);
@@ -3432,7 +3432,7 @@ VALUES('1aa19725-9491-40d2-be16-00ed259409de'::uuid, 2023, 1, 'e12e9c57-7a2f-9b2
 
 -- TEST source: estrazioni_test/11_ops_prg_rip_giudizio.sql (6 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_prg_rip_giudizio;
-CREATE TEMP TABLE cmp_ops_prg_rip_giudizio (LIKE eplusop.ops_prg_rip_giudizio) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_prg_rip_giudizio (LIKE eplusop.ops_prg_rip_giudizio INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_prg_rip_giudizio
 (id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
 VALUES('0e19742d-512a-4e22-88ae-51a25e521805'::uuid, 'SC', 'Scarso', '', 1);
@@ -3454,7 +3454,7 @@ VALUES('51d8e448-eead-4fbd-8530-0a942a969009'::uuid, 'OT', 'Ottimo', 'Il Rapport
 
 -- TEST source: estrazioni_test/12_ops_prg_rip_tipo_report.sql (4 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_prg_rip_tipo_report;
-CREATE TEMP TABLE cmp_ops_prg_rip_tipo_report (LIKE eplusop.ops_prg_rip_tipo_report) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_prg_rip_tipo_report (LIKE eplusop.ops_prg_rip_tipo_report INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_prg_rip_tipo_report
 (id, cd_codice, dl_descrizione, task_name)
 VALUES('00e075d0-980d-4371-9868-b3af737c9161'::uuid, 'PR_CHECK_ACC_PROGRESS_REPORT', 'Accreditation progress report', 'PR_CHECK_ACC_PROGRESS_REPORT');
@@ -3470,7 +3470,7 @@ VALUES('28e4301c-21b6-49ad-927d-92c2529b082a'::uuid, 'PR_RIP_SOLL_ULTIM_REPORT',
 
 -- TEST source: estrazioni_test/13_ops_prg_rip_stati_wp.sql (5 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_prg_rip_stati_wp;
-CREATE TEMP TABLE cmp_ops_prg_rip_stati_wp (LIKE eplusop.ops_prg_rip_stati_wp) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_prg_rip_stati_wp (LIKE eplusop.ops_prg_rip_stati_wp INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_prg_rip_stati_wp
 (id, cd_stato, db_descrizione, ordinamento)
 VALUES('646aff99-14f6-401b-ba54-55db41bbe68f'::uuid, 'DA_AVVIARE', 'Da avviare', 1);
@@ -3489,7 +3489,7 @@ VALUES('3687cc79-7948-4bae-b3b1-355eb5c98be4'::uuid, 'ANNULLATO', 'Annullato', 5
 
 -- TEST source: estrazioni_test/14_ops_prg_mtd_tipologia_pagamento.sql (2 INSERT)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_prg_mtd_tipologia_pagamento;
-CREATE TEMP TABLE cmp_ops_prg_mtd_tipologia_pagamento (LIKE eplusop.ops_prg_mtd_tipologia_pagamento) ON COMMIT PRESERVE ROWS;
+CREATE TEMP TABLE cmp_ops_prg_mtd_tipologia_pagamento (LIKE eplusop.ops_prg_mtd_tipologia_pagamento INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_prg_mtd_tipologia_pagamento
 (id, db_descrizione_pagamento, fl_attivo)
 VALUES('d05597b2-e4d4-4f7f-8a55-397fbca80379'::uuid, 'Bonifico', true);
