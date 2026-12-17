@@ -16049,11 +16049,27 @@ VALUES('f428f17d-2cc6-4a53-ac49-423220acb341'::uuid, 'RIP_SOLL_ULTIM_RPT', 'Soll
 
 -- Confronto bidirezionale: tutte le colonne e anche eventuali duplicati.
 WITH differenze AS (
+  -- Per i template si confronta esclusivamente il perimetro dei 12 UUID estratti:
+  -- gli altri template applicativi presenti nel DB sono legittimi e non sono "in più".
   SELECT 'apl_mtd_rpt_template'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_apl_mtd_rpt_template EXCEPT ALL SELECT * FROM eplusop.apl_mtd_rpt_template) x
+  FROM (
+    SELECT id, cd_code, db_desc, xm_template::text AS xm_template,
+         dt_inizio_validita, dt_fine_validita, id_tipo_documento FROM cmp_apl_mtd_rpt_template
+    EXCEPT ALL
+    SELECT id, cd_code, db_desc, xm_template::text AS xm_template,
+         dt_inizio_validita, dt_fine_validita, id_tipo_documento FROM eplusop.apl_mtd_rpt_template
+    WHERE id IN (SELECT id FROM cmp_apl_mtd_rpt_template)
+  ) x
   UNION ALL
   SELECT 'apl_mtd_rpt_template'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.apl_mtd_rpt_template EXCEPT ALL SELECT * FROM cmp_apl_mtd_rpt_template) x
+  FROM (
+    SELECT id, cd_code, db_desc, xm_template::text AS xm_template,
+         dt_inizio_validita, dt_fine_validita, id_tipo_documento FROM eplusop.apl_mtd_rpt_template
+    WHERE id IN (SELECT id FROM cmp_apl_mtd_rpt_template)
+    EXCEPT ALL
+    SELECT id, cd_code, db_desc, xm_template::text AS xm_template,
+         dt_inizio_validita, dt_fine_validita, id_tipo_documento FROM cmp_apl_mtd_rpt_template
+  ) x
   UNION ALL
   SELECT 'ops_chk_mtd_tipo'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
   FROM (SELECT * FROM cmp_ops_chk_mtd_tipo EXCEPT ALL SELECT * FROM eplusop.ops_chk_mtd_tipo) x
@@ -16147,7 +16163,7 @@ riepilogo AS (
   GROUP BY tabella
 ),
 tabelle AS (
-  SELECT 'apl_mtd_rpt_template'::text AS tabella, (SELECT COUNT(*) FROM cmp_apl_mtd_rpt_template) AS righe_test, (SELECT COUNT(*) FROM eplusop.apl_mtd_rpt_template) AS righe_db
+  SELECT 'apl_mtd_rpt_template'::text AS tabella, (SELECT COUNT(*) FROM cmp_apl_mtd_rpt_template) AS righe_test, (SELECT COUNT(*) FROM eplusop.apl_mtd_rpt_template WHERE id IN (SELECT id FROM cmp_apl_mtd_rpt_template)) AS righe_db
   UNION ALL
   SELECT 'ops_chk_mtd_tipo'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_tipo) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_tipo) AS righe_db
   UNION ALL
