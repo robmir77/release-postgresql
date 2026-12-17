@@ -29,7 +29,8 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_tipo (
 	id_route uuid NULL,
 	nr_ordine_visualizzazione int4 NULL, -- Ordine di visualizzazione FE
 	fl_disabilitato varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- Flag di disabilitazione
-	ts_disabilitato timestamp NULL, -- Timestamp di disabilitazione
+	ts_disabilitato timestamp NULL,
+	task_name varchar(50) NULL, -- Timestamp di disabilitazione
 	CONSTRAINT ops_chk_mtd_tipo_cd_uk UNIQUE (cd_tipo),
 	CONSTRAINT ops_chk_mtd_tipo_emendamento_ck CHECK ((((tp_tipo)::text = 'EMENDAMENTO'::text) OR ((fl_richiede_emendamento)::text = 'NO'::text))),
 	CONSTRAINT ops_chk_mtd_tipo_fl_ck CHECK ((((fl_richiede_allegati_destinatario)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_richiede_protocollo)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_minor_change)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_richiede_emendamento)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_disabilitato)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))),
@@ -89,8 +90,6 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_gruppo (
     dt_inizio_validita timestamp DEFAULT now() NOT NULL,
     dt_fine_validita timestamp NULL,
 
-    id_tipo uuid NULL,
-
     CONSTRAINT ops_chk_mtd_gruppo_pk PRIMARY KEY (id),
     CONSTRAINT ops_chk_mtd_gruppo_cd_uk UNIQUE (cd_gruppo),
 
@@ -115,14 +114,6 @@ CREATE INDEX IF NOT EXISTS ops_chk_mtd_gruppo_prop_idx
     ON eplusop.ops_chk_mtd_gruppo (fl_propagabile_multi_progetto)
     WHERE fl_attiva = 'YES';
 
-DO $release$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fk_ops_chk_mtd_gruppo_tipo' AND conrelid = 'eplusop.ops_chk_mtd_gruppo'::regclass) THEN
-        EXECUTE $ddl$ALTER TABLE eplusop.ops_chk_mtd_gruppo ADD CONSTRAINT fk_ops_chk_mtd_gruppo_tipo FOREIGN KEY (id_tipo)
-REFERENCES eplusop.ops_chk_mtd_tipo(id);$ddl$;
-    END IF;
-END
-$release$;
 
 COMMENT ON TABLE eplusop.ops_chk_mtd_gruppo
 IS 'Categorie di variazione/checklist con ambito applicativo e regole di propagazione.';
@@ -137,7 +128,6 @@ COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.cd_settore IS 'Settore applicativo'
 COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.cd_ka IS 'Key Action';
 COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.nr_ordine IS 'Ordine visualizzazione';
 COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.fl_attiva IS 'Categoria attiva';
-COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.id_tipo IS 'Tipo associato (FK ops_chk_mtd_tipo)';
 
 -------------------------------------------
 
@@ -227,7 +217,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo (
 	id_sezione uuid NOT NULL, -- Sezione di appartenenza
 	cd_campo varchar(50) NOT NULL, -- Codice logico del campo (univoco nella sezione)
 	dl_label varchar(255) NOT NULL,
-	dl_print_label varchar(255) NULL,
+	dl_print_label varchar(2000) NULL,
 	tp_dato varchar(20) NOT NULL, -- Tipo dato del campo: TEXT, BOOLEAN, DATE, NUMBER, DECIMAL, SELECT_QUERY
 	fl_obbligatorio varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: campo obbligatorio
 	nr_ordine int4 NOT NULL, -- Ordine di visualizzazione nella sezione
@@ -247,6 +237,9 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo (
 	nr_max_caratteri int4 NULL, -- Numero massimo di caratteri ammessi
 	CONSTRAINT ops_chk_mtd_campo_fl_attivo_ck CHECK (((fl_attivo)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_chk_mtd_campo_fl_da_conf_ck CHECK (((fl_da_confermare)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_campo_fl_da_vis_ck CHECK (((fl_da_visualizzare)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_chk_mtd_campo_fl_multiriga_ck CHECK (((fl_multiriga)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_chk_mtd_campo_max_car_ck CHECK (((nr_max_caratteri IS NULL) OR (nr_max_caratteri > 0))),
 	CONSTRAINT ops_chk_mtd_campo_fl_obbl_ck CHECK (((fl_obbligatorio)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_chk_mtd_campo_fl_rich_int_ck CHECK (((fl_richiesta_integrazione)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_chk_mtd_campo_pk PRIMARY KEY (id),
@@ -304,12 +297,12 @@ $release$;
 CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo_rule (
 
     id uuid DEFAULT gen_random_uuid() NOT NULL,
-    id_campo uuid NOT NULL,
+    id_campo uuid NULL,
 
     /* =========================================
        Condizione di attivazione
        ========================================= */
-    cd_campo_condizione varchar(50) NOT NULL,
+    cd_campo_condizione varchar(50) NULL,
     vl_condizione varchar(255) NOT NULL,
 
     /* =========================================
@@ -325,6 +318,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo_rule (
     nr_priorita int4 NOT NULL,
     dt_inizio_validita timestamp DEFAULT now() NOT NULL,
     dt_fine_validita timestamp NULL,
+    id_sezione uuid NULL,
 
     /* =========================================
        Vincoli
@@ -349,14 +343,14 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo_rule (
     CONSTRAINT ops_chk_mtd_campo_rule_validita_ck
         CHECK (dt_fine_validita IS NULL OR dt_fine_validita >= dt_inizio_validita),
 
-    CONSTRAINT fk_ops_chk_mtd_campo_rule_campo
-        FOREIGN KEY (id_campo)
-        REFERENCES eplusop.ops_chk_mtd_campo(id)
 );
 
 -- ============================
 -- Indici
 -- ============================
+CREATE INDEX IF NOT EXISTS idx_campo_rule_sezione
+    ON eplusop.ops_chk_mtd_campo_rule (id_sezione);
+
 CREATE INDEX IF NOT EXISTS ops_chk_mtd_campo_rule_campo_idx
     ON eplusop.ops_chk_mtd_campo_rule (id_campo);
 
@@ -774,8 +768,8 @@ $release$;
 
 CREATE TABLE IF NOT EXISTS eplusop.ops_prg_eme_emendamento (
 	id_chk_ist uuid NOT NULL, -- Identificativo dell’istanza di emendamento. Coincide con la PK di ops_chk_ist (relazione 1–1).
-	yr_anno_emendamento int4 NOT NULL, -- Anno di riferimento dell’emendamento, utilizzato per la numerazione progressiva.
-	pg_progressivo_anno_emendamento int4 NOT NULL, -- Numero progressivo dell’emendamento all’interno dell’anno.
+	yr_anno_emendamento int4 NULL, -- Anno di riferimento dell’emendamento, utilizzato per la numerazione progressiva.
+	pg_progressivo_anno_emendamento int4 NULL, -- Numero progressivo dell’emendamento all’interno dell’anno.
 	ts_data_richiesta timestamp NOT NULL, -- Timestamp di invio della richiesta di emendamento da parte del beneficiario.
 	id_utente_richiesta uuid NOT NULL, -- Utente che ha inviato la richiesta di emendamento (beneficiario).
 	id_ruolo_utente_richiesta uuid NOT NULL, -- Ruolo dell’utente che ha inviato la richiesta di emendamento.
@@ -794,12 +788,18 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_prg_eme_emendamento (
 	fl_has_emendamenti_relati varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se esistono altri emendamenti collegati alla presente richiesta.
 	fl_richiede_allegati_destinatario varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se sono richiesti allegati ai destinatari dell’emendamento.
 	id_decreto uuid NULL,
-	CONSTRAINT ops_prg_eme_emendamento_ak UNIQUE (yr_anno_emendamento, pg_progressivo_anno_emendamento),
+	fl_interim_variazione_budget varchar(3) DEFAULT 'NO'::character varying NOT NULL,
 	CONSTRAINT ops_prg_eme_emendamento_all_dest_ck CHECK (((fl_richiede_allegati_destinatario)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_prg_eme_emendamento_interim_budget_ck CHECK (((fl_interim_variazione_budget)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_prg_eme_emendamento_mail_ck CHECK (((tp_invio_tipo_mail)::text = ANY ((ARRAY['PEC'::character varying, 'PEO'::character varying, 'NESSUNA'::character varying])::text[]))),
 	CONSTRAINT ops_prg_eme_emendamento_pk PRIMARY KEY (id_chk_ist),
 	CONSTRAINT ops_prg_eme_emendamento_relati_ck CHECK (((fl_has_emendamenti_relati)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))
 );
+CREATE INDEX IF NOT EXISTS ix_eme_progressivo_lookup
+    ON eplusop.ops_prg_eme_emendamento (yr_anno_emendamento, pg_progressivo_anno_emendamento);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_eme_progressivo_annuale
+    ON eplusop.ops_prg_eme_emendamento (yr_anno_emendamento, cd_project_code, pg_progressivo_anno_emendamento)
+    WHERE pg_progressivo_anno_emendamento IS NOT NULL;
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_anno_idx ON eplusop.ops_prg_eme_emendamento USING btree (yr_anno_emendamento);
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_project_code_idx ON eplusop.ops_prg_eme_emendamento USING btree (cd_project_code);
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_protocollo_idx ON eplusop.ops_prg_eme_emendamento USING btree (va_numero_protocollo);
@@ -1320,6 +1320,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_ist_allegato (
     ts_creazione timestamp DEFAULT now() NOT NULL,
     ts_ultimo_aggiornamento timestamp DEFAULT now() NOT NULL,
     id_utente_ultimo_aggiornamento uuid NULL,
+    progressivo int4 DEFAULT 1 NOT NULL,
 
     -- ============================
     -- Vincoli
@@ -1328,7 +1329,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_ist_allegato (
         PRIMARY KEY (id),
 
     CONSTRAINT ops_chk_ist_allegato_uk
-        UNIQUE (id_chk_ist, id_sezione, id_tipo_documento),
+        UNIQUE (id_chk_ist, id_sezione, id_tipo_documento, progressivo),
 
     CONSTRAINT ops_chk_ist_allegato_fl_ck
         CHECK (
@@ -1698,7 +1699,7 @@ AS SELECT v.id AS id_valore,
      JOIN ops_chk_mtd_campo c ON c.id = v.id_campo AND v.id_campo IS NOT NULL AND c.fl_attivo::text = 'YES'::text AND (c.dt_fine_validita IS NULL OR c.dt_fine_validita >= now())
      JOIN ops_chk_mtd_sezione s ON s.id = c.id_sezione
      JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo
-     JOIN ops_chk_mtd_tipo t ON t.id = g.id_tipo;
+     JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo;
 
 -----------------------------------------
 

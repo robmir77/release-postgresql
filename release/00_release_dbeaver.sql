@@ -104,7 +104,8 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_tipo (
 	id_route uuid NULL,
 	nr_ordine_visualizzazione int4 NULL, -- Ordine di visualizzazione FE
 	fl_disabilitato varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- Flag di disabilitazione
-	ts_disabilitato timestamp NULL, -- Timestamp di disabilitazione
+	ts_disabilitato timestamp NULL,
+	task_name varchar(50) NULL, -- Timestamp di disabilitazione
 	CONSTRAINT ops_chk_mtd_tipo_cd_uk UNIQUE (cd_tipo),
 	CONSTRAINT ops_chk_mtd_tipo_emendamento_ck CHECK ((((tp_tipo)::text = 'EMENDAMENTO'::text) OR ((fl_richiede_emendamento)::text = 'NO'::text))),
 	CONSTRAINT ops_chk_mtd_tipo_fl_ck CHECK ((((fl_richiede_allegati_destinatario)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_richiede_protocollo)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_minor_change)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_richiede_emendamento)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])) AND ((fl_disabilitato)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))),
@@ -164,8 +165,6 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_gruppo (
     dt_inizio_validita timestamp DEFAULT now() NOT NULL,
     dt_fine_validita timestamp NULL,
 
-    id_tipo uuid NULL,
-
     CONSTRAINT ops_chk_mtd_gruppo_pk PRIMARY KEY (id),
     CONSTRAINT ops_chk_mtd_gruppo_cd_uk UNIQUE (cd_gruppo),
 
@@ -190,14 +189,6 @@ CREATE INDEX IF NOT EXISTS ops_chk_mtd_gruppo_prop_idx
     ON eplusop.ops_chk_mtd_gruppo (fl_propagabile_multi_progetto)
     WHERE fl_attiva = 'YES';
 
-DO $release$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fk_ops_chk_mtd_gruppo_tipo' AND conrelid = 'eplusop.ops_chk_mtd_gruppo'::regclass) THEN
-        EXECUTE $ddl$ALTER TABLE eplusop.ops_chk_mtd_gruppo ADD CONSTRAINT fk_ops_chk_mtd_gruppo_tipo FOREIGN KEY (id_tipo)
-REFERENCES eplusop.ops_chk_mtd_tipo(id);$ddl$;
-    END IF;
-END
-$release$;
 
 COMMENT ON TABLE eplusop.ops_chk_mtd_gruppo
 IS 'Categorie di variazione/checklist con ambito applicativo e regole di propagazione.';
@@ -212,7 +203,6 @@ COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.cd_settore IS 'Settore applicativo'
 COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.cd_ka IS 'Key Action';
 COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.nr_ordine IS 'Ordine visualizzazione';
 COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.fl_attiva IS 'Categoria attiva';
-COMMENT ON COLUMN eplusop.ops_chk_mtd_gruppo.id_tipo IS 'Tipo associato (FK ops_chk_mtd_tipo)';
 
 -------------------------------------------
 
@@ -302,7 +292,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo (
 	id_sezione uuid NOT NULL, -- Sezione di appartenenza
 	cd_campo varchar(50) NOT NULL, -- Codice logico del campo (univoco nella sezione)
 	dl_label varchar(255) NOT NULL,
-	dl_print_label varchar(255) NULL,
+	dl_print_label varchar(2000) NULL,
 	tp_dato varchar(20) NOT NULL, -- Tipo dato del campo: TEXT, BOOLEAN, DATE, NUMBER, DECIMAL, SELECT_QUERY
 	fl_obbligatorio varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: campo obbligatorio
 	nr_ordine int4 NOT NULL, -- Ordine di visualizzazione nella sezione
@@ -322,6 +312,9 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo (
 	nr_max_caratteri int4 NULL, -- Numero massimo di caratteri ammessi
 	CONSTRAINT ops_chk_mtd_campo_fl_attivo_ck CHECK (((fl_attivo)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_chk_mtd_campo_fl_da_conf_ck CHECK (((fl_da_confermare)::text = ANY (ARRAY[('YES'::character varying)::text, ('NO'::character varying)::text]))),
+	CONSTRAINT ops_chk_mtd_campo_fl_da_vis_ck CHECK (((fl_da_visualizzare)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_chk_mtd_campo_fl_multiriga_ck CHECK (((fl_multiriga)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_chk_mtd_campo_max_car_ck CHECK (((nr_max_caratteri IS NULL) OR (nr_max_caratteri > 0))),
 	CONSTRAINT ops_chk_mtd_campo_fl_obbl_ck CHECK (((fl_obbligatorio)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_chk_mtd_campo_fl_rich_int_ck CHECK (((fl_richiesta_integrazione)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_chk_mtd_campo_pk PRIMARY KEY (id),
@@ -382,12 +375,12 @@ $release$;
 CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo_rule (
 
     id uuid DEFAULT gen_random_uuid() NOT NULL,
-    id_campo uuid NOT NULL,
+    id_campo uuid NULL,
 
     /* =========================================
        Condizione di attivazione
        ========================================= */
-    cd_campo_condizione varchar(50) NOT NULL,
+    cd_campo_condizione varchar(50) NULL,
     vl_condizione varchar(255) NOT NULL,
 
     /* =========================================
@@ -403,6 +396,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo_rule (
     nr_priorita int4 NOT NULL,
     dt_inizio_validita timestamp DEFAULT now() NOT NULL,
     dt_fine_validita timestamp NULL,
+    id_sezione uuid NULL,
 
     /* =========================================
        Vincoli
@@ -427,14 +421,14 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo_rule (
     CONSTRAINT ops_chk_mtd_campo_rule_validita_ck
         CHECK (dt_fine_validita IS NULL OR dt_fine_validita >= dt_inizio_validita),
 
-    CONSTRAINT fk_ops_chk_mtd_campo_rule_campo
-        FOREIGN KEY (id_campo)
-        REFERENCES eplusop.ops_chk_mtd_campo(id)
 );
 
 -- ============================
 -- Indici
 -- ============================
+CREATE INDEX IF NOT EXISTS idx_campo_rule_sezione
+    ON eplusop.ops_chk_mtd_campo_rule (id_sezione);
+
 CREATE INDEX IF NOT EXISTS ops_chk_mtd_campo_rule_campo_idx
     ON eplusop.ops_chk_mtd_campo_rule (id_campo);
 
@@ -852,8 +846,8 @@ $release$;
 
 CREATE TABLE IF NOT EXISTS eplusop.ops_prg_eme_emendamento (
 	id_chk_ist uuid NOT NULL, -- Identificativo dell’istanza di emendamento. Coincide con la PK di ops_chk_ist (relazione 1–1).
-	yr_anno_emendamento int4 NOT NULL, -- Anno di riferimento dell’emendamento, utilizzato per la numerazione progressiva.
-	pg_progressivo_anno_emendamento int4 NOT NULL, -- Numero progressivo dell’emendamento all’interno dell’anno.
+	yr_anno_emendamento int4 NULL, -- Anno di riferimento dell’emendamento, utilizzato per la numerazione progressiva.
+	pg_progressivo_anno_emendamento int4 NULL, -- Numero progressivo dell’emendamento all’interno dell’anno.
 	ts_data_richiesta timestamp NOT NULL, -- Timestamp di invio della richiesta di emendamento da parte del beneficiario.
 	id_utente_richiesta uuid NOT NULL, -- Utente che ha inviato la richiesta di emendamento (beneficiario).
 	id_ruolo_utente_richiesta uuid NOT NULL, -- Ruolo dell’utente che ha inviato la richiesta di emendamento.
@@ -872,12 +866,18 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_prg_eme_emendamento (
 	fl_has_emendamenti_relati varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se esistono altri emendamenti collegati alla presente richiesta.
 	fl_richiede_allegati_destinatario varchar(3) DEFAULT 'NO'::character varying NOT NULL, -- YES/NO: indica se sono richiesti allegati ai destinatari dell’emendamento.
 	id_decreto uuid NULL,
-	CONSTRAINT ops_prg_eme_emendamento_ak UNIQUE (yr_anno_emendamento, pg_progressivo_anno_emendamento),
+	fl_interim_variazione_budget varchar(3) DEFAULT 'NO'::character varying NOT NULL,
 	CONSTRAINT ops_prg_eme_emendamento_all_dest_ck CHECK (((fl_richiede_allegati_destinatario)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
+	CONSTRAINT ops_prg_eme_emendamento_interim_budget_ck CHECK (((fl_interim_variazione_budget)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))),
 	CONSTRAINT ops_prg_eme_emendamento_mail_ck CHECK (((tp_invio_tipo_mail)::text = ANY ((ARRAY['PEC'::character varying, 'PEO'::character varying, 'NESSUNA'::character varying])::text[]))),
 	CONSTRAINT ops_prg_eme_emendamento_pk PRIMARY KEY (id_chk_ist),
 	CONSTRAINT ops_prg_eme_emendamento_relati_ck CHECK (((fl_has_emendamenti_relati)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))
 );
+CREATE INDEX IF NOT EXISTS ix_eme_progressivo_lookup
+    ON eplusop.ops_prg_eme_emendamento (yr_anno_emendamento, pg_progressivo_anno_emendamento);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_eme_progressivo_annuale
+    ON eplusop.ops_prg_eme_emendamento (yr_anno_emendamento, cd_project_code, pg_progressivo_anno_emendamento)
+    WHERE pg_progressivo_anno_emendamento IS NOT NULL;
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_anno_idx ON eplusop.ops_prg_eme_emendamento USING btree (yr_anno_emendamento);
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_project_code_idx ON eplusop.ops_prg_eme_emendamento USING btree (cd_project_code);
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_protocollo_idx ON eplusop.ops_prg_eme_emendamento USING btree (va_numero_protocollo);
@@ -1398,6 +1398,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_ist_allegato (
     ts_creazione timestamp DEFAULT now() NOT NULL,
     ts_ultimo_aggiornamento timestamp DEFAULT now() NOT NULL,
     id_utente_ultimo_aggiornamento uuid NULL,
+    progressivo int4 DEFAULT 1 NOT NULL,
 
     -- ============================
     -- Vincoli
@@ -1406,7 +1407,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_ist_allegato (
         PRIMARY KEY (id),
 
     CONSTRAINT ops_chk_ist_allegato_uk
-        UNIQUE (id_chk_ist, id_sezione, id_tipo_documento),
+        UNIQUE (id_chk_ist, id_sezione, id_tipo_documento, progressivo),
 
     CONSTRAINT ops_chk_ist_allegato_fl_ck
         CHECK (
@@ -1776,7 +1777,7 @@ AS SELECT v.id AS id_valore,
      JOIN ops_chk_mtd_campo c ON c.id = v.id_campo AND v.id_campo IS NOT NULL AND c.fl_attivo::text = 'YES'::text AND (c.dt_fine_validita IS NULL OR c.dt_fine_validita >= now())
      JOIN ops_chk_mtd_sezione s ON s.id = c.id_sezione
      JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo
-     JOIN ops_chk_mtd_tipo t ON t.id = g.id_tipo;
+     JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo;
 
 -----------------------------------------
 
@@ -3354,7 +3355,7 @@ AS SELECT DISTINCT chk_checklist.id_chk_ist AS id_ist,
      JOIN ops_chk_mtd_sezione s ON s.id = vs.id_sezione
      JOIN ops_chk_ist_checklist chk_checklist ON chk_checklist.id_entita_riferimento = chk_emendamento.id
      JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo
-     JOIN ops_chk_mtd_tipo t ON t.id = g.id_tipo AND t.tp_tipo::text = 'CHECKLIST'::text;
+     JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo AND t.tp_tipo::text = 'CHECKLIST'::text;
 
 -- eplusop.vw_ops_chk_valori_full source
 
@@ -3373,7 +3374,7 @@ AS SELECT v.id AS id_valore,
     s.cd_sezione,
     g.id AS id_gruppo,
     g.cd_gruppo,
-    g.id_tipo AS id_tipo,
+    s.id_tipo AS id_tipo,
     t.cd_tipo,
     v.vl_valore,
     v.vl_valore_iniziale,
@@ -3388,7 +3389,7 @@ AS SELECT v.id AS id_valore,
      JOIN ops_chk_mtd_campo c ON c.id = v.id_campo AND v.id_campo IS NOT NULL AND c.fl_attivo::text = 'YES'::text AND c.dt_inizio_validita <= now() AND (c.dt_fine_validita IS NULL OR c.dt_fine_validita >= now())
      JOIN ops_chk_mtd_sezione s ON s.id = c.id_sezione AND s.fl_attiva::text = 'YES'::text AND s.dt_inizio_validita <= now() AND (s.dt_fine_validita IS NULL OR s.dt_fine_validita >= now())
      JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo AND g.fl_attiva::text = 'YES'::text AND g.dt_inizio_validita <= now() AND (g.dt_fine_validita IS NULL OR g.dt_fine_validita >= now())
-     LEFT JOIN ops_chk_mtd_tipo t ON t.id = g.id_tipo
+     LEFT JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo
   ORDER BY s.nr_ordine, c.nr_ordine;
 
 CREATE OR REPLACE VIEW eplusop.vw_ops_chk_emendamenti_an
@@ -4411,9 +4412,7 @@ INSERT INTO eplusop.ops_chk_mtd_tipo
 (id, cd_tipo, dl_descrizione, tp_tipo, fl_richiede_allegati_destinatario, fl_richiede_protocollo, fl_minor_change, fl_richiede_emendamento, tp_invio_tipo_mail, id_tipo_doc_principale, id_oggetto, id_route, nr_ordine_visualizzazione, fl_disabilitato, ts_disabilitato)
 VALUES('2da82202-d59b-4bcf-84d4-7a78f5f57a64'::uuid, 'UNILAT_PV_BONARIA', 'Unilaterale presa visione bonaria', 'EMENDAMENTO', 'NO', 'NO', 'YES', 'NO', 'NESSUNA', 'e8a564fa-f322-44bf-a1dc-3ef03a7d738b'::uuid, NULL, NULL, 100, 'NO', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INTERIM_AMENDMENT', 'KA121 Interim Amendment – Proroga e Importo massimo della sovvenzione ', NULL, 'NO', NULL, NULL, NULL, 'KA121', 80, 'YES', '2026-04-03 10:48:37.056', NULL, '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid)
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('22697717-3770-4d36-b3ce-637b2c704e51'::uuid, 'EME_RV_KA121_INTERIM_AMENDMENT', 'KA121 Interim Amendment – Proroga e Importo massimo della sovvenzione ', NULL, 'NO', NULL, NULL, NULL, 'KA121', 80, 'YES', '2026-04-03 10:48:37.056', NULL)
 ON CONFLICT (id) DO UPDATE SET
 cd_gruppo = EXCLUDED.cd_gruppo,
 dl_gruppo = EXCLUDED.dl_gruppo,
@@ -4427,8 +4426,6 @@ nr_ordine = EXCLUDED.nr_ordine,
 fl_attiva = EXCLUDED.fl_attiva,
 dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
-id_tipo = EXCLUDED.id_tipo;
-
 INSERT INTO eplusop.ops_chk_mtd_gruppo
 
 (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita)
@@ -4470,9 +4467,7 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita;
 
 -- Gruppo checklist: regolarità formale e procedurale (prerequisito delle sezioni EME_CHK_FORM).
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('33c46d56-011c-4c9b-8870-c5d8efa14e85'::uuid, 'EME_CHK_FORM', 'Regolarità formale e procedurale', '<p>Verifiche formali e procedurali sull’emendamento.</p>', 'NO', NULL, NULL, NULL, NULL, 10, 'YES', '2026-02-20 14:24:22.189', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid)
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('33c46d56-011c-4c9b-8870-c5d8efa14e85'::uuid, 'EME_CHK_FORM', 'Regolarità formale e procedurale', '<p>Verifiche formali e procedurali sull’emendamento.</p>', 'NO', NULL, NULL, NULL, NULL, 10, 'YES', '2026-02-20 14:24:22.189', NULL)
 ON CONFLICT (id) DO UPDATE SET
 cd_gruppo = EXCLUDED.cd_gruppo,
 dl_gruppo = EXCLUDED.dl_gruppo,
@@ -4486,13 +4481,9 @@ nr_ordine = EXCLUDED.nr_ordine,
 fl_attiva = EXCLUDED.fl_attiva,
 dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
-id_tipo = EXCLUDED.id_tipo;
-
 -- Gruppo checklist EME_CHK relativo agli aspetti finanziari e di budget.
 -- UUID recuperato dalla configurazione originale REL10.0 - Emendamenti/02_dml/5 - Gruppi.sql.
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('afc03d09-56d0-43fd-9ba4-9e180732aabe'::uuid, 'EME_CHK_FIN', 'Aspetti finanziari e budget', '<p>Verifiche su impatti finanziari e variazioni di budget.</p>', 'NO', NULL, NULL, NULL, NULL, 30, 'YES', '2026-02-20 14:25:58.301', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid)
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('afc03d09-56d0-43fd-9ba4-9e180732aabe'::uuid, 'EME_CHK_FIN', 'Aspetti finanziari e budget', '<p>Verifiche su impatti finanziari e variazioni di budget.</p>', 'NO', NULL, NULL, NULL, NULL, 30, 'YES', '2026-02-20 14:25:58.301', NULL)
 ON CONFLICT (id) DO UPDATE SET
     cd_gruppo = EXCLUDED.cd_gruppo,
     dl_gruppo = EXCLUDED.dl_gruppo,
@@ -4506,13 +4497,9 @@ ON CONFLICT (id) DO UPDATE SET
     fl_attiva = EXCLUDED.fl_attiva,
     dt_inizio_validita = EXCLUDED.dt_inizio_validita,
     dt_fine_validita = EXCLUDED.dt_fine_validita,
-    id_tipo = EXCLUDED.id_tipo;
-
 -- Gruppo checklist EME_CHK per il cambio di composizione del partenariato.
 -- UUID e valori recuperati dalla configurazione originale REL10.0 - Emendamenti/02_dml/5 - Gruppi.sql.
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_PARTNER_CHANGE', 'Cambio composizione partenariato', '<p>Checklist istruttoria per emendamento relativo alla rinuncia o sostituzione di partner nel progetto KA210.</p>', 'NO', NULL, NULL, NULL, NULL, 60, 'YES', '2026-02-20 14:35:17.248', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid)
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('932739b8-9c67-48ed-bc08-0acd81fed8b7'::uuid, 'EME_CHK_PARTNER_CHANGE', 'Cambio composizione partenariato', '<p>Checklist istruttoria per emendamento relativo alla rinuncia o sostituzione di partner nel progetto KA210.</p>', 'NO', NULL, NULL, NULL, NULL, 60, 'YES', '2026-02-20 14:35:17.248', NULL)
 ON CONFLICT (id) DO UPDATE SET
     cd_gruppo = EXCLUDED.cd_gruppo,
     dl_gruppo = EXCLUDED.dl_gruppo,
@@ -4526,52 +4513,28 @@ ON CONFLICT (id) DO UPDATE SET
     fl_attiva = EXCLUDED.fl_attiva,
     dt_inizio_validita = EXCLUDED.dt_inizio_validita,
     dt_fine_validita = EXCLUDED.dt_fine_validita,
-    id_tipo = EXCLUDED.id_tipo;
-
 -- Gruppi EME_CHK ed EME_RV recuperati dalle configurazioni originali REL10.0.
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('c8ae447f-4ee4-4bb0-95ed-f233144efefa'::uuid, 'EME_CHK_ALLEGATI', 'Verifica documentale e allegati', '<p>Verifica completezza, coerenza e validità degli allegati caricati a supporto della richiesta di emendamento. Include controlli su firma digitale, corretto tipo documento e conformità ai requisiti della variazione.</p>', 'NO', NULL, NULL, NULL, NULL, 20, 'YES', '2026-02-23 13:27:58.342', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('c8ae447f-4ee4-4bb0-95ed-f233144efefa'::uuid, 'EME_CHK_ALLEGATI', 'Verifica documentale e allegati', '<p>Verifica completezza, coerenza e validità degli allegati caricati a supporto della richiesta di emendamento. Include controlli su firma digitale, corretto tipo documento e conformità ai requisiti della variazione.</p>', 'NO', NULL, NULL, NULL, NULL, 20, 'YES', '2026-02-23 13:27:58.342', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('bffd11f5-5a0e-474e-a1f9-4dd02a7473e9'::uuid, 'EME_CHK_CRIT', 'Criticità istruttorie e richieste integrazione', '<p>Segnalazione criticità e richieste integrazioni documentali.</p>', 'NO', NULL, NULL, NULL, NULL, 50, 'YES', '2026-02-20 14:26:18.300', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('bffd11f5-5a0e-474e-a1f9-4dd02a7473e9'::uuid, 'EME_CHK_CRIT', 'Criticità istruttorie e richieste integrazione', '<p>Segnalazione criticità e richieste integrazioni documentali.</p>', 'NO', NULL, NULL, NULL, NULL, 50, 'YES', '2026-02-20 14:26:18.300', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('3276469b-3e86-4d05-ad29-3cc91cf3e780'::uuid, 'EME_CHK_ENTE_ESTERNO', 'Verifica dati enti esterni di supporto', '<p>Verifiche su dati enti esterni di supporto</p>', 'NO', NULL, NULL, NULL, NULL, 70, 'YES', '2026-03-11 14:51:19.533', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('3276469b-3e86-4d05-ad29-3cc91cf3e780'::uuid, 'EME_CHK_ENTE_ESTERNO', 'Verifica dati enti esterni di supporto', '<p>Verifiche su dati enti esterni di supporto</p>', 'NO', NULL, NULL, NULL, NULL, 70, 'YES', '2026-03-11 14:51:19.533', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('935f79db-7f10-4b48-988b-c1fe1ec74fbd'::uuid, 'EME_CHK_GRP_PARERE_FINALE', 'Parere finale sulla continuazione del Progetto', NULL, 'NO', NULL, NULL, NULL, NULL, 199, 'YES', '2026-03-10 14:10:19.792', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('935f79db-7f10-4b48-988b-c1fe1ec74fbd'::uuid, 'EME_CHK_GRP_PARERE_FINALE', 'Parere finale sulla continuazione del Progetto', NULL, 'NO', NULL, NULL, NULL, NULL, 199, 'YES', '2026-03-10 14:10:19.792', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('21cbc379-c099-48e5-af93-3849bfd1950b'::uuid, 'EME_CHK_KA121_INTERIM_AMENDMENT', 'Verifica dati Proroga e Importo massimo della sovvenzione a seguito ridistribuzione dei fondi disponibili KA121', NULL, 'NO', NULL, NULL, NULL, NULL, 110, 'YES', '2026-03-11 16:00:38.290', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('21cbc379-c099-48e5-af93-3849bfd1950b'::uuid, 'EME_CHK_KA121_INTERIM_AMENDMENT', 'Verifica dati Proroga e Importo massimo della sovvenzione a seguito ridistribuzione dei fondi disponibili KA121', NULL, 'NO', NULL, NULL, NULL, NULL, 110, 'YES', '2026-03-11 16:00:38.290', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('0e97fb20-95d6-4f9d-978b-c836d10f9ab7'::uuid, 'EME_CHK_KA220', 'Verifica dati Ridistribuzione attività tra i partner e variazione importi relativi alle attività KA220', NULL, 'NO', NULL, NULL, NULL, NULL, 90, 'YES', '2026-03-11 15:09:03.211', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('0e97fb20-95d6-4f9d-978b-c836d10f9ab7'::uuid, 'EME_CHK_KA220', 'Verifica dati Ridistribuzione attività tra i partner e variazione importi relativi alle attività KA220', NULL, 'NO', NULL, NULL, NULL, NULL, 90, 'YES', '2026-03-11 15:09:03.211', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('48969747-29ae-4d77-8c31-22dbf0efce5b'::uuid, 'EME_CHK_MEMBRO_CONSORZIO', 'Verifica dati membri consorzio e partner', '<p>Verifiche su membri e partner del progetto.</p>', 'NO', NULL, NULL, NULL, NULL, 60, 'YES', '2026-03-11 14:22:01.764', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('48969747-29ae-4d77-8c31-22dbf0efce5b'::uuid, 'EME_CHK_MEMBRO_CONSORZIO', 'Verifica dati membri consorzio e partner', '<p>Verifiche su membri e partner del progetto.</p>', 'NO', NULL, NULL, NULL, NULL, 60, 'YES', '2026-03-11 14:22:01.764', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_MODIFICHE_PROGETTO', 'Verifica dati modifiche al progetto', NULL, 'NO', NULL, NULL, NULL, NULL, 100, 'YES', '2026-03-11 15:26:57.937', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('317ca74c-7785-4cd3-806d-7fe60eb06aca'::uuid, 'EME_CHK_MODIFICHE_PROGETTO', 'Verifica dati modifiche al progetto', NULL, 'NO', NULL, NULL, NULL, NULL, 100, 'YES', '2026-03-11 15:26:57.937', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_ORG', 'Dati progetto e organizzazione', '<p>Verifiche su beneficiari, partner, struttura progetto.</p>', 'NO', NULL, NULL, NULL, NULL, 40, 'YES', '2026-02-20 14:26:08.527', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('37264eaf-7eb9-42e9-9d0b-7a850dd8724f'::uuid, 'EME_CHK_ORG', 'Dati progetto e organizzazione', '<p>Verifiche su beneficiari, partner, struttura progetto.</p>', 'NO', NULL, NULL, NULL, NULL, 40, 'YES', '2026-02-20 14:26:08.527', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('a43bc6e3-965a-42d6-9cc4-aca619824825'::uuid, 'EME_CHK_REFERENTI_ORGANIZZAZIONE', 'Dati referenti organizzazione', '<p>Verifiche su referenti organizzazione progetto.</p>', 'NO', NULL, NULL, NULL, NULL, 50, 'YES', '2026-03-11 10:43:58.812', NULL, '2f9c03c3-5744-4eb8-bd32-63a4164ed3be'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('a43bc6e3-965a-42d6-9cc4-aca619824825'::uuid, 'EME_CHK_REFERENTI_ORGANIZZAZIONE', 'Dati referenti organizzazione', '<p>Verifiche su referenti organizzazione progetto.</p>', 'NO', NULL, NULL, NULL, NULL, 50, 'YES', '2026-03-11 10:43:58.812', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_CAMBIO_DATI_ORGANIZZAZIONE', 'Cambio Dati Organizzazione', '<p>
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_CAMBIO_DATI_ORGANIZZAZIONE', 'Cambio Dati Organizzazione', '<p>
   Per accedere a <strong>ORS</strong> utilizzare il seguente link:
 </p>
 
@@ -4600,27 +4563,17 @@ VALUES('456e00fe-524b-44c5-a868-9a47d27b30ec'::uuid, 'EME_RV_CAMBIO_DATI_ORGANIZ
 
 <p>
   e seguire le istruzioni caricando il documento.
-</p>', 'YES', NULL, NULL, NULL, NULL, 10, 'YES', '2026-02-24 22:16:58.226', NULL, '2da82202-d59b-4bcf-84d4-7a78f5f57a64'::uuid) ON CONFLICT DO NOTHING;
+</p>', 'YES', NULL, NULL, NULL, NULL, 10, 'YES', '2026-02-24 22:16:58.226', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('f423de10-56d6-42b2-aae7-f3c090544850'::uuid, 'EME_RV_CAMBIO_ENTE_ESTERNO_SUPPORTO', 'Cambio Ente Esterno di Supporto', '', 'NO', NULL, NULL, NULL, NULL, 40, 'YES', '2026-02-24 22:16:58.226', NULL, '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('f423de10-56d6-42b2-aae7-f3c090544850'::uuid, 'EME_RV_CAMBIO_ENTE_ESTERNO_SUPPORTO', 'Cambio Ente Esterno di Supporto', '', 'NO', NULL, NULL, NULL, NULL, 40, 'YES', '2026-02-24 22:16:58.226', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('ab132d4c-237b-49c2-897d-cfe1713f4672'::uuid, 'EME_RV_CAMBIO_MEMBRO_CONSORZIO', 'Cambio Membro Consorzio', '', 'NO', NULL, NULL, NULL, NULL, 30, 'YES', '2026-02-24 22:16:58.226', NULL, '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('ab132d4c-237b-49c2-897d-cfe1713f4672'::uuid, 'EME_RV_CAMBIO_MEMBRO_CONSORZIO', 'Cambio Membro Consorzio', '', 'NO', NULL, NULL, NULL, NULL, 30, 'YES', '2026-02-24 22:16:58.226', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('7f0328ee-466e-4ae1-ba7f-0ad51f323dff'::uuid, 'EME_RV_CAMBIO_REFERENTI_ORGANIZZAZIONE', 'Cambio Referenti Organizzazione', '', 'YES', NULL, NULL, NULL, NULL, 20, 'YES', '2026-02-24 22:16:58.226', NULL, '2da82202-d59b-4bcf-84d4-7a78f5f57a64'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('7f0328ee-466e-4ae1-ba7f-0ad51f323dff'::uuid, 'EME_RV_CAMBIO_REFERENTI_ORGANIZZAZIONE', 'Cambio Referenti Organizzazione', '', 'YES', NULL, NULL, NULL, NULL, 20, 'YES', '2026-02-24 22:16:58.226', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('d1b7d493-4616-4d7f-b5ea-d6d86b056bbd'::uuid, 'EME_RV_KA220_VARIAZIONE_BUDGET', 'KA220 – Importi categorie di budget a seguito di richiesta variazione di attività o variazioni importi relativi ai work-package', '', 'NO', NULL, NULL, NULL, 'KA220', 60, 'YES', '2026-02-24 22:16:58.226', NULL, '5bd83e55-8abf-4041-926a-40eb6f5148cd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('d1b7d493-4616-4d7f-b5ea-d6d86b056bbd'::uuid, 'EME_RV_KA220_VARIAZIONE_BUDGET', 'KA220 – Importi categorie di budget a seguito di richiesta variazione di attività o variazioni importi relativi ai work-package', '', 'NO', NULL, NULL, NULL, 'KA220', 60, 'YES', '2026-02-24 22:16:58.226', NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.ops_chk_mtd_gruppo
-(id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita, id_tipo)
-VALUES('18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_MODIFICHE_PROGETTO', 'Modifiche al progetto', '', 'NO', NULL, NULL, NULL, NULL, 70, 'YES', '2026-02-24 22:16:58.226', NULL, '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.ops_chk_mtd_gruppo (id, cd_gruppo, dl_gruppo, nt_html_info, fl_propagabile_multi_progetto, yr_call, cd_round, cd_settore, cd_ka, nr_ordine, fl_attiva, dt_inizio_validita, dt_fine_validita) VALUES ('18e8a013-1c87-47a7-a77e-c67b2202f777'::uuid, 'EME_RV_MODIFICHE_PROGETTO', 'Modifiche al progetto', '', 'NO', NULL, NULL, NULL, NULL, 70, 'YES', '2026-02-24 22:16:58.226', NULL) ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
 
@@ -4641,7 +4594,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4663,7 +4615,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4685,7 +4636,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4707,7 +4657,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4729,7 +4678,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4751,7 +4699,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4773,7 +4720,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4795,7 +4741,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4817,7 +4762,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4839,7 +4783,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4861,7 +4804,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4883,7 +4825,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4905,7 +4846,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4927,7 +4867,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4949,7 +4888,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4971,7 +4909,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -4993,7 +4930,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5015,7 +4951,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5037,7 +4972,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5059,7 +4993,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5081,7 +5014,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5103,7 +5035,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5125,7 +5056,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5147,7 +5077,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5169,7 +5098,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5191,7 +5119,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5213,7 +5140,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5235,7 +5161,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5257,7 +5182,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 
@@ -5281,7 +5205,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5303,7 +5226,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5325,7 +5247,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5347,7 +5268,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5369,7 +5289,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5391,7 +5310,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5413,7 +5331,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5435,7 +5352,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5457,7 +5373,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5479,7 +5394,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5501,7 +5415,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 
@@ -5525,7 +5438,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5547,7 +5459,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5569,7 +5480,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5591,7 +5501,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5613,7 +5522,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5635,7 +5543,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5657,7 +5564,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5679,7 +5585,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5701,7 +5606,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5723,7 +5627,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5745,7 +5648,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5767,7 +5669,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5789,7 +5690,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5811,7 +5711,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5833,7 +5732,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5855,7 +5753,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5877,7 +5774,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5899,7 +5795,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5921,7 +5816,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5943,7 +5837,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5965,7 +5858,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -5987,7 +5879,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -6009,7 +5900,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -6031,7 +5921,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -6053,7 +5942,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -6075,7 +5963,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 INSERT INTO eplusop.ops_chk_mtd_sezione
@@ -6097,7 +5984,6 @@ dt_inizio_validita = EXCLUDED.dt_inizio_validita,
 dt_fine_validita = EXCLUDED.dt_fine_validita,
 ts_disabilitazione = EXCLUDED.ts_disabilitazione,
 fl_duplicabile = EXCLUDED.fl_duplicabile,
-id_tipo = EXCLUDED.id_tipo,
 fl_abilita_reject = EXCLUDED.fl_abilita_reject;
 
 -- Allegati checklist: inseriti dopo la definizione delle sezioni referenziate.
