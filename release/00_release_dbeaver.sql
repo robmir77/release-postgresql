@@ -419,8 +419,7 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo_rule (
         CHECK (fl_obbligatorio_risultante IN ('YES','NO')),
 
     CONSTRAINT ops_chk_mtd_campo_rule_validita_ck
-        CHECK (dt_fine_validita IS NULL OR dt_fine_validita >= dt_inizio_validita),
-
+        CHECK (dt_fine_validita IS NULL OR dt_fine_validita >= dt_inizio_validita)
 );
 
 -- ============================
