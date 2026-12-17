@@ -4971,6 +4971,15 @@ VALUES ('b433b645-38d7-45ba-90fc-6ee3b6662be3'::uuid, 'aeb6f2d5-5c5d-4106-be6f-4
 INSERT INTO eplusop.ops_chk_mtd_sezione
 (id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
 VALUES ('a4908423-68fd-4952-be53-864648278a81'::uuid, '6e9db05f-0d6b-442a-9bcd-ffb79ed7054b'::uuid, 'RIP_PRO_CHK_REPORT_ASSENTE', 'Report assente', 10, 'YES', 'NO', 'NO', NULL, '2026-04-23 15:56:59.224', NULL, NULL, 'NO', '5f1474c6-a9ca-4c79-882b-d894400437b2'::uuid, 'NO') ON CONFLICT DO NOTHING;
+/* Tipi documento RIP richiesti dagli allegati checklist: devono precedere la FK. */
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid, 'RIP_FILE_REPORT', 'Caricamento file report intermedio', 'File PDF del report intermedio caricato manualmente o acquisito da PMM', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'RIP_CHKLIST_FILE', 'Checklist valutazione report', 'File checklist Myerasmus del report', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
 INSERT INTO eplusop.ops_chk_mtd_sezione_allegato
 (id, id_sezione, id_tipo_documento, fl_obbligatorio, fl_richiede_firma, fl_sostituibile, nr_ordine, nt_note, dt_inizio_validita, dt_fine_validita)
 VALUES ('13a08292-5db5-42ec-ba89-7c0fcd40f61f'::uuid, 'c2c1e1ae-87ae-4d2b-9c70-9c84321b7d3f'::uuid, 'f9fe7389-f712-4f54-a154-e552c0ba7ec8'::uuid, 'NO', 'NO', 'YES', 90, 'Delega PER TUTTE LE VARIAZIONI', '2026-02-16 17:59:53.254', NULL) ON CONFLICT DO NOTHING;
@@ -7901,13 +7910,9 @@ VALUES ('6cf69bb0-a942-4023-978d-535cb71d6339'::uuid, 'f8a7ca4f-3f5d-4d30-be7d-f
    Inseriti qui perché gli allegati hanno una FK verso apl_mtd_doc_tipi_documento.
    Le stesse configurazioni sono presenti anche nel modulo documenti/report:
    ON CONFLICT DO NOTHING rende sicura la ripetizione. */
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid, 'RIP_FILE_REPORT', 'Caricamento file report intermedio', 'File PDF del report intermedio caricato manualmente o acquisito da PMM', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 
-INSERT INTO eplusop.apl_mtd_doc_tipi_documento
-(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
-VALUES('7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'RIP_CHKLIST_FILE', 'Checklist valutazione report', 'File checklist Myerasmus del report', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+
 
 /* Dipendenze della configurazione allegati emendamenti.
    Anticipate rispetto alle associazioni apl_mtd_doc_tipidoc_path,
