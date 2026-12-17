@@ -259,3 +259,196 @@ SELECT
             THEN 'WARNING - test PostgreSQL 17.x; resta da verificare PostgreSQL 12.4'
         ELSE 'ERROR - versione PostgreSQL fuori perimetro'
     END AS esito_ambiente;
+
+
+-- ============================================================
+-- 12. REPORT UNICO COPIABILE
+-- Restituisce un solo result set con una sola colonna testuale.
+-- In DBeaver: copiare il contenuto della cella "report_testuale".
+-- Le sezioni precedenti restano disponibili come result set analitici.
+-- ============================================================
+WITH righe AS (
+    SELECT 0 AS sezione, 0 AS ordinamento,
+           'POST-FLIGHT EPLUSOP'::text AS riga
+    UNION ALL
+    SELECT 0, 1, 'Database: ' || current_database()
+    UNION ALL
+    SELECT 0, 2, 'Schema eplusop: ' ||
+           CASE WHEN EXISTS (SELECT 1 FROM information_schema.schemata WHERE schema_name='eplusop')
+                THEN 'PRESENTE' ELSE 'ASSENTE' END
+    UNION ALL
+    SELECT 0, 3, 'Versione PostgreSQL: ' || current_setting('server_version')
+    UNION ALL
+    SELECT 0, 4, '------------------------------------------------------------'
+
+    UNION ALL
+    SELECT 1, 0, '[1] INVENTARIO OGGETTI'
+    UNION ALL
+    SELECT 1, 1, format('tipo=%s | descrizione=%s | totale=%s',
+           c.relkind,
+           CASE c.relkind WHEN 'r' THEN 'TABELLA' WHEN 'p' THEN 'TABELLA PARTIZIONATA'
+             WHEN 'v' THEN 'VISTA' WHEN 'm' THEN 'VISTA MATERIALIZZATA'
+             WHEN 'S' THEN 'SEQUENZA' WHEN 'f' THEN 'TABELLA FOREIGN'
+             ELSE c.relkind::text END,
+           count(*))
+    FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='eplusop'
+    GROUP BY c.relkind
+
+    UNION ALL
+    SELECT 2, 0, '[2] RIEPILOGO VINCOLI'
+    UNION ALL
+    SELECT 2, 1, format('tipo=%s | totale=%s | non_validati=%s',
+           CASE con.contype WHEN 'c' THEN 'CHECK' WHEN 'f' THEN 'FOREIGN KEY'
+             WHEN 'p' THEN 'PRIMARY KEY' WHEN 'u' THEN 'UNIQUE'
+             WHEN 'x' THEN 'EXCLUSION' ELSE con.contype::text END,
+           count(*), count(*) FILTER (WHERE NOT con.convalidated))
+    FROM pg_constraint con JOIN pg_namespace n ON n.oid=con.connamespace
+    WHERE n.nspname='eplusop'
+    GROUP BY con.contype
+
+    UNION ALL
+    SELECT 3, 0, '[3] VINCOLI NON VALIDATI'
+    UNION ALL
+    SELECT 3, 1, format('tabella=%s | vincolo=%s | definizione=%s',
+           con.conrelid::regclass, con.conname, pg_get_constraintdef(con.oid))
+    FROM pg_constraint con
+    WHERE con.connamespace='eplusop'::regnamespace AND NOT con.convalidated
+    UNION ALL
+    SELECT 3, 2, 'Nessun vincolo non validato.'
+    WHERE NOT EXISTS (SELECT 1 FROM pg_constraint
+      WHERE connamespace='eplusop'::regnamespace AND NOT convalidated)
+
+    UNION ALL
+    SELECT 4, 0, '[4] TABELLE APPLICATIVE - STIMA RIGHE'
+    UNION ALL
+    SELECT 4, 1, format('%s | stima_righe=%s',
+           c.relname, CASE WHEN c.reltuples < 0 THEN 'NON DISPONIBILE'
+                           ELSE c.reltuples::bigint::text END)
+    FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='eplusop' AND c.relkind IN ('r','p')
+      AND (c.relname LIKE 'ops_chk_%' OR c.relname LIKE 'ops_prg_rip_%'
+        OR c.relname LIKE 'rol_mtd_pfl_%' OR c.relname LIKE 'apl_mtd_doc_%'
+        OR c.relname='ops_pic_cfg_tipo_richieste')
+
+    UNION ALL
+    SELECT 5, 0, '[5] OGGETTI ATTESI'
+    UNION ALL
+    SELECT 5, 1, format('%s | famiglia=%s | obbligatorieta=%s | esito=%s',
+           a.nome, a.famiglia, a.obbligatorieta,
+           CASE WHEN to_regclass('eplusop.'||a.nome) IS NOT NULL THEN 'PRESENTE'
+             WHEN a.obbligatorieta='CORE' THEN 'ERROR - ASSENTE'
+             ELSE 'WARNING - ASSENTE/CONDIZIONALE' END)
+    FROM (VALUES
+      ('rol_mtd_pfl_functions','Sicurezza e navigazione','CORE'),
+      ('rol_mtd_pfl_routes','Sicurezza e navigazione','CORE'),
+      ('ops_chk_mtd_tipo','Metadati checklist/emendamenti','CORE'),
+      ('ops_chk_mtd_gruppo','Metadati checklist/emendamenti','CORE'),
+      ('ops_chk_mtd_sezione','Metadati checklist/emendamenti','CORE'),
+      ('ops_chk_mtd_campo','Metadati checklist/emendamenti','CORE'),
+      ('ops_chk_mtd_campo_rule','Metadati checklist/emendamenti','CORE'),
+      ('ops_chk_mtd_stato','Metadati checklist/emendamenti','CORE'),
+      ('ops_chk_mtd_workflow','Metadati checklist/emendamenti','CORE'),
+      ('ops_chk_mtd_sezione_allegato','Metadati checklist/emendamenti','CORE'),
+      ('ops_chk_ist','Istanze checklist/emendamenti','CONDIZIONALE'),
+      ('ops_chk_ist_stato','Istanze checklist/emendamenti','CONDIZIONALE'),
+      ('ops_chk_ist_valore','Istanze checklist/emendamenti','CONDIZIONALE'),
+      ('ops_chk_ist_checklist','Istanze checklist/emendamenti','CONDIZIONALE'),
+      ('ops_chk_ist_allegato','Istanze checklist/emendamenti','CONDIZIONALE'),
+      ('ops_chk_ist_propagazione','Istanze checklist/emendamenti','CONDIZIONALE'),
+      ('ops_chk_cfg_abilitazioni_sezione','Configurazioni checklist/emendamenti','CONDIZIONALE'),
+      ('ops_chk_cfg_tipo_sezione','Configurazioni checklist/emendamenti','CONDIZIONALE'),
+      ('ops_chk_cfg_variazione_sezione','Configurazioni checklist/emendamenti','CONDIZIONALE'),
+      ('ops_prg_rip_cfg_reports_intermedi','Report intermedi RIP','CORE'),
+      ('ops_prg_rip_distinte','Report intermedi RIP','CONDIZIONALE'),
+      ('ops_prg_rip_reports_intermedi','Report intermedi RIP','CONDIZIONALE'),
+      ('apl_mtd_doc_tipi_documento','Documenti','CORE'),
+      ('apl_mtd_doc_path_sharepoint','Documenti e SharePoint','CORE'),
+      ('apl_mtd_doc_tipidoc_path','Documenti e SharePoint','CORE'),
+      ('ops_pic_cfg_tipo_richieste','Registro richieste','CORE')
+    ) AS a(nome,famiglia,obbligatorieta)
+
+    UNION ALL
+    SELECT 6, 0, '[6] ROTTA BACKEND CANCELLAZIONE ALLEGATI'
+    UNION ALL
+    SELECT 6, 1, format('id=%s | route=%s | tipo=%s | entry_point=%s | function=%s | logical_deletion=%s | unprotected=%s | esito=%s',
+           id, pt_route, tp_route, tp_is_entry_point, id_function,
+           tp_logical_deletion, fl_unprotected,
+           CASE WHEN tp_route='backend' AND tp_is_entry_point='NO'
+             AND tp_logical_deletion='NO' AND fl_unprotected='NO' THEN 'OK'
+             ELSE 'WARNING - VERIFICARE ATTRIBUTI' END)
+    FROM eplusop.rol_mtd_pfl_routes
+    WHERE pt_route LIKE '/api/emendamenti/variazioni/attachments/delete/%'
+    UNION ALL
+    SELECT 6, 2, 'ERROR - ROTTA NON TROVATA.'
+    WHERE NOT EXISTS (SELECT 1 FROM eplusop.rol_mtd_pfl_routes
+      WHERE pt_route LIKE '/api/emendamenti/variazioni/attachments/delete/%')
+
+    UNION ALL
+    SELECT 7, 0, '[7] ROTTE CON FUNZIONI MANCANTI'
+    UNION ALL
+    SELECT 7, 1, format('id_rotta=%s | route=%s | id_function=%s',
+           r.id, r.pt_route, r.id_function)
+    FROM eplusop.rol_mtd_pfl_routes r
+    LEFT JOIN eplusop.rol_mtd_pfl_functions f ON f.id=r.id_function
+    WHERE r.id_function IS NOT NULL AND f.id IS NULL
+    UNION ALL
+    SELECT 7, 2, 'Nessuna rotta con funzione mancante.'
+    WHERE NOT EXISTS (SELECT 1 FROM eplusop.rol_mtd_pfl_routes r
+      LEFT JOIN eplusop.rol_mtd_pfl_functions f ON f.id=r.id_function
+      WHERE r.id_function IS NOT NULL AND f.id IS NULL)
+
+    UNION ALL
+    SELECT 8, 0, '[8] VISTE APPLICATIVE'
+    UNION ALL
+    SELECT 8, 1, table_name FROM information_schema.views
+    WHERE table_schema='eplusop'
+    UNION ALL
+    SELECT 8, 2, 'Nessuna vista presente.'
+    WHERE NOT EXISTS (SELECT 1 FROM information_schema.views WHERE table_schema='eplusop')
+
+    UNION ALL
+    SELECT 9, 0, '[9] FUNZIONI E PROCEDURE'
+    UNION ALL
+    SELECT 9, 1, format('%s | tipo=%s | ritorno=%s', routine_name, routine_type, data_type)
+    FROM information_schema.routines WHERE routine_schema='eplusop'
+    UNION ALL
+    SELECT 9, 2, 'Nessuna funzione/procedura presente.'
+    WHERE NOT EXISTS (SELECT 1 FROM information_schema.routines WHERE routine_schema='eplusop')
+
+    UNION ALL
+    SELECT 10, 0, '[10] INDICI NON VALIDI'
+    UNION ALL
+    SELECT 10, 1, format('tabella=%s | indice=%s | definizione=%s',
+           t.relname, ci.relname, pg_get_indexdef(i.indexrelid))
+    FROM pg_index i
+    JOIN pg_class ci ON ci.oid=i.indexrelid
+    JOIN pg_class t ON t.oid=i.indrelid
+    JOIN pg_namespace n ON n.oid=t.relnamespace
+    WHERE n.nspname='eplusop' AND (NOT i.indisvalid OR NOT i.indisready)
+    UNION ALL
+    SELECT 10, 2, 'Nessun indice non valido.'
+    WHERE NOT EXISTS (
+      SELECT 1 FROM pg_index i JOIN pg_class t ON t.oid=i.indrelid
+      JOIN pg_namespace n ON n.oid=t.relnamespace
+      WHERE n.nspname='eplusop' AND (NOT i.indisvalid OR NOT i.indisready))
+
+    UNION ALL
+    SELECT 11, 0, '[11] RIEPILOGO FINALE'
+    UNION ALL
+    SELECT 11, 1, format('tabelle=%s | viste=%s | foreign_key=%s | vincoli_non_validati=%s | indici_non_validi=%s',
+      (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='eplusop' AND c.relkind IN ('r','p')),
+      (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='eplusop' AND c.relkind='v'),
+      (SELECT count(*) FROM pg_constraint con JOIN pg_namespace n ON n.oid=con.connamespace WHERE n.nspname='eplusop' AND con.contype='f'),
+      (SELECT count(*) FROM pg_constraint con JOIN pg_namespace n ON n.oid=con.connamespace WHERE n.nspname='eplusop' AND NOT con.convalidated),
+      (SELECT count(*) FROM pg_index i JOIN pg_class ci ON ci.oid=i.indexrelid JOIN pg_namespace ni ON ni.oid=ci.relnamespace WHERE ni.nspname='eplusop' AND (NOT i.indisvalid OR NOT i.indisready)))
+    UNION ALL
+    SELECT 11, 2, 'Esito ambiente: ' ||
+      CASE WHEN current_setting('server_version_num')::integer BETWEEN 120000 AND 129999
+        THEN 'OK - PostgreSQL 12.x'
+        WHEN current_setting('server_version_num')::integer BETWEEN 170000 AND 179999
+        THEN 'WARNING - test PostgreSQL 17.x; resta da verificare PostgreSQL 12.4'
+        ELSE 'ERROR - versione fuori perimetro' END
+)
+SELECT string_agg(riga, E'\\n' ORDER BY sezione, ordinamento, riga) AS report_testuale
+FROM righe;
