@@ -450,5 +450,5 @@ WITH righe AS (
         THEN 'WARNING - test PostgreSQL 17.x; resta da verificare PostgreSQL 12.4'
         ELSE 'ERROR - versione fuori perimetro' END
 )
-SELECT string_agg(riga, E'\\n' ORDER BY sezione, ordinamento, riga) AS report_testuale
+SELECT string_agg(riga, E'\n' ORDER BY sezione, ordinamento, riga) AS report_testuale
 FROM righe;
