@@ -269,7 +269,22 @@ SELECT
 -- In DBeaver: copiare il contenuto della cella "report_testuale".
 -- Le sezioni precedenti restano disponibili come result set analitici.
 -- ============================================================
-WITH righe AS (
+WITH template_attesi(id, cd_code) AS (
+    VALUES
+      ('57d61bf3-665a-488d-b8e1-acf8772da298'::uuid, 'EME_BILAT_FIRMA_DG'),
+      ('cb3aea0f-1316-49ac-a966-aee4222e6987'::uuid, 'EME_DECRETO'),
+      ('070af1ef-c41f-4b82-9121-f7296ea9877c'::uuid, 'EME_LETTERA_RIFIUTO'),
+      ('6230bb2b-f4a7-4ecf-8256-34ab8273e398'::uuid, 'EME_UNILAT_PV_BONARIA'),
+      ('bfda0a11-05c1-4501-8ae2-3f9ef46b199d'::uuid, 'EME_UNILAT_PV_COORD'),
+      ('25fd5f9d-6c96-4a06-a3cf-1358c628c5e9'::uuid, 'RIP_CHECKLIST'),
+      ('aa7d41ae-4f21-4424-a805-2595cdb7c5d2'::uuid, 'RIP_COMUNICAZIONE_ESITO_PROGRESS'),
+      ('c7d960e7-ae3b-431a-9e2d-ea72ef3ce3f8'::uuid, 'RIP_RIC_INT'),
+      ('bb955592-65bc-4157-a174-cc383d60b8c9'::uuid, 'RIP_SOLL_INV_RPT'),
+      ('45bca277-7b81-48c6-88e0-7602b9658c31'::uuid, 'RIP_SOLL_RETT_RPT'),
+      ('b9d93d08-3289-4c65-9a4e-6b6218fb661d'::uuid, 'RIP_SOLL_ULTIM_INV_RPT'),
+      ('f428f17d-2cc6-4a53-ac49-423220acb341'::uuid, 'RIP_SOLL_ULTIM_RPT')
+),
+righe AS (
     SELECT 0 AS sezione, 0 AS ordinamento,
            'POST-FLIGHT EPLUSOP'::text AS riga
     UNION ALL
@@ -438,14 +453,18 @@ WITH righe AS (
     UNION ALL
     SELECT 11, 0, '[11] VERIFICA TEMPLATE REPORT/EMAIL'
     UNION ALL
-    SELECT 11, 1, format('righe=%s | codici_distinti=%s | UUID_distinti=%s | esito=%s',
+    SELECT 11, 1, format('attesi=%s | presenti=%s | codici_coerenti=%s | UUID_distinti=%s | totale_tabella=%s | esito=%s',
+      (SELECT count(*) FROM template_attesi),
+      (SELECT count(*) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id),
+      (SELECT count(*) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id AND t.cd_code=a.cd_code),
+      (SELECT count(DISTINCT t.id) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id),
       (SELECT count(*) FROM eplusop.apl_mtd_rpt_template),
-      (SELECT count(DISTINCT cd_code) FROM eplusop.apl_mtd_rpt_template),
-      (SELECT count(DISTINCT id) FROM eplusop.apl_mtd_rpt_template),
-      CASE WHEN (SELECT count(*) FROM eplusop.apl_mtd_rpt_template)=12
-             AND (SELECT count(DISTINCT cd_code) FROM eplusop.apl_mtd_rpt_template)=12
-             AND (SELECT count(DISTINCT id) FROM eplusop.apl_mtd_rpt_template)=12
-           THEN 'OK - 12 template univoci' ELSE 'WARNING - verificare numero o duplicati' END)
+      CASE WHEN (SELECT count(*) FROM template_attesi)=12
+             AND (SELECT count(*) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id)=12
+             AND (SELECT count(*) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id AND t.cd_code=a.cd_code)=12
+             AND (SELECT count(DISTINCT t.id) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id)=12
+           THEN 'OK - 12 template estratti presenti; gli altri sono ammessi'
+           ELSE 'WARNING - verificare i 12 template estratti' END)
     UNION ALL
     SELECT 12, 0, '[12] RIEPILOGO FINALE'
     UNION ALL
