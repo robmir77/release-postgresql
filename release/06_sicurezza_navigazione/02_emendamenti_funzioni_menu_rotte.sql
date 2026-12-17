@@ -198,9 +198,12 @@ INSERT INTO eplusop.rol_mtd_pfl_routes
 VALUES('b6f63d5e-0972-4441-820e-e35a1c013ec2'::uuid, '/api/emendamenti/progetto/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 -- FUORI PERIMETRO: rotte request-integration gestite da altro team; rilascio a carico di Aizoon.
+-- FUORI PERIMETRO: gestione e rilascio a carico di Aizoon.
+/* A CARICO DI AIZOON - INSERT ESCLUSA DAL RILASCIO.
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
 VALUES('e3bfa9d5-48d5-4faa-98d9-d07e5d71c0d8'::uuid, '/api/emendamenti/request-integration/**', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+*/
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
