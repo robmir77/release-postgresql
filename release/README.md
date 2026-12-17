@@ -87,3 +87,36 @@ La versione di produzione di riferimento resta PostgreSQL 12.4. Il pre-flight am
 - **Verifica statica:** tabella creata una sola volta nel modulo incrementale e nel consolidato; la tabella padre `ops_chk_mtd_campo` viene creata prima; il DDL e la FK precedono gli INSERT di configurazione. Il test effettivo resta da eseguire su Docker.
 - **Commit DDL modulare:** `4dae04b01dd78ffb81b004e6748e588243469326`.
 - **Commit consolidato DBeaver:** `81a463e004305d6c74116177d6d2658d9ddd1dcf`.
+
+## Riallineamento configurazioni con estrazioni TEST (2026-12-17)
+
+Confrontate le 14 tabelle distinte estratte dall'ambiente TEST (i file 06 e 15 rappresentano la stessa tabella `ops_chk_mtd_campo_calcolo`). Il confronto è stato effettuato su UUID e valori delle colonne, tenendo conto dei DEFAULT DDL dove una colonna non era esplicitata negli INSERT.
+
+| Tabella | Record TEST |
+|---|---:|
+| `ops_chk_mtd_tipo` | 15 |
+| `ops_chk_mtd_gruppo` | 50 |
+| `ops_chk_mtd_sezione` | 95 |
+| `ops_chk_mtd_campo` | 404 |
+| `ops_chk_mtd_campo_rule` | 66 |
+| `ops_chk_mtd_campo_calcolo` | 11 |
+| `ops_chk_mtd_sezione_allegato` | 90 |
+| `ops_chk_cfg_abilitazioni_sezione` | 365 |
+| `ops_chk_mtd_stato` | 12 |
+| `ops_prg_rip_cfg_reports_intermedi` | 33 |
+| `ops_prg_rip_giudizio` | 6 |
+| `ops_prg_rip_tipo_report` | 4 |
+| `ops_prg_rip_stati_wp` | 5 |
+| `ops_prg_mtd_tipologia_pagamento` | 2 |
+| **Totale** | **1.158** |
+
+Esito del riallineamento statico: per tutte le tabelle i record degli script corrispondono alle estrazioni TEST per UUID e valori; nessun record mancante, extra o duplicato. Verificati anche i riferimenti interni tra tipologie, gruppi, sezioni, campi, regole, calcoli, allegati, abilitazioni e tipi documento. La FK di `ops_prg_rip_cfg_reports_intermedi.id_tipo_report` punta a `ops_chk_mtd_tipo`.
+
+File aggiornati su `main`:
+- `03_emendamenti/02_configurazioni_emendamenti.sql`
+- `04_report/00_checklist_report.sql`
+- `04_report/01_configurazioni_report.sql`
+- `00_release_dbeaver.sql` (script unico sincronizzato con i moduli)
+
+Le estrazioni originali in `estrazioni_test/` non sono state modificate. La verifica è statica sui file Git: resta da eseguire il rilascio sulla replica Docker PostgreSQL 17.12, il post-flight e la verifica finale su PostgreSQL 12.4.
+
