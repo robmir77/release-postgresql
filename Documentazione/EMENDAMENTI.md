@@ -3058,7 +3058,7 @@ Definisce i gruppi di sezioni (es. gruppi di checklist, gruppi di variazione).
 - `fl_attiva`: Flag YES/NO per stato attivo
 - `yr_call`, `cd_round`, `cd_settore`, `cd_ka`: Ambito applicativo (NULL = wildcard)
 - `dt_inizio_validita`, `dt_fine_validita`: Periodo di validità
-- `id_tipo`: FK al tipo di emendamento
+- Il gruppo non contiene un riferimento diretto al tipo: l'associazione al tipo è gestita dalla sezione tramite `ops_chk_mtd_sezione.id_tipo`.
 
 #### ops_chk_mtd_sezione
 Definisce le sezioni all'interno dei gruppi.
@@ -3066,6 +3066,7 @@ Definisce le sezioni all'interno dei gruppi.
 **Colonne principali**:
 - `id`: UUID identificativo
 - `id_gruppo`: FK a `ops_chk_mtd_gruppo`
+- `id_tipo`: tipo di emendamento/checklist associato alla sezione (NULL quando non specificato)
 - `cd_sezione`: Codice della sezione (es. EME_CHK_FORM_COMPLETEZZA, EME_RV_DATI_ORG_IBAN)
 - `dl_descrizione`: Descrizione della sezione
 - `nr_ordine`: Ordine di visualizzazione
@@ -3138,9 +3139,9 @@ Definisce le regole di validazione per i campi (incluso cross-field rules).
 
 **Colonne principali**:
 - `id`: UUID identificativo
-- `id_campo`: FK a `ops_chk_mtd_campo` (NULL per regole cross-campo)
-- `id_sezione`: FK a `ops_chk_mtd_sezione` (usato per regole cross-campo)
-- `cd_campo_condizione`: Codice campo condizionante
+- `id_campo`: riferimento al campo target (NULL per regole cross-campo)
+- `id_sezione`: sezione di riferimento per regole cross-campo (NULL per regole a livello campo)
+- `cd_campo_condizione`: codice del campo condizionante (NULL quando la condizione è definita a livello sezione)
 - `vl_condizione`: Valore condizione o operatore (es. AT_LEAST_ONE_OF(...))
 - `tp_dato_risultante`: Tipo dato risultante
 - `ds_query_sql_risultante`: Query o messaggio errore
@@ -3233,4 +3234,4 @@ WHERE NOT EXISTS (
 ```
 
 ---
-*Ultimo aggiornamento: 2 Dicembre 2026*
+*Ultimo aggiornamento: 17 Dicembre 2026*
