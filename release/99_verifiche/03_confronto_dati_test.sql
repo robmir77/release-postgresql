@@ -16072,88 +16072,88 @@ WITH differenze AS (
   ) x
   UNION ALL
   SELECT 'ops_chk_mtd_tipo'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_chk_mtd_tipo EXCEPT ALL SELECT * FROM eplusop.ops_chk_mtd_tipo) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_tipo t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_tipo t) x
   UNION ALL
   SELECT 'ops_chk_mtd_tipo'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_chk_mtd_tipo EXCEPT ALL SELECT * FROM cmp_ops_chk_mtd_tipo) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_tipo t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_tipo t) x
   UNION ALL
   SELECT 'ops_chk_mtd_gruppo'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_chk_mtd_gruppo EXCEPT ALL SELECT * FROM eplusop.ops_chk_mtd_gruppo) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_gruppo t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_gruppo t) x
   UNION ALL
   SELECT 'ops_chk_mtd_gruppo'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_chk_mtd_gruppo EXCEPT ALL SELECT * FROM cmp_ops_chk_mtd_gruppo) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_gruppo t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_gruppo t) x
   UNION ALL
   SELECT 'ops_chk_mtd_sezione'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_chk_mtd_sezione EXCEPT ALL SELECT * FROM eplusop.ops_chk_mtd_sezione) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_sezione t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_sezione t) x
   UNION ALL
   SELECT 'ops_chk_mtd_sezione'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_chk_mtd_sezione EXCEPT ALL SELECT * FROM cmp_ops_chk_mtd_sezione) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_sezione t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_sezione t) x
   UNION ALL
   SELECT 'ops_chk_mtd_campo'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_chk_mtd_campo EXCEPT ALL SELECT * FROM eplusop.ops_chk_mtd_campo) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_campo t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_campo t) x
   UNION ALL
   SELECT 'ops_chk_mtd_campo'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_chk_mtd_campo EXCEPT ALL SELECT * FROM cmp_ops_chk_mtd_campo) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_campo t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_campo t) x
   UNION ALL
   SELECT 'ops_chk_mtd_campo_rule'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_chk_mtd_campo_rule EXCEPT ALL SELECT * FROM eplusop.ops_chk_mtd_campo_rule) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_campo_rule t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_campo_rule t) x
   UNION ALL
   SELECT 'ops_chk_mtd_campo_rule'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_chk_mtd_campo_rule EXCEPT ALL SELECT * FROM cmp_ops_chk_mtd_campo_rule) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_campo_rule t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_campo_rule t) x
   UNION ALL
   SELECT 'ops_chk_mtd_campo_calcolo'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_chk_mtd_campo_calcolo EXCEPT ALL SELECT * FROM eplusop.ops_chk_mtd_campo_calcolo) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_campo_calcolo t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_campo_calcolo t) x
   UNION ALL
   SELECT 'ops_chk_mtd_campo_calcolo'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_chk_mtd_campo_calcolo EXCEPT ALL SELECT * FROM cmp_ops_chk_mtd_campo_calcolo) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_campo_calcolo t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_campo_calcolo t) x
   UNION ALL
   SELECT 'ops_chk_mtd_sezione_allegato'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_chk_mtd_sezione_allegato EXCEPT ALL SELECT * FROM eplusop.ops_chk_mtd_sezione_allegato) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_sezione_allegato t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_sezione_allegato t) x
   UNION ALL
   SELECT 'ops_chk_mtd_sezione_allegato'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_chk_mtd_sezione_allegato EXCEPT ALL SELECT * FROM cmp_ops_chk_mtd_sezione_allegato) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_sezione_allegato t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_sezione_allegato t) x
   UNION ALL
   SELECT 'ops_chk_cfg_abilitazioni_sezione'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_chk_cfg_abilitazioni_sezione EXCEPT ALL SELECT * FROM eplusop.ops_chk_cfg_abilitazioni_sezione) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_chk_cfg_abilitazioni_sezione t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_chk_cfg_abilitazioni_sezione t) x
   UNION ALL
   SELECT 'ops_chk_cfg_abilitazioni_sezione'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_chk_cfg_abilitazioni_sezione EXCEPT ALL SELECT * FROM cmp_ops_chk_cfg_abilitazioni_sezione) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_chk_cfg_abilitazioni_sezione t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_chk_cfg_abilitazioni_sezione t) x
   UNION ALL
   SELECT 'ops_chk_mtd_stato'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_chk_mtd_stato EXCEPT ALL SELECT * FROM eplusop.ops_chk_mtd_stato) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_stato t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_stato t) x
   UNION ALL
   SELECT 'ops_chk_mtd_stato'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_chk_mtd_stato EXCEPT ALL SELECT * FROM cmp_ops_chk_mtd_stato) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_chk_mtd_stato t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_chk_mtd_stato t) x
   UNION ALL
   SELECT 'ops_prg_rip_cfg_reports_intermedi'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_prg_rip_cfg_reports_intermedi EXCEPT ALL SELECT * FROM eplusop.ops_prg_rip_cfg_reports_intermedi) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_prg_rip_cfg_reports_intermedi t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_prg_rip_cfg_reports_intermedi t) x
   UNION ALL
   SELECT 'ops_prg_rip_cfg_reports_intermedi'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_prg_rip_cfg_reports_intermedi EXCEPT ALL SELECT * FROM cmp_ops_prg_rip_cfg_reports_intermedi) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_prg_rip_cfg_reports_intermedi t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_prg_rip_cfg_reports_intermedi t) x
   UNION ALL
   SELECT 'ops_prg_rip_giudizio'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_prg_rip_giudizio EXCEPT ALL SELECT * FROM eplusop.ops_prg_rip_giudizio) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_prg_rip_giudizio t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_prg_rip_giudizio t) x
   UNION ALL
   SELECT 'ops_prg_rip_giudizio'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_prg_rip_giudizio EXCEPT ALL SELECT * FROM cmp_ops_prg_rip_giudizio) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_prg_rip_giudizio t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_prg_rip_giudizio t) x
   UNION ALL
   SELECT 'ops_prg_rip_tipo_report'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_prg_rip_tipo_report EXCEPT ALL SELECT * FROM eplusop.ops_prg_rip_tipo_report) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_prg_rip_tipo_report t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_prg_rip_tipo_report t) x
   UNION ALL
   SELECT 'ops_prg_rip_tipo_report'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_prg_rip_tipo_report EXCEPT ALL SELECT * FROM cmp_ops_prg_rip_tipo_report) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_prg_rip_tipo_report t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_prg_rip_tipo_report t) x
   UNION ALL
   SELECT 'ops_prg_rip_stati_wp'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_prg_rip_stati_wp EXCEPT ALL SELECT * FROM eplusop.ops_prg_rip_stati_wp) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_prg_rip_stati_wp t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_prg_rip_stati_wp t) x
   UNION ALL
   SELECT 'ops_prg_rip_stati_wp'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_prg_rip_stati_wp EXCEPT ALL SELECT * FROM cmp_ops_prg_rip_stati_wp) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_prg_rip_stati_wp t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_prg_rip_stati_wp t) x
   UNION ALL
   SELECT 'ops_prg_mtd_tipologia_pagamento'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM cmp_ops_prg_mtd_tipologia_pagamento EXCEPT ALL SELECT * FROM eplusop.ops_prg_mtd_tipologia_pagamento) x
+  FROM (SELECT to_jsonb(t) FROM cmp_ops_prg_mtd_tipologia_pagamento t EXCEPT ALL SELECT to_jsonb(t) FROM eplusop.ops_prg_mtd_tipologia_pagamento t) x
   UNION ALL
   SELECT 'ops_prg_mtd_tipologia_pagamento'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
-  FROM (SELECT * FROM eplusop.ops_prg_mtd_tipologia_pagamento EXCEPT ALL SELECT * FROM cmp_ops_prg_mtd_tipologia_pagamento) x
+  FROM (SELECT to_jsonb(t) FROM eplusop.ops_prg_mtd_tipologia_pagamento t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_prg_mtd_tipologia_pagamento t) x
 ),
 riepilogo AS (
   SELECT tabella,
