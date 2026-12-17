@@ -1699,7 +1699,7 @@ AS SELECT v.id AS id_valore,
      JOIN ops_chk_mtd_campo c ON c.id = v.id_campo AND v.id_campo IS NOT NULL AND c.fl_attivo::text = 'YES'::text AND (c.dt_fine_validita IS NULL OR c.dt_fine_validita >= now())
      JOIN ops_chk_mtd_sezione s ON s.id = c.id_sezione
      JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo
-     JOIN ops_chk_mtd_tipo t ON t.id = g.id_tipo;
+     JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo;
 
 -----------------------------------------
 
