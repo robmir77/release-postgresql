@@ -437,7 +437,7 @@ INSERT INTO cmp_ops_chk_mtd_sezione
 (id, id_gruppo, cd_sezione, dl_descrizione, nr_ordine, fl_attiva, fl_minor_change, fl_richiede_emendamento, nt_note, dt_inizio_validita, dt_fine_validita, ts_disabilitazione, fl_duplicabile, id_tipo, fl_abilita_reject)
 VALUES('b22e6bc5-7e6c-4b7a-b35d-5a7e5f97a683'::uuid, 'f423de10-56d6-42b2-aae7-f3c090544850'::uuid, 'EME_RV_ENTE_ENTRANTE', 'Organizzazione entrante', 40, 'YES', 'NO', 'YES', NULL, '2026-02-24 22:16:58.333', NULL, NULL, 'YES', '21811b9a-e055-4a00-bf27-d3befccfd00a'::uuid, 'YES');
 
--- TEST source: estrazioni_test/04_ops_chk_mtd_campo.sql (404 INSERT)
+-- TEST source: estrazioni_test/04_ops_chk_mtd_campo.sql (396 record finali; 8 campi eliminati da REL10 file 102/103)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_mtd_campo;
 CREATE TEMP TABLE cmp_ops_chk_mtd_campo (LIKE eplusop.ops_chk_mtd_campo INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_ops_chk_mtd_campo
@@ -488,9 +488,7 @@ VALUES('fa5cedb2-270d-40d3-b083-860b9e47fb9d'::uuid, '7bf037d6-2c7a-4fc0-9fb5-0e
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('0af21939-33ca-49bc-a6fc-2d0b1a702f01'::uuid, '4c6533d3-5b43-4d2e-8882-05fb95899e66'::uuid, 'RIP_PRO_CHK_NOTE_CHECKLIST', 'Note da allegare alla checklist', NULL, 'TEXT', 'NO', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'YES', 2000);
-INSERT INTO cmp_ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('6c653f26-58ed-4924-a2c2-a909b798daa7'::uuid, '5f31790e-8859-47ef-b8a6-b93f97dc8bfb'::uuid, 'EME_CHK_PAR_COMPONENTI_PARTENARIATO', 'È verificato il rispetto del numero minimo di componenti del partenariato', NULL, 'BOOLEAN', 'NO', 80, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-11 14:44:59.307', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
+
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('2915b302-4ff4-4ced-872c-eef2268dd36a'::uuid, '5f3e4b84-07e5-42d4-b793-414de804e366'::uuid, 'EME_CHK_ASS_ASSETTO_ORS', 'I dati risultano coerenti con il sistema ORS', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-10 16:01:39.194', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
@@ -530,12 +528,8 @@ VALUES('2f18e353-78c3-4559-aa9b-ccfd893c49ab'::uuid, '6b3a49aa-8b78-4faa-b3f4-7d
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('a1b2c3d4-e5f6-7890-abcd-ef1234567890'::uuid, '57a1d956-27b2-4bc1-b1ff-e4d57fda60e2'::uuid, 'EME_RV_CMC_PE_MAIL_PC', 'Mail Persona di Contatto', NULL, 'TEXT', 'YES', 100, NULL, NULL, NULL, '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$', 'Inserisci un indirizzo email valido', 'YES', '2026-01-27 11:53:34.700', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('7d9f3798-1116-4609-bc54-da52d4c1ac12'::uuid, '5f31790e-8859-47ef-b8a6-b93f97dc8bfb'::uuid, 'EME_CHK_PAR_BUDGET', 'È indicato il budget assegnato', NULL, 'BOOLEAN', 'NO', 50, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-11 14:44:29.935', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('afd5bc9f-f51a-4a63-ac3d-4af875fc2194'::uuid, '5f31790e-8859-47ef-b8a6-b93f97dc8bfb'::uuid, 'EME_CHK_PAR_DATI_COMPLETI', 'La richiesta è completa di tutti i dati dell’organizzazione', NULL, 'BOOLEAN', 'YES', 40, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-11 14:44:29.916', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
+
+
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('55f32625-fe78-4747-9e20-22f0a234dad3'::uuid, 'eef53a64-6230-431d-a191-bd6c0e1a307c'::uuid, 'EME_CHK_PEC_ORS_PEC', 'I dati risultano coerenti con il sistema ORS', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-10 16:07:08.663', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
@@ -578,21 +572,15 @@ VALUES('8270a389-954d-4a8f-b748-5222064a7e43'::uuid, 'dcd9ecf2-117d-430a-a64d-6d
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('82c7e5ef-1ab7-4981-badc-f6f59608304d'::uuid, '4c975136-e001-4256-b0ea-8294a7bd5d3f'::uuid, 'EME_CHK_SUB_DATI_VALIDI', 'I dati dell’organizzazione entrante risultano validi (denominazione, città, OID)', NULL, 'BOOLEAN', 'NO', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-11 14:59:05.342', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('d33b9bc1-b1bd-400d-b9eb-b7028bfeb4ae'::uuid, '5f31790e-8859-47ef-b8a6-b93f97dc8bfb'::uuid, 'EME_CHK_PAR_DATA_RICHIESTA', 'È riportata la data della richiesta', NULL, 'BOOLEAN', 'YES', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-11 14:44:29.878', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('ebdb6a9e-5a14-43ee-9de5-df45cc43287e'::uuid, '5f31790e-8859-47ef-b8a6-b93f97dc8bfb'::uuid, 'EME_CHK_PAR_BUDGET_ASSEGNATO', 'Il budget del partner uscente è assegnato al nuovo partner', NULL, 'BOOLEAN', 'YES', 90, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-11 14:44:59.325', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
+
+
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('9288edd0-7892-4831-8572-15bd5290dff5'::uuid, '7a87e60c-b31e-4795-810f-ab18910e06a9'::uuid, 'EME_CHK_SOS_DATA_RIPRESA', 'La data di ripresa attività rientra nel periodo previsto dal calendario europeo', NULL, 'BOOLEAN', 'NO', 20, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-11 15:43:40.027', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('a42b9408-ab2a-4cf1-8075-d7d3c939dd40'::uuid, '1fa6bf83-fddb-4336-bea4-cc8684fef747'::uuid, 'EME_CHK_IS_ORS_INDIRIZZO', 'I dati risultano coerenti tra sistema MyErasmus e sistema ORS', NULL, 'BOOLEAN', 'NO', 30, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-10 15:36:42.700', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('fdc08645-6ac4-4733-aae7-842056392290'::uuid, '5f31790e-8859-47ef-b8a6-b93f97dc8bfb'::uuid, 'EME_CHK_PAR_BUDGET_RIDISTRIBUITO', 'Il budget del partner uscente è ridistribuito tra i partner rimanenti', NULL, 'BOOLEAN', 'YES', 100, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-11 14:44:59.342', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
+
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('229a4664-a37f-4aa4-a87e-837120bdb737'::uuid, 'ca6207e7-bd87-43be-a7b2-750781ed0c90'::uuid, 'EME_CHK_PU_OID_PARTNER_USCENTE', 'OID partner uscente', NULL, 'TEXT', 'YES', 50, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-02-23 16:02:07.576', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
@@ -783,9 +771,7 @@ VALUES('b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e'::uuid, 'd27a9d4b-c87a-4f88-b0ca-96
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('3619079f-2ed2-4ce7-b4ec-962cfd76f914'::uuid, 'd27a9d4b-c87a-4f88-b0ca-9638f84f6b07'::uuid, 'EME_RV_CEES_EUD_DATA_DA', 'Data Uscente', NULL, 'DATE', 'YES', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-01-23 16:53:09.021', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'::uuid, '0ed70b4f-9b1e-4370-8f8a-3a28bcf95627'::uuid, 'EME_RV_MAP_PDP_DATA_INIZIO', 'Data Inizio Progetto', NULL, 'DATE', 'NO', 15, NULL, 'SELECT TO_CHAR(p.project_start_date, ''DD/MM/YYYY'') FROM eplusop.eu_project p WHERE p.project_code = ''{project_code}'' LIMIT 1', NULL, NULL, NULL, 'YES', '2026-10-23 00:00:00.000', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
+
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('3ec56722-68b2-4f86-88fe-20537541df21'::uuid, 'd2b38b49-cce0-4346-8144-2ca0cfbd9398'::uuid, 'RIP_PER_CHK_KA220_BUDGET_SEC_PREF_DA_EROGARE', 'Secondo prefinanziamento da erogare', NULL, 'DECIMAL', 'NO', 60, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-09 16:02:07.576', NULL, 'NO', NULL, 'NO', 'YES', 'NO', NULL);
@@ -1642,9 +1628,7 @@ VALUES('fd9ce48d-ffd5-4b12-a092-6cb02f038bdb'::uuid, 'e0d9484c-62b7-4845-9f4f-cf
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('f1e2d3c4-b5a6-4e7f-8d9e-0f1a2b3c4d5e'::uuid, '23cf2c6a-328c-4646-a364-9d523866786d'::uuid, 'EME_CHK_NUMERO_EMENDAMENTO', 'Numero emendamento', NULL, 'TEXT', 'YES', 50, NULL, NULL, NULL, '^[0-9]+$', 'Inserire un numero valido', 'YES', '2026-11-09 00:00:00.000', NULL, 'NO', NULL, 'YES', 'NO', 'NO', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo
-(id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
-VALUES('e1c25eec-c982-4ee2-8a70-4e83973a854b'::uuid, 'a1f27c10-1821-4f44-8fa9-2bc8e7e0a507'::uuid, 'EME_RV_CDO_CO_NUOVO_OID', 'OID', NULL, 'TEXT', 'YES', 50, NULL, 'SELECT veop.oid FROM eplusop.vw_eu_organisation_project AS veop WHERE veop.oid = ''{oid}''  and veop.project_code = ''{project_code}''  and veop.role_code = ''APP''  AND veop.country_code in (''IT'', ''SM'')', NULL, '^E[0-9]{8}$', 'Il codice OID deve iniziare con la lettera E seguita da 8 caratteri numerici', 'YES', '2026-10-23 00:00:00.000', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
+
 INSERT INTO cmp_ops_chk_mtd_campo
 (id, id_sezione, cd_campo, dl_label, dl_print_label, tp_dato, fl_obbligatorio, nr_ordine, ds_query_sql, ds_value_query_sql, vl_default, vl_regex, ds_error_message, fl_attivo, dt_inizio_validita, dt_fine_validita, fl_richiesta_integrazione, id_richiesta_integrazione, fl_da_confermare, fl_da_visualizzare, fl_multiriga, nr_max_caratteri)
 VALUES('e5cf9ce5-8b98-46b8-a5fe-fb55f3ca2599'::uuid, 'ab37f546-282d-4251-810a-a0128e53a156'::uuid, 'EME_CHK_EU_MOTIVAZIONE', 'È riportata una motivazione valida per l’eliminazione dell’organizzazione', NULL, 'BOOLEAN', 'YES', 10, NULL, NULL, NULL, NULL, NULL, 'YES', '2026-03-11 14:55:12.423', NULL, 'NO', NULL, 'YES', 'YES', 'NO', NULL);
@@ -1871,21 +1855,15 @@ INSERT INTO cmp_ops_chk_mtd_campo_rule
 (id, id_campo, cd_campo_condizione, vl_condizione, tp_dato_risultante, ds_query_sql_risultante, fl_obbligatorio_risultante, nr_priorita, dt_inizio_validita, dt_fine_validita, id_sezione)
 VALUES('aabbccdd-eeff-4488-99aa-bbccddeeff10'::uuid, 'aabbccdd-eeff-4488-99aa-bbccddeeff09'::uuid, 'EME_RV_CDO_CIS_NAZIONE', 'ITALIA', 'SELECT_QUERY', 'SELECT amtp.cd_sigla as lable, TRIM(amtp.nm_provincia) as value FROM eplusop.apl_mtd_trt_province amtp ORDER BY lable', 'YES', 1, '2026-10-23 00:00:00.000', NULL, 'a1f27c10-1821-4f44-8fa9-2bc8e7e0a507'::uuid);
 
--- TEST source: estrazioni_test/06_ops_chk_mtd_campo_calcolo.sql (11 INSERT)
+-- TEST source: estrazioni_test/06_ops_chk_mtd_campo_calcolo.sql (6 record finali; 5 calcoli eliminati da REL10 file 102)
 DROP TABLE IF EXISTS pg_temp.cmp_ops_chk_mtd_campo_calcolo;
 CREATE TEMP TABLE cmp_ops_chk_mtd_campo_calcolo (LIKE eplusop.ops_chk_mtd_campo_calcolo INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
-INSERT INTO cmp_ops_chk_mtd_campo_calcolo
-(id, id_campo_calcolato, cd_campo_trigger, tp_calcolo, ds_calcolo_sql, cd_formula, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('f1f2f3f4-f5f6-f7f8-f9f0-f1f2f3f4f5f6'::uuid, 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'::uuid, 'EME_RV_MAP_PDP_DURATA_PROROGA', 'SQL_QUERY', 'SELECT TO_CHAR(p.project_start_date, ''YYYY-MM-DD'') FROM eplusop.eu_project p WHERE p.project_code = ''{project_code}'' LIMIT 1', NULL, 10, '2026-10-27 00:00:00.000', NULL);
+
 INSERT INTO cmp_ops_chk_mtd_campo_calcolo
 (id, id_campo_calcolato, cd_campo_trigger, tp_calcolo, ds_calcolo_sql, cd_formula, nr_priorita, dt_inizio_validita, dt_fine_validita)
 VALUES('ca0d032e-56a0-4e5d-89eb-74f0298d92d0'::uuid, 'db0d1f8a-6ae1-4698-a758-e8aaa9eaeaf6'::uuid, 'EME_RV_MAP_SDP_RIPRESA_ATTIVITA', 'SQL_QUERY', 'SELECT CAST(CAST(DATE_PART(''year'', AGE(TO_DATE(:EME_RV_MAP_SDP_RIPRESA_ATTIVITA, ''YYYY-MM-DD''), TO_DATE(:EME_RV_MAP_SDP_DURATA_SOSPENSIONE, ''YYYY-MM-DD''))) * 12 + DATE_PART(''month'', AGE(TO_DATE(:EME_RV_MAP_SDP_RIPRESA_ATTIVITA, ''YYYY-MM-DD''), TO_DATE(:EME_RV_MAP_SDP_DURATA_SOSPENSIONE, ''YYYY-MM-DD''))) + 1 AS INTEGER) AS TEXT) FROM eplusop.eu_project WHERE eu_project.project_code = ''{project_code}'' LIMIT 1', NULL, 1, '2026-10-15 18:10:49.075', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo_calcolo
-(id, id_campo_calcolato, cd_campo_trigger, tp_calcolo, ds_calcolo_sql, cd_formula, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('9a8b7c6d-5e4f-3a2b-1c0d-0e9f8a7b6c5d'::uuid, 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'::uuid, 'EME_RV_MAP_PDP_DURATA_PROROGA', 'SQL_QUERY', 'SELECT TO_CHAR(p.project_start_date, ''YYYY-MM-DD'') FROM eplusop.eu_project p WHERE p.project_code = ''{project_code}'' LIMIT 1', NULL, 10, '2026-10-27 00:00:00.000', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo_calcolo
-(id, id_campo_calcolato, cd_campo_trigger, tp_calcolo, ds_calcolo_sql, cd_formula, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('7f8e9d0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a'::uuid, 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'::uuid, 'EME_RV_MAP_PDP_DURATA_PROROGA', 'SQL_QUERY', 'SELECT TO_CHAR(p.project_start_date, ''YYYY-MM-DD'') FROM eplusop.eu_project p WHERE p.project_code = ''{project_code}'' LIMIT 1', NULL, 10, '2026-10-27 00:00:00.000', NULL);
+
+
 INSERT INTO cmp_ops_chk_mtd_campo_calcolo
 (id, id_campo_calcolato, cd_campo_trigger, tp_calcolo, ds_calcolo_sql, cd_formula, nr_priorita, dt_inizio_validita, dt_fine_validita)
 VALUES('c1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c'::uuid, '0b47e588-14d9-4689-a691-2cc0d8adc55a'::uuid, 'EME_RV_MAP_PDP_DURATA_PROROGA', 'SQL_QUERY', 'SELECT CAST(p.duration_in_months + CAST(:EME_RV_MAP_PDP_DURATA_PROROGA AS INTEGER) AS TEXT)
@@ -1904,12 +1882,8 @@ VALUES('0a27b84e-ccf3-469f-8bff-119e0d147285'::uuid, '0e3b3281-c809-4f2c-b1b2-4f
 INSERT INTO cmp_ops_chk_mtd_campo_calcolo
 (id, id_campo_calcolato, cd_campo_trigger, tp_calcolo, ds_calcolo_sql, cd_formula, nr_priorita, dt_inizio_validita, dt_fine_validita)
 VALUES('f3e4d5c6-b7a8-4f9e-0d1c-2e3f4a5b6c7d'::uuid, '8c047efb-7066-4069-87e9-3027f3804abd'::uuid, 'EME_RV_MAP_CDIA_DATA_INIZIO', 'SQL_QUERY', 'SELECT CAST(p.duration_in_months AS TEXT) FROM eplusop.eu_project p WHERE p.project_code = ''{project_code}'' LIMIT 1', NULL, 10, '2026-01-27 10:53:38.763', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo_calcolo
-(id, id_campo_calcolato, cd_campo_trigger, tp_calcolo, ds_calcolo_sql, cd_formula, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('e1e2e3e4-e5e6-e7e8-e9e0-e1e2e3e4e5e6'::uuid, 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'::uuid, 'EME_RV_MAP_PDP_DURATA_PROROGA', 'SQL_QUERY', 'SELECT TO_CHAR(p.project_start_date, ''YYYY-MM-DD'') FROM eplusop.eu_project p WHERE p.project_code = ''{project_code}'' LIMIT 1', NULL, 10, '2026-10-27 00:00:00.000', NULL);
-INSERT INTO cmp_ops_chk_mtd_campo_calcolo
-(id, id_campo_calcolato, cd_campo_trigger, tp_calcolo, ds_calcolo_sql, cd_formula, nr_priorita, dt_inizio_validita, dt_fine_validita)
-VALUES('d1e2f3a4-b5c6-4d7e-8f9a-0b1c2d3e4f5a'::uuid, 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'::uuid, 'EME_RV_MAP_PDP_DURATA_PROROGA', 'SQL_QUERY', 'SELECT TO_CHAR(p.project_start_date, ''YYYY-MM-DD'') FROM eplusop.eu_project p WHERE p.project_code = ''{project_code}''', NULL, 10, '2026-10-23 00:00:00.000', NULL);
+
+
 INSERT INTO cmp_ops_chk_mtd_campo_calcolo
 (id, id_campo_calcolato, cd_campo_trigger, tp_calcolo, ds_calcolo_sql, cd_formula, nr_priorita, dt_inizio_validita, dt_fine_validita)
 VALUES('c3d4e5f6-a7b8-4c5d-0e1f-2a3b4c5d6e7f'::uuid, 'b2c3d4e5-f6a7-4b5c-9d0e-1f2a3b4c5d6e'::uuid, 'EME_RV_MAP_PDP_NUOVA_DURATA', 'SQL_QUERY', 'SELECT TO_CHAR(p.project_start_date + (CAST(:EME_RV_MAP_PDP_NUOVA_DURATA AS INTEGER) * INTERVAL ''1 month''), ''YYYY-MM-DD'') FROM eplusop.eu_project p WHERE p.project_code = ''{project_code}''', NULL, 10, '2026-10-23 00:00:00.000', NULL);
