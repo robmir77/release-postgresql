@@ -679,6 +679,31 @@ SELECT string_agg(riga, E'\n' ORDER BY sezione, ordinamento, riga) AS report_tes
 FROM righe;
 
 
+
+-- Verifica puntuale delle tre voci menu Emendamenti/Variazioni
+SELECT
+    a.id AS id_atteso,
+    a.dl_item,
+    CASE
+      WHEN t.id IS NULL THEN 'ERROR - VOCE MENU ASSENTE'
+      WHEN t.dl_item IS DISTINCT FROM a.dl_item
+        OR t.id_function IS DISTINCT FROM a.id_function
+        OR t.id_parent IS DISTINCT FROM a.id_parent
+        OR t.db_icon IS DISTINCT FROM a.db_icon
+        OR t.fl_visible IS DISTINCT FROM a.fl_visible
+        OR t.pt_help IS DISTINCT FROM a.pt_help
+        OR t.in_order IS DISTINCT FROM a.in_order
+      THEN 'ERROR - VOCE MENU NON COERENTE'
+      ELSE 'OK'
+    END AS esito
+FROM (VALUES
+  ('66f0876e-8271-44d4-85de-79ff27d9d2a1'::uuid, 'Emendamenti/Variazioni'::text, '8862b1b0-8933-4d73-8ee0-7d9278683329'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt'::text, 'YES'::text, 'MANUALI'::text, 9),
+  ('d4c85c09-28fd-427d-924b-a97dfa770b9c'::uuid, 'Emendamenti/Variazioni'::text, '162b9551-0759-4380-a405-37b8294d41c4'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt'::text, 'YES'::text, 'MANUALI'::text, 9),
+  ('ac68d235-a185-450f-8846-8a3c57c322c4'::uuid, 'Emendamenti/Variazioni'::text, 'c1090b24-35fd-477f-8245-962d1acfb05b'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt'::text, 'YES'::text, 'MANUALI'::text, 10)
+) AS a(id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
+LEFT JOIN eplusop.rol_mtd_pfl_menu_items t ON t.id=a.id
+ORDER BY a.in_order, a.id;
+
 -- 14. Verifica della FK tra regole campo e metadati campo
 SELECT
     'fk_ops_chk_mtd_campo_rule_campo' AS vincolo_atteso,
