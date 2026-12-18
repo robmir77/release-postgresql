@@ -992,9 +992,18 @@ INSERT INTO eplusop.ops_prg_rip_giudizio
 (id, cd_giudizio, db_label, db_descrizione, db_ordinamento)
 VALUES('51d8e448-eead-4fbd-8530-0a942a969009'::uuid, 'OT', 'Ottimo', 'Il Rapporto descrive in modo eccellente le informazioni richieste ed i risultati intermedi raggiunti grazie all’approccio estremamente logico e ben organizzato utilizzato. Il progetto è strutturato ottimamente, il sistema di monitoraggio è molto chiaro e realistico, così come la sinergia tra i partner, che è molto elevata. Allo stesso modo, la parte sulla comunicazione e impatto è molto ben strutturata, dando un’ottima descrizione delle attività realizzate e degli effetti intermedi del progetto.', 6) ON CONFLICT DO NOTHING;
 
--- CONFIGURAZIONI CHECKLIST AGGIUNTIVE ESTRATTE DA TEST.
--- Fonte: estrazioni_test/16_ops_chk_mtd_workflow.sql, 17_ops_chk_cfg_variazione_sezione.sql, 18_ops_chk_cfg_tipo_sezione.sql.
--- UUID e valori mantenuti integralmente; ON CONFLICT DO NOTHING per rendere ripetibile il rilascio.
+-- WORKFLOW E ASSOCIAZIONI CHECKLIST EMENDAMENTI (REL10.0 / TEST).
+-- Sorgenti storiche: REL10.0 - Emendamenti/02_dml/13 - Workflow.sql,
+-- 14 - Variazioni Sezioni.sql e 7 - Tipi Sezioni.sql.
+-- Dati finali assunti dalle estrazioni TEST 16, 17 e 18: 23 workflow,
+-- 435 associazioni variazione-sezione e 1 associazione tipo-sezione.
+-- Dipendenze: i tipi e le sezioni sono caricati dai moduli Emendamenti/Report;
+-- gli stati sono caricati immediatamente prima in questo modulo. Il blocco
+-- resta quindi dopo i record padre per rispettare tutte le FK.
+-- Dei 20 workflow REL10, tutti e 20 sono presenti, con gli stessi valori,
+-- nelle 23 righe TEST. Delle 38 associazioni REL10, 36 sono presenti in TEST;
+-- le 2 assenti sono escluse perché TEST è la fonte di verità.
+-- ON CONFLICT DO NOTHING rende il blocco ripetibile.
 
 INSERT INTO eplusop.ops_chk_mtd_workflow
 (id, id_tipo, id_stato_from, id_stato_to, fl_richiede_checklist, fl_richiede_firma, id_ruolo, nr_priorita, fl_attiva, dt_inizio_validita, dt_fine_validita)
