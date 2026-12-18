@@ -204,3 +204,10 @@ INSERT INTO eplusop.apl_mtd_doc_path_sharepoint
 (id, id_unsr, pt_path, db_path, id_settore)
 VALUES('b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, NULL, '/ERASMUS/EMENDAMENTI/DECRETI', 'Path  emendamenti decteti', NULL)
 ON CONFLICT DO NOTHING;
+
+-- REL10 file 26: associazione del percorso DECRETI al tipo documento EME_DECRETO.
+-- Percorso e tipo documento sono caricati nei moduli precedenti.
+INSERT INTO eplusop.apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('e6788b17-092f-4d22-868f-ee642c248881'::uuid, 'b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, '1a382cf9-1477-44cd-9f5a-f2f320aae435'::uuid)
+ON CONFLICT (id) DO NOTHING;
