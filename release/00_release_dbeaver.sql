@@ -24617,8 +24617,10 @@ ON CONFLICT DO NOTHING;
 
 
 -- UPDATE template richiesta variazione/emendamenti (REL10/REL11)
-UPDATE eplusop.apl_mtd_rpt_template
-SET cd_code='EM_VAR', db_desc='Template richiesta variazione/emendamenti', xm_template='
+-- Inserimento del template EM_VAR (record non presente nel DB di riferimento).
+INSERT INTO eplusop.apl_mtd_rpt_template
+(id, cd_code, db_desc, xm_template, dt_inizio_validita, dt_fine_validita, id_tipo_documento)
+VALUES('ff4475ac-0b7d-4775-a6b9-045eb3bd26de'::uuid, 'EM_VAR', 'Template richiesta variazione/emendamenti', '
 <!-- Created with Jaspersoft Studio version 6.18.1.final utlizzo versione della libreria JasperReports6.18.1-9d75d1969e774d4f179fb3be8401e98a0e6d1611  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Richiesta_Variazione.docx" pageWidth="595" pageHeight="841" whenNoDataType="NoDataSection" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="dabb10f9-8dfe-45aa-a466-c991e5081733">
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -24944,5 +24946,4 @@ SET cd_code='EM_VAR', db_desc='Template richiesta variazione/emendamenti', xm_te
 		</band>
 	</pageFooter>
 </jasperReport>
-', dt_inizio_validita='2023-10-27', dt_fine_validita='2444-12-31', id_tipo_documento='c45c7e49-98ca-4723-9d98-3f6ff49f6a10'::uuid
-WHERE id='ff4475ac-0b7d-4775-a6b9-045eb3bd26de'::uuid;
+', '2023-10-27', '2444-12-31', 'c45c7e49-98ca-4723-9d98-3f6ff49f6a10'::uuid) ON CONFLICT (id) DO NOTHING;
