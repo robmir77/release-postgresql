@@ -2,10 +2,10 @@
 -- RELEASE EPLUSOP - SCRIPT UNICO PER DBEAVER
 -- Target: PostgreSQL 12.4
 -- Candidato per test sulla replica Docker.
--- Include DDL conservativo, configurazioni insert-only consolidate,
+-- Include DDL conservativo, configurazioni consolidate e riallineamenti puntuali menu,
 -- rotte, viste, template Report e verifiche.
 -- Gli UPDATE/DELETE storici e i template Emendamenti sovrapposti
--- restano esclusi e sono documentati come attività da chiudere.
+-- restano esclusi; sono inclusi solo gli UPDATE puntuali delle voci menu CREA/ESAMINA.
 -- ============================================================
 
 BEGIN;
