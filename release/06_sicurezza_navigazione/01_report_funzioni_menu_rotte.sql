@@ -104,11 +104,25 @@ INSERT INTO eplusop.rol_mtd_pfl_menu_items
 (id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
 VALUES('50cc06f4-928b-4930-8b3c-4819f4150bbe'::uuid, 'Report Intermedi', 'dc219d29-c30b-4840-bf69-986d08baf6ee'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'fact_check', 'YES', 'MANUALI', 11) ON CONFLICT DO NOTHING;
 
-/* MENU' EMENDAMENTI / VARIAZIONI - CREA_AN */
+/* MENU' EMENDAMENTI / VARIAZIONI - CREA, ESAMINA, CREA_AN */
 
+-- CREA (Officer AN) ed ESAMINA (Referente): righe già censite,
+-- riallineate senza inserire duplicati.
+UPDATE eplusop.rol_mtd_pfl_menu_items
+SET dl_item='Emendamenti/Variazioni',
+    id_function='162b9551-0759-4380-a405-37b8294d41c4'::uuid,
+    id_parent='dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid,
+    db_icon='note_alt', fl_visible='YES', pt_help='MANUALI', in_order=9
+WHERE id='d4c85c09-28fd-427d-924b-a97dfa770b9c'::uuid;
 
+UPDATE eplusop.rol_mtd_pfl_menu_items
+SET dl_item='Emendamenti/Variazioni',
+    id_function='8862b1b0-8933-4d73-8ee0-7d9278683329'::uuid,
+    id_parent='dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid,
+    db_icon='note_alt', fl_visible='YES', pt_help='MANUALI', in_order=9
+WHERE id='66f0876e-8271-44d4-85de-79ff27d9d2a1'::uuid;
 
-
+-- CREA_AN (Admin Indire): inserimento/aggiornamento completo.
 INSERT INTO eplusop.rol_mtd_pfl_menu_items
 (id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
 VALUES('ac68d235-a185-450f-8846-8a3c57c322c4'::uuid, 'Emendamenti/Variazioni', 'c1090b24-35fd-477f-8245-962d1acfb05b'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt', 'YES', 'MANUALI', 10)
