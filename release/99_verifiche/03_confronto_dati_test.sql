@@ -15,9 +15,7 @@ ISTRUZIONI:
 Il confronto considera tutte le colonne, inclusi UUID, NULL, stringhe vuote e timestamp.
 Le tabelle nuove sono confrontate integralmente con le estrazioni TEST. Per le tabelle preesistenti
 sono confrontati tutti i campi dei soli record interessati dagli INSERT REL10/REL11 inclusi nel rilascio.
-NOTA: resta fuori da questo confronto l'UPDATE su ops_prg_mtd_stati_progetti_pmm (ID
-'af8207db-dba8-45f3-943a-7347b84c7c0c'), presente in 04_report/02_configurazioni_pmm.sql:
-per confrontare l'intera riga serve l'estrazione completa del record da TEST, non disponibile tra i dati raccolti.
+L'UPDATE su ops_prg_mtd_stati_progetti_pmm è verificato sul singolo record interessato, confrontando tutte le colonne.
 Non eseguire su produzione: è uno strumento di verifica per il database di test.
 */
 
@@ -19102,6 +19100,18 @@ INSERT INTO cmp_rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
 VALUES('dacb2d8c-1a25-4c7c-9a1e-1827efe3dd11'::uuid, '/api/contrattualizzazione/accordo/riassegnaModelloPerAccordoDismessoPerCambioConsorzio', 'BACKEND', 'NO', '360e0ab7-c853-4355-a647-8ffacc1f3e0d'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
+
+-- UPDATE REL11: ops_prg_mtd_stati_progetti_pmm
+-- Il record TEST è già coerente con i valori impostati dall'UPDATE di rilascio.
+DROP TABLE IF EXISTS pg_temp.cmp_ops_prg_mtd_stati_progetti_pmm;
+CREATE TEMP TABLE cmp_ops_prg_mtd_stati_progetti_pmm
+(LIKE eplusop.ops_prg_mtd_stati_progetti_pmm INCLUDING DEFAULTS) ON COMMIT PRESERVE ROWS;
+
+INSERT INTO cmp_ops_prg_mtd_stati_progetti_pmm
+(dl_descrizione_stato_pmm, fl_valido, nt_note_interne, id, eu_status_id)
+VALUES
+('Accredited', 'YES', NULL, 'af8207db-dba8-45f3-943a-7347b84c7c0c'::uuid, 31061365);
+
 WITH differenze AS (
   -- Per i template si confronta esclusivamente il perimetro dei 12 UUID estratti:
   -- gli altri template applicativi presenti nel DB sono legittimi e non sono "in più".
@@ -19426,6 +19436,22 @@ WITH differenze AS (
    FROM (SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_routes t JOIN cmp_rol_mtd_pfl_routes c ON t.id = c.id
          EXCEPT ALL
          SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_routes c) x
+  UNION ALL
+  SELECT 'ops_prg_mtd_stati_progetti_pmm'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+  FROM (
+    SELECT to_jsonb(c) FROM cmp_ops_prg_mtd_stati_progetti_pmm c
+    EXCEPT ALL
+    SELECT to_jsonb(t) FROM eplusop.ops_prg_mtd_stati_progetti_pmm t
+    WHERE t.id = 'af8207db-dba8-45f3-943a-7347b84c7c0c'::uuid
+  ) x
+  UNION ALL
+  SELECT 'ops_prg_mtd_stati_progetti_pmm'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+  FROM (
+    SELECT to_jsonb(t) FROM eplusop.ops_prg_mtd_stati_progetti_pmm t
+    WHERE t.id = 'af8207db-dba8-45f3-943a-7347b84c7c0c'::uuid
+    EXCEPT ALL
+    SELECT to_jsonb(c) FROM cmp_ops_prg_mtd_stati_progetti_pmm c
+  ) x
 ),
 riepilogo AS (
   SELECT tabella,
@@ -19550,6 +19576,11 @@ tabelle AS (
    SELECT 'rol_mtd_pfl_routes'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS ambito_verifica,
           (SELECT COUNT(*) FROM cmp_rol_mtd_pfl_routes) AS righe_test,
           (SELECT COUNT(*) FROM eplusop.rol_mtd_pfl_routes t JOIN cmp_rol_mtd_pfl_routes c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'ops_prg_mtd_stati_progetti_pmm'::text AS tabella, 'TEST'::text AS fonte, 'UPDATE_REL11'::text AS ambito_verifica,
+          (SELECT COUNT(*) FROM cmp_ops_prg_mtd_stati_progetti_pmm) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.ops_prg_mtd_stati_progetti_pmm t
+           JOIN cmp_ops_prg_mtd_stati_progetti_pmm c ON t.id = c.id) AS righe_db
 )
 SELECT 'RIEPILOGO'::text AS sezione,
        t.tabella,
