@@ -282,7 +282,8 @@ WITH template_attesi(id, cd_code) AS (
       ('bb955592-65bc-4157-a174-cc383d60b8c9'::uuid, 'RIP_SOLL_INV_RPT'),
       ('45bca277-7b81-48c6-88e0-7602b9658c31'::uuid, 'RIP_SOLL_RETT_RPT'),
       ('b9d93d08-3289-4c65-9a4e-6b6218fb661d'::uuid, 'RIP_SOLL_ULTIM_INV_RPT'),
-      ('f428f17d-2cc6-4a53-ac49-423220acb341'::uuid, 'RIP_SOLL_ULTIM_RPT')
+      ('f428f17d-2cc6-4a53-ac49-423220acb341'::uuid, 'RIP_SOLL_ULTIM_RPT'),
+      ('ff4475ac-0b7d-4775-a6b9-045eb3bd26de'::uuid, 'EM_VAR')
 ),
 righe AS (
     SELECT 0 AS sezione, 0 AS ordinamento,
@@ -459,12 +460,12 @@ righe AS (
       (SELECT count(*) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id AND t.cd_code=a.cd_code),
       (SELECT count(DISTINCT t.id) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id),
       (SELECT count(*) FROM eplusop.apl_mtd_rpt_template),
-      CASE WHEN (SELECT count(*) FROM template_attesi)=12
-             AND (SELECT count(*) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id)=12
-             AND (SELECT count(*) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id AND t.cd_code=a.cd_code)=12
-             AND (SELECT count(DISTINCT t.id) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id)=12
-           THEN 'OK - 12 template estratti presenti; gli altri sono ammessi'
-           ELSE 'WARNING - verificare i 12 template estratti' END)
+      CASE WHEN (SELECT count(*) FROM template_attesi)=13
+             AND (SELECT count(*) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id)=13
+             AND (SELECT count(*) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id AND t.cd_code=a.cd_code)=13
+             AND (SELECT count(DISTINCT t.id) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id)=13
+           THEN 'OK - 13 template estratti presenti; gli altri sono ammessi'
+           ELSE 'WARNING - verificare i 13 template estratti' END)
     UNION ALL
     SELECT 12, 0, '[12] RIEPILOGO FINALE'
     UNION ALL
