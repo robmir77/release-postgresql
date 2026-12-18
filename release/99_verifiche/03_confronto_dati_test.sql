@@ -17546,25 +17546,25 @@ INSERT INTO cmp_apl_mtd_doc_tipi_documento
 VALUES('b719d179-61c9-4550-9dc7-0945e7c15954'::uuid, 'EME_CERT_CF_PIVA', 'EME - Certificato CF / Partita IVA', 'Certificato attribuzione codice fiscale o partita IVA', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO cmp_apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('cc9295bb-aeac-422b-aff2-dca82089fc1d'::uuid, 'EME_DECRETO_RL', 'EME - Decreto Rappresentante Legale', 'Documento di decreto del rappresentante legale', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+VALUES('cc9295bb-aeac-422b-aff2-dca82089fc1d'::uuid, 'EME_DECRETO_RL', 'EME - Decreto Rappresentante Legale', 'Documento di decreto del rappresentante legale', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', 20, 60) ON CONFLICT DO NOTHING;
 INSERT INTO cmp_apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
 VALUES('792f0eb7-550a-4dc2-b76b-96c9b919aaf6'::uuid, 'EME_FORZA_MAGGIORE', 'EME - Allegati Forza Maggiore', 'Documentazione a supporto della causa di forza maggiore', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO cmp_apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('a582a6c9-9fb6-4149-9748-a84aa18ad086'::uuid, 'EME_RICH_VAR', 'EME - Richiesta Variazione', 'Richiesta di variazione', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+VALUES('a582a6c9-9fb6-4149-9748-a84aa18ad086'::uuid, 'EME_RICH_VAR', 'EME - Richiesta Variazione', 'Richiesta di variazione', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', 20, 60) ON CONFLICT DO NOTHING;
 INSERT INTO cmp_apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
 VALUES('80f12589-d32c-43a2-b281-3df83afa992d'::uuid, 'EME_RINUNCIA_PARTNER', 'EME - Rinuncia Partner Uscente', 'Rinuncia formale del partner uscente', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO cmp_apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('ab02eb75-f299-4066-aa37-5d51fe75603c'::uuid, 'EME_RIPART_BUDGET', 'EME - Nuova Ripartizione Budget', 'Nuova ripartizione budget (se applicabile)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+VALUES('ab02eb75-f299-4066-aa37-5d51fe75603c'::uuid, 'EME_RIPART_BUDGET', 'EME - Nuova Ripartizione Budget', 'Nuova ripartizione budget (se applicabile)', 'NO', 'NO', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO cmp_apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('f172191d-3bd9-4a41-915d-07665e5fafcd'::uuid, 'EME_RIPART_KA2', 'EME - Ripartizione KA2', 'Documento di ripartizione KA2', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+VALUES('f172191d-3bd9-4a41-915d-07665e5fafcd'::uuid, 'EME_RIPART_KA2', 'EME - Ripartizione Attività', 'Documento di ripartizione attività', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO cmp_apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
-VALUES('e4e7187f-f989-47b6-a086-156e57d3534d'::uuid, 'EME_VERB_NOMINA', 'EME - Verbale di nomina', 'Verbale di nomina', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+VALUES('e4e7187f-f989-47b6-a086-156e57d3534d'::uuid, 'EME_VERB_NOMINA', 'EME - Verbale di nomina', 'Verbale di nomina', 'NO', 'NO', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO cmp_apl_mtd_doc_tipi_documento
 (id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
 VALUES('fb37773f-a23f-4bab-91aa-a1365e0923b8'::uuid, 'EME_VISURA_CAM', 'EME - Visura Camerale', 'Visura camerale aggiornata', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
