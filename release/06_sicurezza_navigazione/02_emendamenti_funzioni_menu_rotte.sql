@@ -385,6 +385,23 @@ INSERT INTO eplusop.rol_mtd_pfl_functions_roles
 VALUES('aa4e9e6c-119d-4340-bf4f-e77d867c5754'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e017'::uuid)
 ON CONFLICT DO NOTHING;
 
+-- REL10 - Associazioni ruolo mancanti ricostruite dagli script 18 e 57.
+INSERT INTO eplusop.rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('1a881937-a048-4a23-8b44-a03a6ab8be31'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e017'::uuid)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('7f72eb6a-8859-4f5c-a652-0bd103e82618'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e017'::uuid)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO eplusop.rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('7e8785df-d106-4c45-a4ef-41e086c87e59'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e017'::uuid)
+ON CONFLICT DO NOTHING;
+
+
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
 VALUES('d7b0e06d-cd00-4ce5-bc80-665ef018deac'::uuid, 'amministrazione/caricamento-dati-variazioniKa121', 'FRONTEND', 'YES', 'aa4e9e6c-119d-4340-bf4f-e77d867c5754'::uuid, 'NO', NULL, 'NO')
