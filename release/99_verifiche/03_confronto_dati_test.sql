@@ -17900,7 +17900,7 @@ INSERT INTO cmp_apl_mtd_doc_tipidoc_path
 (id, id_path, id_tipo_documento)
 VALUES('cf9454c0-29ec-4193-b7f6-6ecfbb04e869'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, '9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid) ON CONFLICT DO NOTHING;
 
--- Tabella preesistente: eplusop.apl_mtd_eml_template; INSERT attivi: 10
+-- Tabella preesistente: eplusop.apl_mtd_eml_template; INSERT attivi: 11
 DROP TABLE IF EXISTS pg_temp.cmp_apl_mtd_eml_template;
 CREATE TEMP TABLE cmp_apl_mtd_eml_template (LIKE eplusop.apl_mtd_eml_template INCLUDING ALL) ON COMMIT PRESERVE ROWS;
 INSERT INTO cmp_apl_mtd_eml_template (id,cd_codice,dl_descrizione,ht_template,fl_allegati,dt_inizio_validita,dt_fine_validita)
