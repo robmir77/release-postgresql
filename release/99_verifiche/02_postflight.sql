@@ -220,6 +220,26 @@ SELECT
     ) THEN 'OK - COLONNA PRESENTE'
       ELSE 'ERROR - COLONNA ASSENTE' END AS esito;
 
+-- 8c. Verifica delle due colonne identificative esposte dalla vista emendamenti.
+SELECT
+    'vw_ops_chk_emendamenti_an.id_creatore/id_autore_stato' AS controllo,
+    CASE WHEN
+        EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_schema = 'eplusop'
+              AND table_name = 'vw_ops_chk_emendamenti_an'
+              AND column_name = 'id_creatore'
+        )
+        AND EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_schema = 'eplusop'
+              AND table_name = 'vw_ops_chk_emendamenti_an'
+              AND column_name = 'id_autore_stato'
+        )
+    THEN 'OK - ENTRAMBE LE COLONNE PRESENTI'
+    ELSE 'ERROR - UNA O ENTRAMBE LE COLONNE ASSENTI'
+    END AS esito;
+
 -- 9. Funzioni e procedure applicative presenti.
 SELECT
     routine_name AS nome,
@@ -445,6 +465,17 @@ righe AS (
           AND column_name='fl_da_visualizzare')
       THEN 'OK - vw_ops_chk_valori_full.fl_da_visualizzare presente'
       ELSE 'ERROR - vw_ops_chk_valori_full.fl_da_visualizzare assente' END
+    UNION ALL
+    SELECT 8, 4,
+      CASE WHEN
+        EXISTS (SELECT 1 FROM information_schema.columns
+          WHERE table_schema='eplusop' AND table_name='vw_ops_chk_emendamenti_an'
+            AND column_name='id_creatore')
+        AND EXISTS (SELECT 1 FROM information_schema.columns
+          WHERE table_schema='eplusop' AND table_name='vw_ops_chk_emendamenti_an'
+            AND column_name='id_autore_stato')
+      THEN 'OK - vw_ops_chk_emendamenti_an espone id_creatore e id_autore_stato'
+      ELSE 'ERROR - colonne identificative mancanti in vw_ops_chk_emendamenti_an' END
 
     UNION ALL
     SELECT 9, 0, '[9] FUNZIONI E PROCEDURE'
