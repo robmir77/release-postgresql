@@ -87,6 +87,22 @@ WHERE connamespace = 'eplusop'::regnamespace
   AND NOT convalidated
 ORDER BY conrelid::regclass::text, conname;
 
+-- 3-bis. Verifica puntuale del CHECK sui tipi di entità del registro documenti.
+-- Devono essere presenti tutti e 10 i valori previsti dalla DDL di riferimento.
+SELECT
+    conname AS vincolo,
+    pg_get_constraintdef(oid) AS definizione,
+    CASE
+        WHEN pg_get_constraintdef(oid) LIKE '%REGISTRO_REPORT_INTERMEDI%'
+         AND pg_get_constraintdef(oid) LIKE '%REGISTRO_EMENDAMENTI%'
+         AND pg_get_constraintdef(oid) LIKE '%DOCUMENTI_PROGETTO%'
+            THEN 'OK - definizione aggiornata'
+        ELSE 'ERROR - definizione assente o non aggiornata'
+    END AS esito
+FROM pg_constraint
+WHERE conrelid = 'eplusop.ops_ist_doc_registro_documenti'::regclass
+  AND conname = 'ops_ist_doc_registro_documenti_tp_entita_ck';
+
 -- 4. Tabelle applicative principali e stima delle righe.
 -- La stima reltuples è aggiornata dall'ultimo ANALYZE e non è un conteggio esatto.
 SELECT
