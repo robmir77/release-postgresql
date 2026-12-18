@@ -111,6 +111,7 @@ RIEPILOGO	ops_pic_cfg_tipo_richieste	TEST / INSERT_REL10_REL11=13 | DB=13 | manc
 RIEPILOGO	ops_pic_cgf_funzioni_richieste_mittente	TEST / INSERT_REL10_REL11=11 | DB=11 | mancanti=0 | in_piu=0
 RIEPILOGO	ops_prg_cfg_stati_filtri_pmm	TEST / INSERT_REL10_REL11=2 | DB=2 | mancanti=0 | in_piu=0
 RIEPILOGO	ops_prg_mtd_filtri_pmm	TEST / INSERT_REL10_REL11=1 | DB=1 | mancanti=0 | in_piu=0
+RIEPILOGO	ops_prg_mtd_stati_progetti_pmm	TEST / UPDATE_REL11=1 | DB=1 | mancanti=0 | in_piu=0
 RIEPILOGO	ops_prg_mtd_tipologia_pagamento	TEST / CONFRONTO_INTEGRALE=2 | DB=2 | mancanti=0 | in_piu=0
 RIEPILOGO	ops_prg_rip_cfg_reports_intermedi	TEST / CONFRONTO_INTEGRALE=33 | DB=33 | mancanti=7 | in_piu=7
 RIEPILOGO	ops_prg_rip_giudizio	TEST / CONFRONTO_INTEGRALE=6 | DB=6 | mancanti=0 | in_piu=0
@@ -120,4 +121,4 @@ RIEPILOGO	rol_mtd_pfl_functions	TEST / INSERT_REL10_REL11=16 | DB=16 | mancanti=
 RIEPILOGO	rol_mtd_pfl_functions_roles	TEST / INSERT_REL10_REL11=18 | DB=18 | mancanti=0 | in_piu=0
 RIEPILOGO	rol_mtd_pfl_macroareas	TEST / INSERT_REL10_REL11=2 | DB=2 | mancanti=0 | in_piu=0
 RIEPILOGO	rol_mtd_pfl_menu_items	TEST / INSERT_REL10_REL11=2 | DB=2 | mancanti=0 | in_piu=0
-RIEPILOGO	rol_mtd_pfl_routes	TEST / INSERT_REL10_REL11=121 | DB=121 | mancanti=0 | in_piu=0
+RIEPILOGO	rol_mtd_pfl_routes	TEST / INSERT_REL10_REL11=118 | DB=118 | mancanti=0 | in_piu=0
