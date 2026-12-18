@@ -2692,11 +2692,13 @@ VALUES ('b7072cf5-108b-4fe2-995f-b1677b42109f'::uuid,'Esito Emendamento negativo
 
 -- Auto-generated SQL script #202603200942
 
-INSERT INTO eplusop.apl_mtd_eml_template (id,cd_codice,dl_descrizione,ht_template,fl_allegati,dt_inizio_validita,dt_fine_validita)
-VALUES ('e8682547-a71a-4509-8de4-25f600719138'::uuid,'EME_ESITO_EMENDAMENTO_POS','Email notifica creazione emendamento positivamente','L''emendamento per il progetto {{projectCode}} <br /> richiesto in data {{data_invio_richiesta}} e tipo {{tipoEmendamento}} <br /><br /> &egrave stato approvato.','NO ','2026-03-17','2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('e8682547-a71a-4509-8de4-25f600719138'::uuid, 'EME_ESITO_EMENDAMENTO_POS', 'Email notifica creazione emendamento positivamente', 'select ''Programma Erasmus+ {{tipiVariazione}}''', NULL, NULL, NULL, '<p>Alla c.a. Rappresentante Legale<br/>{{legalName}}<br/>{{citta}}<br/>PEC: {{pec}}<br/>{{personeContatto}}<br/>Oggetto: Programma Erasmus+ {{tipiVariazione}}<br/><br/>Gentile Rappresentante Legale,<br/><br/>A seguito della Vs. comunicazione, ricevuta in data {{data_invio_richiesta}}, l''Agenzia Nazionale Erasmus+ INDIRE prende atto della variazione dei seguenti dati del Vs. Organizzazione:<br/><br/>{{variazioniHtml}}Le variazioni sopra elencate sono state accettate per i seguenti progetti:<br/>{{projectCodes}}<br/><br/>Cordiali saluti,<br/>Agenzia Nazionale Erasmus+ INDIRE</p>', 'NO ', '2026-03-17', '2444-12-31') ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO eplusop.apl_mtd_eml_template (id,cd_codice,dl_descrizione,ht_template,fl_allegati,dt_inizio_validita,dt_fine_validita)
-VALUES ('9eb22ba2-f6c0-4b56-ba23-37c72187624a'::uuid,'EME_ESITO_EMENDAMENTO_NEG','Email notifica creazione emendamento negativamente','L''emendamento per il progetto {{projectCode}} <br /> richiesto in data {{data_invio_richiesta}} e tipo {{tipoEmendamento}} <br /><br /> &egrave stato respinto.','NO ','2026-03-17','2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO eplusop.apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('9eb22ba2-f6c0-4b56-ba23-37c72187624a'::uuid, 'EME_ESITO_EMENDAMENTO_NEG', 'Email notifica creazione emendamento negativamente', 'select ''Emendamento Rifiutato''', NULL, NULL, NULL, 'L''emendamento per il progetto {{projectcode}} <br /> richiesto in data {{data_invio_richiesta}}<br /><br /> &egrave stato respinto.', 'NO ', '2026-03-17', '2444-12-31') ON CONFLICT (id) DO NOTHING;
 
 --INSERT INTO eplusop.rol_mtd_pfl_macroareas
 --(id, cd_macroarea, db_macroarea)
