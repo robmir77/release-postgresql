@@ -104,6 +104,22 @@ INSERT INTO eplusop.rol_mtd_pfl_menu_items
 (id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
 VALUES('50cc06f4-928b-4930-8b3c-4819f4150bbe'::uuid, 'Report Intermedi', 'dc219d29-c30b-4840-bf69-986d08baf6ee'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'fact_check', 'YES', 'MANUALI', 11) ON CONFLICT DO NOTHING;
 
+/* MENU' EMENDAMENTI / VARIAZIONI */
+INSERT INTO eplusop.rol_mtd_pfl_menu_items
+(id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
+VALUES('66f0876e-8271-44d4-85de-79ff27d9d2a1'::uuid, 'Emendamenti/Variazioni', '8862b1b0-8933-4d73-8ee0-7d9278683329'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt', 'YES', 'MANUALI', 9)
+ON CONFLICT (id) DO UPDATE SET dl_item=EXCLUDED.dl_item, id_function=EXCLUDED.id_function, id_parent=EXCLUDED.id_parent, db_icon=EXCLUDED.db_icon, fl_visible=EXCLUDED.fl_visible, pt_help=EXCLUDED.pt_help, in_order=EXCLUDED.in_order;
+
+INSERT INTO eplusop.rol_mtd_pfl_menu_items
+(id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
+VALUES('d4c85c09-28fd-427d-924b-a97dfa770b9c'::uuid, 'Emendamenti/Variazioni', '162b9551-0759-4380-a405-37b8294d41c4'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt', 'YES', 'MANUALI', 9)
+ON CONFLICT (id) DO UPDATE SET dl_item=EXCLUDED.dl_item, id_function=EXCLUDED.id_function, id_parent=EXCLUDED.id_parent, db_icon=EXCLUDED.db_icon, fl_visible=EXCLUDED.fl_visible, pt_help=EXCLUDED.pt_help, in_order=EXCLUDED.in_order;
+
+INSERT INTO eplusop.rol_mtd_pfl_menu_items
+(id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
+VALUES('ac68d235-a185-450f-8846-8a3c57c322c4'::uuid, 'Emendamenti/Variazioni', 'c1090b24-35fd-477f-8245-962d1acfb05b'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt', 'YES', 'MANUALI', 10)
+ON CONFLICT (id) DO UPDATE SET dl_item=EXCLUDED.dl_item, id_function=EXCLUDED.id_function, id_parent=EXCLUDED.id_parent, db_icon=EXCLUDED.db_icon, fl_visible=EXCLUDED.fl_visible, pt_help=EXCLUDED.pt_help, in_order=EXCLUDED.in_order;
+
 /* ROTTE */
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
