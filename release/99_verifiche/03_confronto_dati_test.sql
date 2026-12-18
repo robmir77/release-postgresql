@@ -15,6 +15,9 @@ ISTRUZIONI:
 Il confronto considera tutte le colonne, inclusi UUID, NULL, stringhe vuote e timestamp.
 Le tabelle nuove sono confrontate integralmente con le estrazioni TEST. Per le tabelle preesistenti
 sono confrontati tutti i campi dei soli record interessati dagli INSERT REL10/REL11 inclusi nel rilascio.
+NOTA: resta fuori da questo confronto l'UPDATE su ops_prg_mtd_stati_progetti_pmm (ID
+'af8207db-dba8-45f3-943a-7347b84c7c0c'), presente in 04_report/02_configurazioni_pmm.sql:
+per confrontare l'intera riga serve l'estrazione completa del record da TEST, non disponibile tra i dati raccolti.
 Non eseguire su produzione: è uno strumento di verifica per il database di test.
 */
 
