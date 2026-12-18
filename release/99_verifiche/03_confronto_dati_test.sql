@@ -17513,7 +17513,7 @@ INSERT INTO cmp_apl_mtd_doc_path_sharepoint
 VALUES('9b88660b-9e5a-4198-9995-c791f98142b8'::uuid, NULL, '/ERASMUS/EMENDAMENTI/RICHIESTA_INTEGRAZIONE', 'VAR Richieste Integrazione', NULL) ON CONFLICT DO NOTHING;
 INSERT INTO cmp_apl_mtd_doc_path_sharepoint
 (id, id_unsr, pt_path, db_path, id_settore)
-VALUES('1c7f506d-d98a-4792-af36-8b1c935af52a'::uuid, NULL, '/ERASMUS/ERASMUS/EMENDAMENTI/IMPORTATI', 'Path emendamenti importati', NULL) ON CONFLICT DO NOTHING;
+VALUES('1c7f506d-d98a-4792-af36-8b1c935af52a'::uuid, NULL, '/ERASMUS/EMENDAMENTI/IMPORTATI', 'Path emendamenti importati', NULL) ON CONFLICT DO NOTHING;
 INSERT INTO cmp_apl_mtd_doc_path_sharepoint
 (id, id_unsr, pt_path, db_path, id_settore)
 VALUES('b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, NULL, '/ERASMUS/EMENDAMENTI/DECRETI', 'Path  emendamenti decteti', NULL)
