@@ -1756,7 +1756,6 @@ AS SELECT v.id AS id_valore,
     c.dl_label,
     c.fl_obbligatorio,
     c.fl_da_confermare,
-    c.fl_da_visualizzare,
     s.fl_minor_change,
     c.tp_dato,
     c.nr_ordine,
@@ -1774,7 +1773,8 @@ AS SELECT v.id AS id_valore,
     v.ts_aggiornamento,
     v.id_utente_aggiornamento,
     s.nr_ordine AS ordine_sezione,
-    s.dl_descrizione AS lebel_sezione
+    s.dl_descrizione AS lebel_sezione,
+    c.fl_da_visualizzare
    FROM ops_chk_ist_valore v
      JOIN ops_chk_mtd_campo c ON c.id = v.id_campo AND v.id_campo IS NOT NULL AND c.fl_attivo::text = 'YES'::text AND c.dt_inizio_validita <= now() AND (c.dt_fine_validita IS NULL OR c.dt_fine_validita >= now())
      JOIN ops_chk_mtd_sezione s ON s.id = c.id_sezione AND s.fl_attiva::text = 'YES'::text AND s.dt_inizio_validita <= now() AND (s.dt_fine_validita IS NULL OR s.dt_fine_validita >= now())
@@ -3362,7 +3362,6 @@ AS SELECT v.id AS id_valore,
     c.dl_label,
     c.fl_obbligatorio,
     c.fl_da_confermare,
-    c.fl_da_visualizzare,
     s.fl_minor_change,
     c.tp_dato,
     c.nr_ordine,
@@ -3380,7 +3379,8 @@ AS SELECT v.id AS id_valore,
     v.ts_aggiornamento,
     v.id_utente_aggiornamento,
     s.nr_ordine AS ordine_sezione,
-    s.dl_descrizione AS lebel_sezione
+    s.dl_descrizione AS lebel_sezione,
+    c.fl_da_visualizzare
    FROM ops_chk_ist_valore v
      JOIN ops_chk_mtd_campo c ON c.id = v.id_campo AND v.id_campo IS NOT NULL AND c.fl_attivo::text = 'YES'::text AND c.dt_inizio_validita <= now() AND (c.dt_fine_validita IS NULL OR c.dt_fine_validita >= now())
      JOIN ops_chk_mtd_sezione s ON s.id = c.id_sezione AND s.fl_attiva::text = 'YES'::text AND s.dt_inizio_validita <= now() AND (s.dt_fine_validita IS NULL OR s.dt_fine_validita >= now())
