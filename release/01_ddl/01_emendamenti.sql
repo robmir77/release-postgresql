@@ -294,6 +294,22 @@ $release$;
 
 -------------------------------------------
 
+DO $release$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conname = 'fk_ops_chk_mtd_campo_rule_campo'
+          AND conrelid = 'eplusop.ops_chk_mtd_campo_rule'::regclass
+    ) THEN
+        EXECUTE $ddl$ALTER TABLE eplusop.ops_chk_mtd_campo_rule
+            ADD CONSTRAINT fk_ops_chk_mtd_campo_rule_campo
+            FOREIGN KEY (id_campo)
+            REFERENCES eplusop.ops_chk_mtd_campo(id);$ddl$;
+    END IF;
+END
+$release$;
+
 CREATE TABLE IF NOT EXISTS eplusop.ops_chk_mtd_campo_rule (
 
     id uuid DEFAULT gen_random_uuid() NOT NULL,
