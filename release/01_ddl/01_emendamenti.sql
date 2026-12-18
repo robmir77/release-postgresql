@@ -1686,7 +1686,7 @@ AS SELECT v.id AS id_valore,
     s.cd_sezione,
     g.id AS id_gruppo,
     g.cd_gruppo,
-    t.id AS id_tipo,
+    s.id_tipo AS id_tipo,
     t.cd_tipo,
     v.vl_valore,
     v.vl_valore_iniziale,
@@ -1694,12 +1694,15 @@ AS SELECT v.id AS id_valore,
     v.note_an,
     v.nr_indice_sezione,
     v.ts_aggiornamento,
-    v.id_utente_aggiornamento
+    v.id_utente_aggiornamento,
+    s.nr_ordine AS ordine_sezione,
+    s.dl_descrizione AS lebel_sezione
    FROM ops_chk_ist_valore v
-     JOIN ops_chk_mtd_campo c ON c.id = v.id_campo AND v.id_campo IS NOT NULL AND c.fl_attivo::text = 'YES'::text AND (c.dt_fine_validita IS NULL OR c.dt_fine_validita >= now())
-     JOIN ops_chk_mtd_sezione s ON s.id = c.id_sezione
-     JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo
-     JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo;
+     JOIN ops_chk_mtd_campo c ON c.id = v.id_campo AND v.id_campo IS NOT NULL AND c.fl_attivo::text = 'YES'::text AND c.dt_inizio_validita <= now() AND (c.dt_fine_validita IS NULL OR c.dt_fine_validita >= now())
+     JOIN ops_chk_mtd_sezione s ON s.id = c.id_sezione AND s.fl_attiva::text = 'YES'::text AND s.dt_inizio_validita <= now() AND (s.dt_fine_validita IS NULL OR s.dt_fine_validita >= now())
+     JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo AND g.fl_attiva::text = 'YES'::text AND g.dt_inizio_validita <= now() AND (g.dt_fine_validita IS NULL OR g.dt_fine_validita >= now())
+     LEFT JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo
+  ORDER BY s.nr_ordine, c.nr_ordine;
 
 -----------------------------------------
 
@@ -1932,29 +1935,20 @@ COMMENT ON COLUMN eplusop.ops_chk_cfg_variazione_sezione.fl_attiva IS
 ------------------------------
 
 
-CREATE OR REPLACE VIEW eplusop.vw_ops_chk_ist_sezioni_richieste AS
-SELECT DISTINCT
-    chk_checklist.id AS id_ist,
+CREATE OR REPLACE VIEW eplusop.vw_ops_chk_ist_sezioni_richieste
+AS SELECT DISTINCT chk_checklist.id_chk_ist AS id_ist,
     s.id AS id_sezione,
     s.cd_sezione,
     s.fl_minor_change,
     s.fl_richiede_emendamento,
     s.id_gruppo
-FROM eplusop.ops_chk_ist chk_emendamento
-JOIN eplusop.ops_chk_ist_valore v
-    ON v.id_ist = chk_emendamento.id
-JOIN eplusop.ops_chk_cfg_variazione_sezione vs
-    ON vs.id_variazione = v.id_campo
-   AND vs.fl_attiva = 'YES'
-JOIN eplusop.ops_chk_mtd_sezione s
-    ON s.id = vs.id_sezione
--- recupero checklist della stessa entità
-JOIN eplusop.ops_chk_ist chk_checklist
-    ON chk_checklist.id_entita = chk_emendamento.id_entita
--- filtro tipo checklist
-JOIN eplusop.ops_chk_mtd_tipo t
-    ON t.id = chk_checklist.id_tipo
-   AND t.tp_tipo = 'CHECKLIST';
+   FROM ops_chk_ist chk_emendamento
+     JOIN ops_chk_ist_valore v ON v.id_ist = chk_emendamento.id
+     JOIN ops_chk_cfg_variazione_sezione vs ON vs.id_variazione = v.id_campo AND vs.fl_attiva::text = 'YES'::text
+     JOIN ops_chk_mtd_sezione s ON s.id = vs.id_sezione
+     JOIN ops_chk_ist_checklist chk_checklist ON chk_checklist.id_entita_riferimento = chk_emendamento.id
+     JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo
+     JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo AND t.tp_tipo::text = 'CHECKLIST'::text;
 
 ------------------------------------------------
 
