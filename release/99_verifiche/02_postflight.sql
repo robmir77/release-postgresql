@@ -208,6 +208,18 @@ FROM information_schema.views
 WHERE table_schema = 'eplusop'
 ORDER BY table_name;
 
+-- 8b. Verifica della colonna richiesta nella vista valori full.
+SELECT
+    'vw_ops_chk_valori_full.fl_da_visualizzare' AS controllo,
+    CASE WHEN EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_schema = 'eplusop'
+          AND table_name = 'vw_ops_chk_valori_full'
+          AND column_name = 'fl_da_visualizzare'
+    ) THEN 'OK - COLONNA PRESENTE'
+      ELSE 'ERROR - COLONNA ASSENTE' END AS esito;
+
 -- 9. Funzioni e procedure applicative presenti.
 SELECT
     routine_name AS nome,
@@ -424,6 +436,15 @@ righe AS (
     UNION ALL
     SELECT 8, 2, 'Nessuna vista presente.'
     WHERE NOT EXISTS (SELECT 1 FROM information_schema.views WHERE table_schema='eplusop')
+    UNION ALL
+    SELECT 8, 3,
+      CASE WHEN EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema='eplusop'
+          AND table_name='vw_ops_chk_valori_full'
+          AND column_name='fl_da_visualizzare')
+      THEN 'OK - vw_ops_chk_valori_full.fl_da_visualizzare presente'
+      ELSE 'ERROR - vw_ops_chk_valori_full.fl_da_visualizzare assente' END
 
     UNION ALL
     SELECT 9, 0, '[9] FUNZIONI E PROCEDURE'
