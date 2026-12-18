@@ -3402,7 +3402,7 @@ AS SELECT eme.cd_project_code AS col_project_code,
     chk.cd_settore AS col_settore,
     chk.cd_ka AS col_ka,
     ng_dec.dl_descrizione AS col_natura_giuridica,
-    set_chk.id AS id_settore_chk,
+    set_chk.id AS id_settore_chk
    FROM ops_prg_eme_emendamento eme
      JOIN ops_chk_ist chk ON chk.id = eme.id_chk_ist
      LEFT JOIN ops_chk_mtd_stato stato ON stato.id = chk.id_stato_corrente
