@@ -568,3 +568,18 @@ righe AS (
 )
 SELECT string_agg(riga, E'\n' ORDER BY sezione, ordinamento, riga) AS report_testuale
 FROM righe;
+
+
+-- 14. Verifica della FK tra regole campo e metadati campo
+SELECT
+    'fk_ops_chk_mtd_campo_rule_campo' AS vincolo_atteso,
+    CASE
+        WHEN c.oid IS NULL THEN 'ERROR - VINCOLO ASSENTE'
+        WHEN NOT c.convalidated THEN 'ERROR - VINCOLO NON VALIDATO'
+        ELSE 'OK - VINCOLO PRESENTE E VALIDATO'
+    END AS esito
+FROM (SELECT 1) x
+LEFT JOIN pg_constraint c
+  ON c.conname = 'fk_ops_chk_mtd_campo_rule_campo'
+ AND c.conrelid = to_regclass('eplusop.ops_chk_mtd_campo_rule')
+ AND c.contype = 'f';
