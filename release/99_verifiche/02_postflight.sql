@@ -172,7 +172,7 @@ SELECT
     fl_unprotected,
     CASE
         WHEN id IS NULL THEN 'ERROR - ROTTA NON TROVATA'
-        WHEN tp_route = 'backend'
+        WHEN tp_route = 'BACKEND'
          AND tp_is_entry_point = 'NO'
          AND tp_logical_deletion = 'NO'
          AND fl_unprotected = 'NO'
@@ -391,7 +391,7 @@ righe AS (
     SELECT 6, 1, format('id=%s | route=%s | tipo=%s | entry_point=%s | function=%s | logical_deletion=%s | unprotected=%s | esito=%s',
            id, pt_route, tp_route, tp_is_entry_point, id_function,
            tp_logical_deletion, fl_unprotected,
-           CASE WHEN tp_route='backend' AND tp_is_entry_point='NO'
+           CASE WHEN tp_route='BACKEND' AND tp_is_entry_point='NO'
              AND tp_logical_deletion='NO' AND fl_unprotected='NO' THEN 'OK'
              ELSE 'WARNING - VERIFICARE ATTRIBUTI' END)
     FROM eplusop.rol_mtd_pfl_routes
