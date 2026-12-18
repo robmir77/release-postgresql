@@ -14,7 +14,7 @@ ISTRUZIONI:
 
 Il confronto considera tutte le colonne, inclusi UUID, NULL, stringhe vuote e timestamp.
 Le tabelle nuove sono confrontate integralmente con le estrazioni TEST. Per le tabelle preesistenti
-sono confrontati tutti i campi dei soli record interessati dagli INSERT REL10/REL11 inclusi nel rilascio.
+sono confrontati tutti i campi dei soli record interessati dagli INSERT/UPDATE REL10/REL11 inclusi nel rilascio.
 L'UPDATE su ops_prg_mtd_stati_progetti_pmm è verificato sul singolo record interessato, confrontando tutte le colonne.
 Non eseguire su produzione: è uno strumento di verifica per il database di test.
 */
@@ -19916,7 +19916,7 @@ tabelle AS (
           (SELECT COUNT(*) FROM cmp_rol_mtd_pfl_macroareas) AS righe_test,
           (SELECT COUNT(*) FROM eplusop.rol_mtd_pfl_macroareas t JOIN cmp_rol_mtd_pfl_macroareas c ON t.id = c.id) AS righe_db
    UNION ALL
-   SELECT 'rol_mtd_pfl_menu_items'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS ambito_verifica,
+   SELECT 'rol_mtd_pfl_menu_items'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_UPDATE_REL10_REL11'::text AS ambito_verifica,
           (SELECT COUNT(*) FROM cmp_rol_mtd_pfl_menu_items) AS righe_test,
           (SELECT COUNT(*) FROM eplusop.rol_mtd_pfl_menu_items t JOIN cmp_rol_mtd_pfl_menu_items c ON t.id = c.id) AS righe_db
    UNION ALL
