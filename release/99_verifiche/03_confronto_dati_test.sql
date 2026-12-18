@@ -18111,6 +18111,10 @@ Gentile Beneficiario,<br/>
 <br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
 ', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
 
+INSERT INTO cmp_apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('4acc8bc3-b468-4ffd-ac0e-462392dd1f66'::uuid, 'EME_RICH_VAR_SOTTOMESSA', 'Email notifica RICHIESTA VARIAZIONE sottomessa - allegati richiesti disponibili', 'select ''Richiesta di Variazione Sottomessa''', NULL, NULL, NULL, 'E’ stata inoltrata la richiesta di <br /><br />{{data_invio_richiesta}} relativa al progetto <br /><br />{{projectcode}} <br /><br />Organizzazione: {{legalName}}<br /><br />Rappresentante Legale: {{rappresentanteLegale}}<br /><br />Progetti coinvolti: {{projectCodes}}<br /><br />Variazioni richieste:<br /><br />{{variazioniHtml}}<br /><br />Gli allegati richiesti sono stati inviati e disponibili nella sezione MyErasmus a Voi riservata', 'NO ', '2026-03-17', '2444-12-31') ON CONFLICT DO NOTHING;
+
 -- Tabella preesistente: eplusop.com_mtd_cfg_ambiti; INSERT attivi: 2
 DROP TABLE IF EXISTS pg_temp.cmp_com_mtd_cfg_ambiti;
 CREATE TEMP TABLE cmp_com_mtd_cfg_ambiti (LIKE eplusop.com_mtd_cfg_ambiti INCLUDING ALL) ON COMMIT PRESERVE ROWS;
