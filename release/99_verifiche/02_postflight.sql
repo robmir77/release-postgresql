@@ -208,36 +208,45 @@ FROM information_schema.views
 WHERE table_schema = 'eplusop'
 ORDER BY table_name;
 
--- 8b. Verifica della colonna richiesta nella vista valori full.
+-- 8b. Verifica della struttura delle viste emendamenti.
 SELECT
-    'vw_ops_chk_valori_full.fl_da_visualizzare' AS controllo,
-    CASE WHEN EXISTS (
-        SELECT 1
-        FROM information_schema.columns
-        WHERE table_schema = 'eplusop'
-          AND table_name = 'vw_ops_chk_valori_full'
-          AND column_name = 'fl_da_visualizzare'
-    ) THEN 'OK - COLONNA PRESENTE'
-      ELSE 'ERROR - COLONNA ASSENTE' END AS esito;
-
--- 8c. Verifica delle due colonne identificative esposte dalla vista emendamenti.
-SELECT
-    'vw_ops_chk_emendamenti_an.id_creatore/id_autore_stato' AS controllo,
+    'vw_ops_chk_valori_full' AS controllo,
     CASE WHEN
-        EXISTS (
-            SELECT 1 FROM information_schema.columns
-            WHERE table_schema = 'eplusop'
-              AND table_name = 'vw_ops_chk_emendamenti_an'
-              AND column_name = 'id_creatore'
-        )
+        (SELECT count(*) FROM information_schema.columns
+         WHERE table_schema='eplusop' AND table_name='vw_ops_chk_valori_full') = 26
         AND EXISTS (
             SELECT 1 FROM information_schema.columns
-            WHERE table_schema = 'eplusop'
-              AND table_name = 'vw_ops_chk_emendamenti_an'
-              AND column_name = 'id_autore_stato'
+            WHERE table_schema='eplusop'
+              AND table_name='vw_ops_chk_valori_full'
+              AND column_name='fl_da_visualizzare'
+              AND ordinal_position=26
         )
-    THEN 'OK - ENTRAMBE LE COLONNE PRESENTI'
-    ELSE 'ERROR - UNA O ENTRAMBE LE COLONNE ASSENTI'
+    THEN 'OK - 26 COLONNE; fl_da_visualizzare IN POSIZIONE 26'
+    ELSE 'ERROR - STRUTTURA VISTA NON COERENTE CON TEST'
+    END AS esito;
+
+SELECT
+    'vw_ops_chk_emendamenti_an' AS controllo,
+    CASE WHEN
+        (SELECT count(*) FROM information_schema.columns
+         WHERE table_schema='eplusop' AND table_name='vw_ops_chk_emendamenti_an') = 16
+        AND NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_schema='eplusop'
+              AND table_name='vw_ops_chk_emendamenti_an'
+              AND column_name IN ('id_creatore','id_autore_stato')
+        )
+    THEN 'OK - 16 COLONNE COME NEL TEST'
+    ELSE 'ERROR - STRUTTURA VISTA NON COERENTE CON TEST'
+    END AS esito;
+
+-- 8c. Verifica che la vista sezioni richieste mantenga la logica del TEST.
+SELECT
+    'vw_ops_chk_ist_sezioni_richieste' AS controllo,
+    CASE WHEN pg_get_viewdef('eplusop.vw_ops_chk_ist_sezioni_richieste'::regclass, true)
+                   NOT ILIKE '%JOIN ops_chk_mtd_gruppo%'
+    THEN 'OK - NESSUNA JOIN AGGIUNTIVA CON ops_chk_mtd_gruppo'
+    ELSE 'ERROR - JOIN AGGIUNTIVA NON PRESENTE NEL TEST'
     END AS esito;
 
 -- 9. Funzioni e procedure applicative presenti.
@@ -458,24 +467,30 @@ righe AS (
     WHERE NOT EXISTS (SELECT 1 FROM information_schema.views WHERE table_schema='eplusop')
     UNION ALL
     SELECT 8, 3,
-      CASE WHEN EXISTS (
-        SELECT 1 FROM information_schema.columns
-        WHERE table_schema='eplusop'
-          AND table_name='vw_ops_chk_valori_full'
-          AND column_name='fl_da_visualizzare')
-      THEN 'OK - vw_ops_chk_valori_full.fl_da_visualizzare presente'
-      ELSE 'ERROR - vw_ops_chk_valori_full.fl_da_visualizzare assente' END
+      CASE WHEN
+        (SELECT count(*) FROM information_schema.columns
+         WHERE table_schema='eplusop' AND table_name='vw_ops_chk_valori_full') = 26
+        AND EXISTS (SELECT 1 FROM information_schema.columns
+          WHERE table_schema='eplusop' AND table_name='vw_ops_chk_valori_full'
+            AND column_name='fl_da_visualizzare' AND ordinal_position=26)
+      THEN 'OK - vw_ops_chk_valori_full: 26 colonne; fl_da_visualizzare in posizione 26'
+      ELSE 'ERROR - vw_ops_chk_valori_full non coerente con TEST' END
     UNION ALL
     SELECT 8, 4,
       CASE WHEN
-        EXISTS (SELECT 1 FROM information_schema.columns
+        (SELECT count(*) FROM information_schema.columns
+         WHERE table_schema='eplusop' AND table_name='vw_ops_chk_emendamenti_an') = 16
+        AND NOT EXISTS (SELECT 1 FROM information_schema.columns
           WHERE table_schema='eplusop' AND table_name='vw_ops_chk_emendamenti_an'
-            AND column_name='id_creatore')
-        AND EXISTS (SELECT 1 FROM information_schema.columns
-          WHERE table_schema='eplusop' AND table_name='vw_ops_chk_emendamenti_an'
-            AND column_name='id_autore_stato')
-      THEN 'OK - vw_ops_chk_emendamenti_an espone id_creatore e id_autore_stato'
-      ELSE 'ERROR - colonne identificative mancanti in vw_ops_chk_emendamenti_an' END
+            AND column_name IN ('id_creatore','id_autore_stato'))
+      THEN 'OK - vw_ops_chk_emendamenti_an: 16 colonne come nel TEST'
+      ELSE 'ERROR - vw_ops_chk_emendamenti_an non coerente con TEST' END
+    UNION ALL
+    SELECT 8, 5,
+      CASE WHEN pg_get_viewdef('eplusop.vw_ops_chk_ist_sezioni_richieste'::regclass, true)
+                    NOT ILIKE '%JOIN ops_chk_mtd_gruppo%'
+      THEN 'OK - vw_ops_chk_ist_sezioni_richieste coerente con TEST'
+      ELSE 'ERROR - JOIN aggiuntiva in vw_ops_chk_ist_sezioni_richieste' END
 
     UNION ALL
     SELECT 9, 0, '[9] FUNZIONI E PROCEDURE'
