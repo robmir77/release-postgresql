@@ -90,7 +90,7 @@ La versione di produzione di riferimento resta PostgreSQL 12.4. Il pre-flight am
 
 ## Riallineamento configurazioni con estrazioni TEST (2026-12-17)
 
-Confrontate le 14 tabelle distinte estratte dall'ambiente TEST (i file 06 e 15 rappresentano la stessa tabella `ops_chk_mtd_campo_calcolo`). Il confronto è stato effettuato su UUID e valori delle colonne, tenendo conto dei DEFAULT DDL dove una colonna non era esplicitata negli INSERT.
+Confrontate le 17 tabelle distinte estratte dall'ambiente TEST (i file 06 e 15 rappresentano la stessa tabella `ops_chk_mtd_campo_calcolo`). Il confronto è stato effettuato su UUID e valori delle colonne, tenendo conto dei DEFAULT DDL dove una colonna non era esplicitata negli INSERT.
 
 | Tabella | Record TEST |
 |---|---:|
@@ -103,14 +103,24 @@ Confrontate le 14 tabelle distinte estratte dall'ambiente TEST (i file 06 e 15 r
 | `ops_chk_mtd_sezione_allegato` | 90 |
 | `ops_chk_cfg_abilitazioni_sezione` | 365 |
 | `ops_chk_mtd_stato` | 12 |
+| `ops_chk_mtd_workflow` | 23 |
+| `ops_chk_cfg_variazione_sezione` | 435 |
+| `ops_chk_cfg_tipo_sezione` | 1 |
 | `ops_prg_rip_cfg_reports_intermedi` | 33 |
 | `ops_prg_rip_giudizio` | 6 |
 | `ops_prg_rip_tipo_report` | 4 |
 | `ops_prg_rip_stati_wp` | 5 |
 | `ops_prg_mtd_tipologia_pagamento` | 2 |
-| **Totale** | **1.158** |
+| **Totale** | **1.617** |
 
 Esito del riallineamento statico: per tutte le tabelle i record degli script corrispondono alle estrazioni TEST per UUID e valori; nessun record mancante, extra o duplicato. Verificati anche i riferimenti interni tra tipologie, gruppi, sezioni, campi, regole, calcoli, allegati, abilitazioni e tipi documento. La FK di `ops_prg_rip_cfg_reports_intermedi.id_tipo_report` punta a `ops_chk_mtd_tipo`.
+
+Ulteriori configurazioni checklist recuperate dalle nuove estrazioni TEST:
+- `ops_chk_mtd_workflow`: 23 record.
+- `ops_chk_cfg_variazione_sezione`: 435 record.
+- `ops_chk_cfg_tipo_sezione`: 1 record.
+- I 459 record sono inclusi nel modulo `04_report/01_configurazioni_report.sql`, nel consolidato `00_release_dbeaver.sql` e nel confronto `99_verifiche/03_confronto_dati_test.sql`.
+- Le associazioni variazione-sezione e tipo-sezione hanno riferimenti a campi, sezioni e tipi già presenti negli script. I 23 workflow fanno riferimento ai tipi e ai 12 stati inclusi. I quattro UUID ruolo non sono creati dal rilascio: devono esistere in `rol_mtd_usr_roles` nel database di destinazione per soddisfare la FK `fk_wf_ruolo`.
 
 File aggiornati su `main`:
 - `03_emendamenti/02_configurazioni_emendamenti.sql`
