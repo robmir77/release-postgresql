@@ -566,7 +566,7 @@ righe AS (
     UNION ALL
     SELECT 11, 2, '[11-bis] VERIFICA TEMPLATE EMAIL EME_RICH_VAR_SOTTOMESSA'
     UNION ALL
-    SELECT 11, 3, format('atteso=1 | presente=%s | campi_coerenti=%s | oggetto_senza_MAIL_DI_TU=%s | esito=%s',
+    SELECT 11, 3, format('atteso=1 | presente=%s | campi_coerenti=%s | contenuto_senza_MAIL_DI_TU=%s | esito=%s',
       (SELECT count(*) FROM email_template_atteso),
       (SELECT count(*) FROM eplusop.apl_mtd_eml_template t
        JOIN email_template_atteso a ON t.id=a.id
