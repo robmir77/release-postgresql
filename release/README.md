@@ -119,8 +119,10 @@ Ulteriori configurazioni checklist recuperate dalle nuove estrazioni TEST:
 - `ops_chk_mtd_workflow`: 23 record.
 - `ops_chk_cfg_variazione_sezione`: 435 record.
 - `ops_chk_cfg_tipo_sezione`: 1 record.
-- I 459 record sono inclusi nel modulo `04_report/01_configurazioni_report.sql`, nel consolidato `00_release_dbeaver.sql` e nel confronto `99_verifiche/03_confronto_dati_test.sql`.
-- Le associazioni variazione-sezione e tipo-sezione hanno riferimenti a campi, sezioni e tipi già presenti negli script. I 23 workflow fanno riferimento ai tipi e ai 12 stati inclusi. I quattro UUID ruolo non sono creati dal rilascio: devono esistere in `rol_mtd_usr_roles` nel database di destinazione per soddisfare la FK `fk_wf_ruolo`.
+- I 459 record sono inclusi nel modulo `04_report/01_configurazioni_report.sql`, nel consolidato `00_release_dbeaver.sql` e nel confronto `99_verifiche/03_confronto_dati_test.sql`. Restano in `01_configurazioni_report.sql` perché vengono caricati dopo i tipi, le sezioni e gli stati referenziati dalle FK; non vanno anticipati nel modulo Emendamenti.
+- Verifica delle sorgenti REL10: tutti i 20 INSERT di `13 - Workflow.sql` sono presenti, con gli stessi valori, nelle 23 righe TEST; 36 delle 38 associazioni di `14 - Variazioni Sezioni.sql` sono presenti in TEST; l'INSERT di `7 - Tipi Sezioni.sql` è presente. Le 2 associazioni REL10 assenti dall'estrazione TEST (`4ac53f80-7668-4bd1-8920-28f2bc97fe9b` e `da0bccbb-dff6-44b3-b4ab-cf2795951c2e`) sono intenzionalmente escluse: non si reintroducono dati storici assenti dalla fonte di verità TEST.
+- Verifica delle dipendenze REL11: tutti i 9 UUID distinti presenti nei 12 INSERT di `50-RIP-ops_chk_mtd_tipo.sql` e tutti i 28 UUID di `56-RIP-ops_chk_mtd_sezione.sql` sono presenti nei moduli di rilascio; i valori sono coerenti con le configurazioni TEST. I 12 INSERT REL11 dei tipi contengono ripetizioni di UUID, perciò il controllo è stato eseguito sugli identificativi distinti.
+- Le associazioni variazione-sezione e tipo-sezione referenziano sezioni e tipi già caricati. I 23 workflow referenziano i tipi e i 12 stati inclusi. I quattro UUID ruolo non sono creati dal rilascio: devono esistere in `rol_mtd_usr_roles` nel database di destinazione per soddisfare la FK `fk_wf_ruolo`.
 
 File aggiornati su `main`:
 - `03_emendamenti/02_configurazioni_emendamenti.sql`
