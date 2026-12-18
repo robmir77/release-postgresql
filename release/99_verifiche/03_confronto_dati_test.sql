@@ -17466,6 +17466,1651 @@ INSERT INTO cmp_ops_chk_mtd_campo_calcolo
 VALUES('d1e2f3a4-b5c6-4d7e-8f9a-0b1c2d3e4f5a'::uuid, 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'::uuid, 'EME_RV_MAP_PDP_DURATA_PROROGA', 'SQL_QUERY', 'SELECT TO_CHAR(p.project_start_date, ''YYYY-MM-DD'') FROM eplusop.eu_project p WHERE p.project_code = ''{project_code}''', NULL, 10, '2026-10-23 00:00:00.000', NULL);
 
 -- Confronto bidirezionale: tutte le colonne e anche eventuali duplicati.
+
+
+-- =====================================================================
+-- TABELLE PREESISTENTI: confronto dei soli record interessati dagli INSERT
+-- dei moduli REL10/REL11 inclusi nel rilascio. I dati attesi sono ricostruiti
+-- dagli INSERT originali, mantenendo l'ordine del master e gli ON CONFLICT.
+-- Tutte le colonne dei record selezionati vengono confrontate.
+-- =====================================================================
+
+-- Tabella preesistente: eplusop.apl_mtd_doc_job_path_sharepoint; INSERT attivi: 3
+DROP TABLE IF EXISTS pg_temp.cmp_apl_mtd_doc_job_path_sharepoint;
+CREATE TEMP TABLE cmp_apl_mtd_doc_job_path_sharepoint (LIKE eplusop.apl_mtd_doc_job_path_sharepoint INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_apl_mtd_doc_job_path_sharepoint
+(id, cd_job, cd_tipo_path, pt_path, db_path)
+VALUES('347763f3-a12a-41e9-879c-12c6fb64bfe3'::uuid, 'EME_FIRMA_DOC', 'INCOMING', 'ERASMUS/EMENDAMENTI/JOB/EMENDAMENTI/INCOMING', 'Cartella file emendamenti firmati in ingresso') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_job_path_sharepoint
+(id, cd_job, cd_tipo_path, pt_path, db_path)
+VALUES('38219faf-0659-4cda-8574-b55c48e51228'::uuid, 'EME_FIRMA_DOC', 'SUCCESS', 'ERASMUS/EMENDAMENTI/JOB/EMENDAMENTI/SUCCESS', 'Cartella file emendamenti processati correttamente') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_job_path_sharepoint
+(id, cd_job, cd_tipo_path, pt_path, db_path)
+VALUES('d079bf92-1d94-417d-8179-f33bc01d2407'::uuid, 'EME_FIRMA_DOC', 'ERROR', 'ERASMUS/EMENDAMENTI/JOB/EMENDAMENTI/ERROR', 'Cartella file emendamenti con errori') ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.apl_mtd_doc_path_sharepoint; INSERT attivi: 13
+DROP TABLE IF EXISTS pg_temp.cmp_apl_mtd_doc_path_sharepoint;
+CREATE TEMP TABLE cmp_apl_mtd_doc_path_sharepoint (LIKE eplusop.apl_mtd_doc_path_sharepoint INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint (id,id_unsr,pt_path,db_path,id_settore) VALUES
+	 ('c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,NULL,'/ERASMUS/EMENDAMENTI/RICHIESTA_DI_VARIAZIONE','Path emendamenti variaz.',NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('05643f45-1503-4a4b-a7bd-8e17d851189e'::uuid, NULL, '/ERASMUS/EMENDAMENTI/PRESA_VISIONE', 'Path emendamenti lett.presa v.', NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('27fcdd0d-c901-4c95-ac70-446f81229f3f'::uuid, NULL, '/ERASMUS/EMENDAMENTI/BILATERALE', 'Path emendamenti bilaterali', NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('c236f4f8-ec4c-4fe6-a0f8-e9677ede6d4f'::uuid, NULL, '/ERASMUS/EMENDAMENTI/UNILATERALE', 'Path emendamenti unilaterale', NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('b3fbcaa1-b766-4740-a0c9-9b9d0e32870a'::uuid, NULL, '/ERASMUS/EMENDAMENTI/LETTERE_RIFIUTO', 'Path emendamenti lett.rifiuto', NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('9b88660b-9e5a-4198-9995-c791f98142b8'::uuid, NULL, '/ERASMUS/EMENDAMENTI/RICHIESTA_INTEGRAZIONE', 'VAR Richieste Integrazione', NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('1c7f506d-d98a-4792-af36-8b1c935af52a'::uuid, NULL, '/ERASMUS/ERASMUS/EMENDAMENTI/IMPORTATI', 'Path emendamenti importati', NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, NULL, '/ERASMUS/EMENDAMENTI/DECRETI', 'Path  emendamenti decteti', NULL)
+ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('9e65ab0c-7521-4c35-89a1-04686b5548c4'::uuid, NULL, '/ERASMUS/RPT_INT_PRG', 'Path report intermedi', NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('af2a7f7d-15dc-44de-870e-00adeabcf1f0'::uuid, NULL, '/ERASMUS/RPT_INT_PRG/DISTINTE', 'Path delle distinte dei report', NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('9b77a03f-7896-4544-a375-db87ba6b77df'::uuid, NULL, '/ERASMUS/RPT_INT_PRG/REPORTS', 'Path dei report e checklist.', NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, NULL, '/ERASMUS/RPT_INT_PRG/RICHIESTE_INTEGRAZIONE', 'Path allegati richieste report', NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_path_sharepoint
+(id, id_unsr, pt_path, db_path, id_settore)
+VALUES('b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, NULL, '/ERASMUS/EMENDAMENTI/DECRETI', 'Path  emendamenti decteti', NULL)
+ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.apl_mtd_doc_tipi_documento; INSERT attivi: 61
+DROP TABLE IF EXISTS pg_temp.cmp_apl_mtd_doc_tipi_documento;
+CREATE TEMP TABLE cmp_apl_mtd_doc_tipi_documento (LIKE eplusop.apl_mtd_doc_tipi_documento INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('6e527de4-f8aa-490a-a285-fdb587a933c3'::uuid, 'EME_ALTRO', 'EME - Altro', 'Altri tipi di file', 'YES', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('b719d179-61c9-4550-9dc7-0945e7c15954'::uuid, 'EME_CERT_CF_PIVA', 'EME - Certificato CF / Partita IVA', 'Certificato attribuzione codice fiscale o partita IVA', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('cc9295bb-aeac-422b-aff2-dca82089fc1d'::uuid, 'EME_DECRETO_RL', 'EME - Decreto Rappresentante Legale', 'Documento di decreto del rappresentante legale', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('792f0eb7-550a-4dc2-b76b-96c9b919aaf6'::uuid, 'EME_FORZA_MAGGIORE', 'EME - Allegati Forza Maggiore', 'Documentazione a supporto della causa di forza maggiore', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('a582a6c9-9fb6-4149-9748-a84aa18ad086'::uuid, 'EME_RICH_VAR', 'EME - Richiesta Variazione', 'Richiesta di variazione', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('80f12589-d32c-43a2-b281-3df83afa992d'::uuid, 'EME_RINUNCIA_PARTNER', 'EME - Rinuncia Partner Uscente', 'Rinuncia formale del partner uscente', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('ab02eb75-f299-4066-aa37-5d51fe75603c'::uuid, 'EME_RIPART_BUDGET', 'EME - Nuova Ripartizione Budget', 'Nuova ripartizione budget (se applicabile)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('f172191d-3bd9-4a41-915d-07665e5fafcd'::uuid, 'EME_RIPART_KA2', 'EME - Ripartizione KA2', 'Documento di ripartizione KA2', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('e4e7187f-f989-47b6-a086-156e57d3534d'::uuid, 'EME_VERB_NOMINA', 'EME - Verbale di nomina', 'Verbale di nomina', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('fb37773f-a23f-4bab-91aa-a1365e0923b8'::uuid, 'EME_VISURA_CAM', 'EME - Visura Camerale', 'Visura camerale aggiornata', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('e8a564fa-f322-44bf-a1dc-3ef03a7d738b'::uuid, 'EME_PRESA_VISIONE', 'EME - Documento di presa visione', 'Presa visione', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, 'EME_UNILATERALE', 'EME - Emendamento Unilaterale', 'Emendamento unilaterale', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('dccdba7c-1718-44cb-b81f-b9d16f90a079'::uuid, 'EME_BILATERALE', 'EME - Emendamento Bilaterale', 'Emendamento bilaterane', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning)
+VALUES('637c7abb-1373-4c41-879f-1d288e745a59'::uuid, 'EME_LETTERA_RIFIUTO', 'EME - Lettera di Rifiuto Richista di variazione', 'Lettera di Rifiuto Richista di variazione da parte di AN', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('6e527de4-f8aa-490a-a285-fdb587a933c3'::uuid, 'EME_ALTRO', 'EME - Altro', 'Altri tipi di file', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('dccdba7c-1718-44cb-b81f-b9d16f90a079'::uuid, 'EME_BILATERALE', 'EME - Emendamento Bilaterale', 'Emendamento bilaterane', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('b719d179-61c9-4550-9dc7-0945e7c15954'::uuid, 'EME_CERT_CF_PIVA', 'EME - Certificato CF / Partita IVA', 'Certificato attribuzione codice fiscale o partita IVA', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('1a382cf9-1477-44cd-9f5a-f2f320aae435'::uuid, 'EME_DECRETO', 'EME - Decreto', 'Documento di decreto', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('cc9295bb-aeac-422b-aff2-dca82089fc1d'::uuid, 'EME_DECRETO_RL', 'EME - Decreto Rappresentante Legale', 'Documento di decreto del rappresentante legale', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('f9fe7389-f712-4f54-a154-e552c0ba7ec8'::uuid, 'EME_DELEGA', 'EME - Delega', 'Delega', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('792f0eb7-550a-4dc2-b76b-96c9b919aaf6'::uuid, 'EME_FORZA_MAGGIORE', 'EME - Allegati Forza Maggiore', 'Documentazione a supporto della causa di forza maggiore', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'NO', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('1cde0f71-649f-4777-a339-6b2d0753ede0'::uuid, 'EME_IMPORTATO', 'EME - Emendamento Importato', 'Emendamento importato da URBI', 'NO', 'NO', 'YES', 'YES', 'YES', 0, 'NO', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('637c7abb-1373-4c41-879f-1d288e745a59'::uuid, 'EME_LETTERA_RIFIUTO', 'EME - Lettera di Rifiuto Richista di variazione', 'Lettera di Rifiuto Richista di variazione da parte di AN', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('0a54272f-5461-465b-82e7-a4e21de9566f'::uuid, 'EME_MANDATE', 'EME - Allegare mandate', 'Documento mandate', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('f782a9ca-19c2-4968-a515-a258eb04f109'::uuid, 'EME_PRES_NUOVO_PART', 'EME - Presentazione del nuovo partner', 'Presentazione del nuovo partner (background, competenze, esperienza)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('e8a564fa-f322-44bf-a1dc-3ef03a7d738b'::uuid, 'EME_PRESA_VISIONE', 'EME - Documento di presa visione', 'Presa visione', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('a582a6c9-9fb6-4149-9748-a84aa18ad086'::uuid, 'EME_RICH_VAR', 'EME - Richiesta Variazione', 'Richiesta di variazione', 'NO', 'YES', 'YES', 'YES', 'NO', 1, 'YES', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('eba7493c-6868-4ff6-86c0-d98d1b806b07'::uuid, 'EME_RICH_VAR_PDF', 'EME - Richiesta Variazione Non Firmata', 'Richiesta di variazione non firmata', 'NO', 'YES', 'NO', 'NO', 'NO', 0, 'NO', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('0c825716-513a-4c09-9a1f-a98437a9ad23'::uuid, 'EME_RINUN_PART_USC', 'EME - Allegare rinuncia partner uscente', 'Rinuncia formale del partner uscente ', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('80f12589-d32c-43a2-b281-3df83afa992d'::uuid, 'EME_RINUNCIA_PARTNER', 'EME - Rinuncia Partner Uscente', 'Rinuncia formale del partner uscente', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('bed596fe-2d81-4ba3-8421-a2d71dace226'::uuid, 'EME_RIPART_ATT', 'EME - Ripartizione attività (KA2)', 'Ripartizione attività (KA2)', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('ab02eb75-f299-4066-aa37-5d51fe75603c'::uuid, 'EME_RIPART_BUDGET', 'EME - Nuova Ripartizione Budget', 'Nuova ripartizione budget (se applicabile)', 'NO', 'NO', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('f172191d-3bd9-4a41-915d-07665e5fafcd'::uuid, 'EME_RIPART_KA2', 'EME - Ripartizione Attività', 'Documento di ripartizione attività', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET
+    fl_doc_definitivo = EXCLUDED.fl_doc_definitivo;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('526a27fd-e2ae-464c-bea1-670fcddc7d8d'::uuid, 'EME_SPESE_PART_USC', 'EME - Spese sostenute dal partner uscente', 'Eventuali spese già sostenute dal partner uscente', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid, 'EME_UNILATERALE', 'EME - Emendamento Unilaterale', 'Emendamento unilaterale', 'NO', 'NO', 'YES', 'YES', 'NO', 1, 'NO', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('e4e7187f-f989-47b6-a086-156e57d3534d'::uuid, 'EME_VERB_NOMINA', 'EME - Verbale di nomina', 'Verbale di nomina', 'NO', 'NO', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('fb37773f-a23f-4bab-91aa-a1365e0923b8'::uuid, 'EME_VISURA_CAM', 'EME - Visura Camerale', 'Visura camerale aggiornata', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, 'YES', NULL, NULL, NULL)
+    ON CONFLICT (id) DO UPDATE SET fl_doc_interno_an = 'NO';
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid, 'RIP_ULTIM_INV_RPT', 'Sollecito invio report con ultimatum', 'Documento sollecito invio report con ultimatum', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'RIP_CHKLIST_FILE', 'Checklist valutazione report', 'File checklist Myerasmus del report', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('b1eda115-b59f-4e3f-8e69-8eeb7400c781'::uuid, 'RIP_COM_ESITO', 'Comunicazione esito Progress Report', 'Comunicazione esito Progress Report KA220', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('d164ccc8-06e3-451c-a0b0-40001ec02010'::uuid, 'RIP_DOC_ALTRO', 'RPT - Altro', 'Altri file da allegare', 'NO', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid, 'RIP_FILE_REPORT', 'Caricamento file report intermedio', 'File PDF del report intermedio caricato manualmente o acquisito da PMM', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('0096416a-0044-45d5-8df9-61d2e25a965f'::uuid, 'RIP_RET_ACC_PROG_RPT', 'Richiesta rettifica accreditation progress report', 'Richiesta rettifica accreditation progress report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid, 'RIP_RET_PER_RPT', 'Richiesta rettifica periodic report', 'Richiesta rettifica periodic report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid, 'RIP_RET_PROG_RPT', 'Richiesta rettifica progress report', 'Richiesta rettifica progress report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid, 'RIP_SOLL_INV_RPT', 'Sollecito invio report intermedio', 'Documento sollecito invio report intermedio', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('fb1c4c83-9820-4b2e-a973-1ad6456f10e8'::uuid, 'RIP_SOLL_RPT', 'Sollecito integrazioni', 'Documento sollecito integrazioni', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, 'RIP_SOLL_ULTIM', 'Sollecito integrazioni con ultimatum', 'Documento sollecito con ultimatum', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid, 'RIP_FILE_REPORT', 'Caricamento file report intermedio', 'File PDF del report intermedio caricato manualmente o acquisito da PMM', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'RIP_CHKLIST_FILE', 'Checklist valutazione report', 'File checklist Myerasmus del report', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid, 'RIP_ULTIM_INV_RPT', 'Sollecito invio report con ultimatum', 'Documento sollecito invio report con ultimatum', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid, 'RIP_CHKLIST_FILE', 'Checklist valutazione report', 'File checklist Myerasmus del report', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('b1eda115-b59f-4e3f-8e69-8eeb7400c781'::uuid, 'RIP_COM_ESITO', 'Comunicazione esito Progress Report', 'Comunicazione esito Progress Report KA220', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('d164ccc8-06e3-451c-a0b0-40001ec02010'::uuid, 'RIP_DOC_ALTRO', 'RPT - Altro', 'Altri file da allegare', 'NO', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid, 'RIP_FILE_REPORT', 'Caricamento file report intermedio', 'File PDF del report intermedio caricato manualmente o acquisito da PMM', 'YES', 'NO', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('0096416a-0044-45d5-8df9-61d2e25a965f'::uuid, 'RIP_RET_ACC_PROG_RPT', 'Richiesta rettifica accreditation progress report', 'Richiesta rettifica accreditation progress report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid, 'RIP_RET_PER_RPT', 'Richiesta rettifica periodic report', 'Richiesta rettifica periodic report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid, 'RIP_RET_PROG_RPT', 'Richiesta rettifica progress report', 'Richiesta rettifica progress report', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid, 'RIP_SOLL_INV_RPT', 'Sollecito invio report intermedio', 'Documento sollecito invio report intermedio', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('fb1c4c83-9820-4b2e-a973-1ad6456f10e8'::uuid, 'RIP_SOLL_RPT', 'Sollecito integrazioni', 'Documento sollecito integrazioni', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipi_documento
+(id, cd_tipo_documento, db_tipo_documento, nt_notes, fl_doc_interno_an, fl_doc_definitivo, fl_richiede_firma_digitale, fl_cades, fl_pades, in_num_firme_richieste, fl_check_rapresentante_legale, in_gg_validita_firma_error, in_gg_validita_firma_warning, in_num_firme_richieste_sup)
+VALUES('21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, 'RIP_SOLL_ULTIM', 'Sollecito integrazioni con ultimatum', 'Documento sollecito con ultimatum', 'NO', 'YES', 'NO', 'NO', 'NO', NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.apl_mtd_doc_tipidoc_path; INSERT attivi: 40
+DROP TABLE IF EXISTS pg_temp.cmp_apl_mtd_doc_tipidoc_path;
+CREATE TEMP TABLE cmp_apl_mtd_doc_tipidoc_path (LIKE eplusop.apl_mtd_doc_tipidoc_path INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path (id,id_path,id_tipo_documento) VALUES
+	 ('6c26d652-4d72-49cf-8bf9-58724432f3f5'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'6e527de4-f8aa-490a-a285-fdb587a933c3'::uuid),
+	 ('715683e5-09a4-49dd-b9e7-ca323d59d581'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'cc9295bb-aeac-422b-aff2-dca82089fc1d'::uuid),
+	 ('c877ea9c-4d0f-408a-a37a-74e5752fa95a'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'a582a6c9-9fb6-4149-9748-a84aa18ad086'::uuid),
+	 ('7083bbfc-ab01-44b9-8410-6239fe212aa2'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'e4e7187f-f989-47b6-a086-156e57d3534d'::uuid),
+	 ('0124a485-8b4d-4a2b-9be9-f9597f72f0d9'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'fb37773f-a23f-4bab-91aa-a1365e0923b8'::uuid),
+	 ('c97f23f2-a1d4-4ea6-a3d2-3aa01174fa57'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'b719d179-61c9-4550-9dc7-0945e7c15954'::uuid),
+	 ('371660ab-a545-4faf-addd-c593864ff3bf'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'792f0eb7-550a-4dc2-b76b-96c9b919aaf6'::uuid),
+	 ('b43cc62f-ceaf-491b-aca9-d879f1e882b7'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'80f12589-d32c-43a2-b281-3df83afa992d'::uuid),
+	 ('4a22d0b8-8edd-4fde-80da-9ad264fcb305'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'ab02eb75-f299-4066-aa37-5d51fe75603c'::uuid),
+	 ('248e6a75-43ae-408e-8033-6b280067c5e3'::uuid,'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid,'f172191d-3bd9-4a41-915d-07665e5fafcd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('c953095d-f5e1-4ba3-b434-76c0807a30e5'::uuid, '05643f45-1503-4a4b-a7bd-8e17d851189e'::uuid, 'e8a564fa-f322-44bf-a1dc-3ef03a7d738b'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('c4337dc1-1ac5-4889-a088-dbed55a426c6'::uuid, 'c236f4f8-ec4c-4fe6-a0f8-e9677ede6d4f'::uuid, '88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('1e0d30a1-9703-453d-b8e0-ee00ff3d7b79'::uuid, '27fcdd0d-c901-4c95-ac70-446f81229f3f'::uuid, 'dccdba7c-1718-44cb-b81f-b9d16f90a079'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('b663919e-2fb6-4f5c-8ef4-bdbf5f1eae52'::uuid, 'b3fbcaa1-b766-4740-a0c9-9b9d0e32870a'::uuid, '637c7abb-1373-4c41-879f-1d288e745a59'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('e6788b17-092f-4d22-868f-ee642c248881'::uuid, 'b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, '1a382cf9-1477-44cd-9f5a-f2f320aae435'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('89193204-a5f0-4a03-82a0-9c1decdd7e00'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '0a54272f-5461-465b-82e7-a4e21de9566f'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('9c0b0fb3-2d17-4a8a-b531-9e72b00d8134'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '0c825716-513a-4c09-9a1f-a98437a9ad23'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('058b89a1-e35f-4c14-88c4-73e324ddc3e4'::uuid, 'b45717a4-ddcb-4578-9eb3-0ba072b8bf03'::uuid, '1a382cf9-1477-44cd-9f5a-f2f320aae435'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('6b9b436e-0f3d-4606-b97b-b12277194d2e'::uuid, '1c7f506d-d98a-4792-af36-8b1c935af52a'::uuid, '1cde0f71-649f-4777-a339-6b2d0753ede0'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('fba63da1-e512-463b-9718-89193d10586b'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '526a27fd-e2ae-464c-bea1-670fcddc7d8d'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('b663919e-2fb6-4f5c-8ef4-bdbf5f1eae52'::uuid, 'b3fbcaa1-b766-4740-a0c9-9b9d0e32870a'::uuid, '637c7abb-1373-4c41-879f-1d288e745a59'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('6c26d652-4d72-49cf-8bf9-58724432f3f5'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '6e527de4-f8aa-490a-a285-fdb587a933c3'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('371660ab-a545-4faf-addd-c593864ff3bf'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '792f0eb7-550a-4dc2-b76b-96c9b919aaf6'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('b43cc62f-ceaf-491b-aca9-d879f1e882b7'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, '80f12589-d32c-43a2-b281-3df83afa992d'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('fec11796-0e03-4330-8e90-c3bea9090bb8'::uuid, 'c236f4f8-ec4c-4fe6-a0f8-e9677ede6d4f'::uuid, '88fe70c6-b008-4ff7-9d63-9b31ea9a47b8'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('c877ea9c-4d0f-408a-a37a-74e5752fa95a'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'a582a6c9-9fb6-4149-9748-a84aa18ad086'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('4a22d0b8-8edd-4fde-80da-9ad264fcb305'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'ab02eb75-f299-4066-aa37-5d51fe75603c'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('c97f23f2-a1d4-4ea6-a3d2-3aa01174fa57'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'b719d179-61c9-4550-9dc7-0945e7c15954'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('ecbf669d-784c-4255-b2c6-2bda990d1cea'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'bed596fe-2d81-4ba3-8421-a2d71dace226'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('715683e5-09a4-49dd-b9e7-ca323d59d581'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'cc9295bb-aeac-422b-aff2-dca82089fc1d'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('221778e8-d7bf-4292-9fe7-404f0637383f'::uuid, '27fcdd0d-c901-4c95-ac70-446f81229f3f'::uuid, 'dccdba7c-1718-44cb-b81f-b9d16f90a079'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('7083bbfc-ab01-44b9-8410-6239fe212aa2'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'e4e7187f-f989-47b6-a086-156e57d3534d'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('00b5ffec-d129-4aa2-8ef8-c503b3ac0dc9'::uuid, '05643f45-1503-4a4b-a7bd-8e17d851189e'::uuid, 'e8a564fa-f322-44bf-a1dc-3ef03a7d738b'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('efc51626-afb6-46b3-b98b-6ac725c221ec'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'eba7493c-6868-4ff6-86c0-d98d1b806b07'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('248e6a75-43ae-408e-8033-6b280067c5e3'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'f172191d-3bd9-4a41-915d-07665e5fafcd'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('e98e7728-56c5-49ad-897d-f37617b5b813'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'f782a9ca-19c2-4968-a515-a258eb04f109'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('393bdd76-20f5-4a8a-81aa-03363607266c'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'f9fe7389-f712-4f54-a154-e552c0ba7ec8'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('0124a485-8b4d-4a2b-9be9-f9597f72f0d9'::uuid, 'c4f2674a-501e-48e1-a288-9f1e1673a7bf'::uuid, 'fb37773f-a23f-4bab-91aa-a1365e0923b8'::uuid)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('1f71fd95-f22c-4f14-bd03-b993618363a5'::uuid, '9b77a03f-7896-4544-a375-db87ba6b77df'::uuid, '1b5f6820-c288-4e7d-b370-daf7a8adeb68'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('564f7b29-dd97-44cd-8961-1a71ab275410'::uuid, '9b77a03f-7896-4544-a375-db87ba6b77df'::uuid, 'b1eda115-b59f-4e3f-8e69-8eeb7400c781'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('ccd65bb8-6564-48d0-968c-743e6500973a'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, 'd164ccc8-06e3-451c-a0b0-40001ec02010'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('a33eeb5e-c013-4648-b196-b45259d81fcf'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, 'ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('84ea3e10-a145-4071-91ff-191b0404dbf6'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, '267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('6c9d6c04-944a-459d-930d-b9b78f654aaa'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, 'e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('89ee5294-64f5-4ff9-990c-59c430ec33e6'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('f5a7eb80-bb0f-4bfc-9004-469af6f64f25'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, '0096416a-0044-45d5-8df9-61d2e25a965f'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('8ee08caf-868a-4a41-851e-c5a27d568e14'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, 'fb1c4c83-9820-4b2e-a973-1ad6456f10e8'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('8893a0df-162f-4208-944c-fc6bf975c41e'::uuid, '9b77a03f-7896-4544-a375-db87ba6b77df'::uuid, '7a896035-c2c9-4b82-8449-4d97548f9a3a'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_doc_tipidoc_path
+(id, id_path, id_tipo_documento)
+VALUES('cf9454c0-29ec-4193-b7f6-6ecfbb04e869'::uuid, '06e4de5c-2a4c-4ebb-87d0-b4ca6c73ca87'::uuid, '9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.apl_mtd_eml_template; INSERT attivi: 10
+DROP TABLE IF EXISTS pg_temp.cmp_apl_mtd_eml_template;
+CREATE TEMP TABLE cmp_apl_mtd_eml_template (LIKE eplusop.apl_mtd_eml_template INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_apl_mtd_eml_template (id,cd_codice,dl_descrizione,ht_template,fl_allegati,dt_inizio_validita,dt_fine_validita)
+VALUES ('e8682547-a71a-4509-8de4-25f600719138'::uuid,'EME_ESITO_EMENDAMENTO_POS','Email notifica creazione emendamento positivamente','L''emendamento per il progetto {{projectCode}} <br /> richiesto in data {{data_invio_richiesta}} e tipo {{tipoEmendamento}} <br /><br /> &egrave stato approvato.','NO ','2026-03-17','2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_eml_template (id,cd_codice,dl_descrizione,ht_template,fl_allegati,dt_inizio_validita,dt_fine_validita)
+VALUES ('9eb22ba2-f6c0-4b56-ba23-37c72187624a'::uuid,'EME_ESITO_EMENDAMENTO_NEG','Email notifica creazione emendamento negativamente','L''emendamento per il progetto {{projectCode}} <br /> richiesto in data {{data_invio_richiesta}} e tipo {{tipoEmendamento}} <br /><br /> &egrave stato respinto.','NO ','2026-03-17','2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('341753ba-8cca-48c0-bb4e-b92292f1eb8b'::uuid, 'RIP_COMUNICAZIONE_ESITO_PROGRESS', 'Email notifica esito Progress Report KA220', 'SELECT ''Programma ERASMUS+ - KA220 - Comunicazione esito Progress Report {{projectcode}}''', NULL, NULL, NULL, 'Gentile Beneficiario,<br /><br />
+con la presente si comunica che l&apos;Agenzia Nazionale Erasmus+ INDIRE ha concluso l&apos;analisi del Progress Report del progetto <br /><br />
+{{projectcode}}<br /><br />
+presentato entro la scadenza prevista.
+<br /><br />
+&Egrave; necessario accedere alla piattaforma MyErasmus tramite il link <a href="https://myerasmus.indire.it/eplusop">https://myerasmus.indire.it/eplusop</a> nella sezione Dossier Progetti per visualizzare e scaricare la documentazione relativa alla valutazione del Progress Report; si prega di seguire i passaggi indicati di seguito:<br /><br />
+<ol>
+	<li>Tramite il link riportato in questa email &egrave; possibile accedere alla piattaforma MyErasmus</li>
+	<li>Dal menù a sinistra seguire il percorso "Fasi processo amministrativo" -> "Dossier progetti"</li>
+	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice: {{projectcode}} .</li>
+	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
+	<li>All''interno del dossier, accedere alla sezione "Documenti".</li>
+	<li>Nei filtri di ricerca disponibili posizionarsi sul campoo Tipologia e selezionare dall''elenco la voce "Comunicazione esito Progress Report".</li>
+	<li>Attivare la ricerca facendo click sul pulsante "Cerca".</li>
+	<li>Dall''elenco dei risultati di ricerca sarà possibile visualizzare un''anteprima o effettuare il download del docuemnto.</li>
+	<ol type="a">
+			<li>Per visualizzare l''anteprima del documento cliccare sull''icona <span style="background-color:#3f51b5;color:#ffffff;font-size:10px;font-weight:bold;padding:1px 3px;border-radius:2px;">PDF</span> (simbolo del pdf) in corrispondenza della riga del risultato di ricerca di interesse.</li>
+			<li>Per attivare il download cliccare sull''icona <span style="color:#3f51b5;font-weight:bold;border-bottom:2px solid #3f51b5;">&#8595;</span> (freccia rivolta verso il basso con una linea sottostante) in corrispondenza della riga del risultato di ricerca di interesse.</li>	
+	</ol>
+</ol>
+<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
+	', 'NO ', '2026-05-21', '2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('d0d5698f-1306-445b-8314-14ee3ac67748'::uuid, 'RIP_ULT_INV_RPT', 'Report Intermedi - Email notifica ultimatum sollecito richiesta invio report', 'SELECT ''Programma ERASMUS+ Secondo sollecito invio {{tipo_report}} - {{projectcode}}''', NULL, NULL, NULL, '
+Gentile Beneficiario,<br/>
+<br/>con la presente si invita a provvedere alla richiesta di {{tipo_richiesta}} relativa al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
+<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
+<br/>
+<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
+<ol>
+	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
+	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
+	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
+	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
+	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
+	<li>Selezionare la scheda "In carico".</li>
+	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
+	<li>Per evadere la richiesta fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
+</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
+
+<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
+', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('18bb0713-ca2c-42d6-bacd-0841b513779e'::uuid, 'RIP_RICH_INT_ACC_PROG', 'Report Intermedi - Email notifica richiesta integrazione Accreditation Progress Report', 'SELECT ''Programma ERASMUS+ {{tipo_richiesta}} - {{projectcode}}''', NULL, NULL, NULL, '
+Gentile Beneficiario,<br/>
+<br/>con la presente si invita a provvedere alla {{tipo_richiesta}} relativa al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
+<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
+<br/>
+<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
+<ol>
+	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
+	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
+	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
+	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
+	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
+	<li>Selezionare la scheda "In carico".</li>
+	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
+	<li>Per evadere la richiesta <!--NO_KA220-->senza caricare allegati <!--/NO_KA220-->fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
+	<!--NO_KA220--><li>Qualora fosse necessario inserire degli allegati seguire le seguenti istruzioni:
+		<ol type="a">
+			<li>Cliccare su "Aggiungi allegati".</li>
+			<li>Per ciascun documento da caricare, cliccare sul pulsante "Scegli il file" nella riga corrispondente e selezionare il file dal proprio dispositivo. I documenti obbligatori sono contrassegnati da un asterisco rosso (*). &Egrave; possibile caricare documentazione ulteriore tramite la riga "Altro".</li>
+			<li>Dopo aver selezionato il file, cliccare sull''icona a forma di freccia blu rivolta verso l''alto nella stessa riga per completare il caricamento.</li>
+			<li>Ripetere i passaggi b e c per ciascun documento obbligatorio. Una volta caricato, ciascun file pu&ograve; essere scaricato, visualizzato in anteprima o eliminato; per aggiungere ulteriori file relativi alla stessa tipologia di documento, cliccare sul pulsante verde con il simbolo "+".</li>
+			<li>Dopo aver caricato tutti gli eventuali allegati, cliccare sul pulsante "Invia".</li>
+			<li>Confermare l''invio cliccando su "S&igrave;".</li>
+		</ol>
+	</li><!--/NO_KA220-->
+</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
+<br/>La documentazione trasmessa sar&agrave; valutata dall’Agenzia Nazionale. Al termine della verifica, con la chiusura della richiesta di integrazione, verr&agrave; inviata una comunicazione via mail contenente l''esito.
+
+<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
+', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('d9d364c2-23c2-4a08-bab8-6ace2748b445'::uuid, 'RIP_SOLL_RICH_INT', 'Report Intermedi - Email notifica sollecito richiesta integrazione report', 'SELECT ''Programma ERASMUS+ {{tipo_richiesta}} - {{projectcode}}''', NULL, NULL, NULL, '
+Gentile Beneficiario,<br/>
+<br/>con la presente si sollecita l’invio dell’integrazione del {{tipo_report}} relativo al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
+
+<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
+<br/>
+<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
+<ol>
+	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
+	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
+	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
+	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
+	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
+	<li>Selezionare la scheda "In carico".</li>
+	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
+	<li>Per evadere la richiesta fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
+</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
+
+<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
+', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('4e437351-7291-41cb-a881-0e10a009d81e'::uuid, 'RIP_SOLL_INV_RPT', 'Report Intermedi - Email notifica sollecito richiesta invio report', 'SELECT ''Programma ERASMUS+ Sollecito invio {{tipo_report}} - {{projectcode}}''', NULL, NULL, NULL, '
+Gentile Beneficiario,<br/>
+<br/>con la presente si sollecita con urgenza l’invio del {{tipo_report}} relativo al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
+<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
+<br/>
+<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
+<ol>
+	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
+	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
+	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
+	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
+	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
+	<li>Selezionare la scheda "In carico".</li>
+	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
+	<li>Per evadere la richiesta fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
+</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
+
+<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('f909c838-9cee-46b5-aa23-10c2e95d58e1'::uuid, 'RIP_ULT_SOLL_RICH_INT', 'MAIL DI TU - Report Intermedi - Email notifica ultimatum sollecito richiesta integrazione report', 'SELECT ''Programma ERASMUS+ {{tipo_richiesta}} - {{projectcode}}''', NULL, NULL, NULL, '
+Gentile Beneficiario,<br/>
+<br/>con la presente si invita a provvedere alla richiesta di {{tipo_richiesta}} relativa al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
+<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
+<br/>
+<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
+<ol>
+	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
+	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
+	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
+	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
+	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
+	<li>Selezionare la scheda "In carico".</li>
+	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
+	<li>Per evadere la richiesta fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
+</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
+
+<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('0274600c-6c88-4966-b762-f14067448376'::uuid, 'RIP_RICH_INT_PER', 'Email notifica  richiesta integrazione Periodic Report', 'SELECT ''Programma ERASMUS+ {{tipo_richiesta}} - {{projectcode}}''', NULL, NULL, NULL, '
+Gentile Beneficiario,<br/>
+<br/>con la presente si invita a provvedere alla {{tipo_richiesta}} relativa al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
+<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
+<br/>
+<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
+<ol>
+	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
+	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
+	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
+	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
+	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
+	<li>Selezionare la scheda "In carico".</li>
+	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
+	<li>Per evadere la richiesta <!--NO_KA220-->senza caricare allegati <!--/NO_KA220-->fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
+	<!--NO_KA220--><li>Qualora fosse necessario inserire degli allegati seguire le seguenti istruzioni:
+		<ol type="a">
+			<li>Cliccare su "Aggiungi allegati".</li>
+			<li>Per ciascun documento da caricare, cliccare sul pulsante "Scegli il file" nella riga corrispondente e selezionare il file dal proprio dispositivo. I documenti obbligatori sono contrassegnati da un asterisco rosso (*). &Egrave; possibile caricare documentazione ulteriore tramite la riga "Altro".</li>
+			<li>Dopo aver selezionato il file, cliccare sull''icona a forma di freccia blu rivolta verso l''alto nella stessa riga per completare il caricamento.</li>
+			<li>Ripetere i passaggi b e c per ciascun documento obbligatorio. Una volta caricato, ciascun file pu&ograve; essere scaricato, visualizzato in anteprima o eliminato; per aggiungere ulteriori file relativi alla stessa tipologia di documento, cliccare sul pulsante verde con il simbolo "+".</li>
+			<li>Dopo aver caricato tutti gli eventuali allegati, cliccare sul pulsante "Invia".</li>
+			<li>Confermare l''invio cliccando su "S&igrave;".</li>
+		</ol>
+	</li><!--/NO_KA220-->
+</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
+<br/>La documentazione trasmessa sar&agrave; valutata dall’Agenzia Nazionale. Al termine della verifica, con la chiusura della richiesta di integrazione, verr&agrave; inviata una comunicazione via mail contenente l''esito.
+
+<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
+', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_apl_mtd_eml_template
+(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
+VALUES('f4360f15-ed2e-4fc6-bebc-86505f894566'::uuid, 'RIP_RICH_INT_PROG', 'Email notifica richiesta integrazione Progress Report', 'SELECT '' Programma ERASMUS+ {{tipo_richiesta}} - {{projectcode}}''', NULL, NULL, NULL, '
+Gentile Beneficiario,<br/>
+<br/>con la presente si invita a provvedere alla {{tipo_richiesta}} relativa al progetto {{projectcode}} entro la data di scadenza indicata nel documento disponibile in Myerasmus.<br/>
+<br/>Link di accesso al sistema myErasmus: <a href="https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti">https://myerasmus.indire.it/eplusop/fpa/dossier-progetti/elenco-progetti</a>
+<br/>
+<br/>Tramite il link riportato in questa email &egrave; possibile accedere alla pagina Dossier Progetti. Per completare la richiesta di integrazione, si prega di seguire i passaggi indicati di seguito.
+<ol>
+	<li>Nella sezione "Filtri", inserire nel campo "Codice progetto" il codice del progetto oggetto della richiesta di integrazione.</li>
+	<li>Cliccare sull''icona a forma di matita in corrispondenza del progetto per aprirne il dossier.</li>
+	<li>All''interno del dossier, accedere alla sezione "Richieste".</li>
+	<li>Cliccare sull''icona circolare di colore rosa nella colonna "Presa in carico", in corrispondenza della richiesta ricevuta.</li>
+	<li>Inserire eventuali note (campo facoltativo) e confermare l''operazione.</li>
+	<li>Selezionare la scheda "In carico".</li>
+	<li>Cliccare sull''icona "&gt;" (freccia rivolta verso destra con una linea sottostante) in corrispondenza della richiesta.</li>
+	<li>Per evadere la richiesta <!--NO_KA220-->senza caricare allegati <!--/NO_KA220-->fare click sul segno di spunta rosso nella colonna "Evadi", inserire una nota facoltativa e confermare l''operazione attivando il pulsante "Conferma".</li>
+	<!--NO_KA220--><li>Qualora fosse necessario inserire degli allegati seguire le seguenti istruzioni:
+		<ol type="a">
+			<li>Cliccare su "Aggiungi allegati".</li>
+			<li>Per ciascun documento da caricare, cliccare sul pulsante "Scegli il file" nella riga corrispondente e selezionare il file dal proprio dispositivo. I documenti obbligatori sono contrassegnati da un asterisco rosso (*). &Egrave; possibile caricare documentazione ulteriore tramite la riga "Altro".</li>
+			<li>Dopo aver selezionato il file, cliccare sull''icona a forma di freccia blu rivolta verso l''alto nella stessa riga per completare il caricamento.</li>
+			<li>Ripetere i passaggi b e c per ciascun documento obbligatorio. Una volta caricato, ciascun file pu&ograve; essere scaricato, visualizzato in anteprima o eliminato; per aggiungere ulteriori file relativi alla stessa tipologia di documento, cliccare sul pulsante verde con il simbolo "+".</li>
+			<li>Dopo aver caricato tutti gli eventuali allegati, cliccare sul pulsante "Invia".</li>
+			<li>Confermare l''invio cliccando su "S&igrave;".</li>
+		</ol>
+	</li><!--/NO_KA220-->
+</ol>A questo punto la richiesta di integrazione risulta evasa ed &egrave; consultabile nella scheda "Evase".<br/>
+<br/>La documentazione trasmessa sar&agrave; valutata dall’Agenzia Nazionale. Al termine della verifica, con la chiusura della richiesta di integrazione, verr&agrave; inviata una comunicazione via mail contenente l''esito.
+
+<br/><br/>Per eventuali problemi tecnici rivolgersi a <a href="mailto:servizio.indire@csi.it">servizio.indire@csi.it</a>.
+', 'NO ', '2026-05-22', '2444-12-31') ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.com_mtd_cfg_ambiti; INSERT attivi: 2
+DROP TABLE IF EXISTS pg_temp.cmp_com_mtd_cfg_ambiti;
+CREATE TEMP TABLE cmp_com_mtd_cfg_ambiti (LIKE eplusop.com_mtd_cfg_ambiti INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_com_mtd_cfg_ambiti (id,db_descrizione,id_macroambito,id_function)
+                VALUES ('31a5a9f4-6446-4c54-92b6-ff0bdd84333b'::uuid,'Emendamenti e Variazioni','15c93776-b76a-4f89-b3ac-31125510b02e'::uuid,'2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_ambiti
+(id, db_descrizione, id_macroambito, id_function)
+VALUES('00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Report intermedi', '9b01b6cd-287b-4d98-ab06-1ae31a7cec61'::uuid, 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.com_mtd_cfg_macroambiti; INSERT attivi: 2
+DROP TABLE IF EXISTS pg_temp.cmp_com_mtd_cfg_macroambiti;
+CREATE TEMP TABLE cmp_com_mtd_cfg_macroambiti (LIKE eplusop.com_mtd_cfg_macroambiti INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_com_mtd_cfg_macroambiti (id,id_macroarea,db_descrizione)
+                VALUES ('15c93776-b76a-4f89-b3ac-31125510b02e'::uuid,'729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid,'Emendamenti e Variazioni') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_macroambiti
+(id, id_macroarea, db_descrizione)
+VALUES('9b01b6cd-287b-4d98-ab06-1ae31a7cec61'::uuid, '92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid, 'Report intermedi') ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.com_mtd_cfg_oggetti_testi; INSERT attivi: 17
+DROP TABLE IF EXISTS pg_temp.cmp_com_mtd_cfg_oggetti_testi;
+CREATE TEMP TABLE cmp_com_mtd_cfg_oggetti_testi (LIKE eplusop.com_mtd_cfg_oggetti_testi INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi (id,dl_oggetto,de_messaggio,id_ambito,tp_comunicazione,fl_email_cortesia,fl_attiva,cd_oggetto,qr_destinatari,tp_destinatario,de_sintesi,fl_richiesta,tp_visibilita)
+                VALUES ('36bb4d9e-82ae-423e-927a-8de5c59be212'::uuid,'Richiesta Variazione Sottomessa','La richiesta di variazione del <br /><br />{{data_invio_richiesta}} relativa al progetto <br /><br />{{projectcode}}  è stata sottomessa. Gli allegati richiesti sono stati inviati.','31a5a9f4-6446-4c54-92b6-ff0bdd84333b'::uuid,'Automatica','NO','YES','EMERICHVARIAZIONE','','AN Erasmus+','richiesta variazione sottomessa allegati {{projectcode}}','YES','FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi (id,dl_oggetto,de_messaggio,id_ambito,tp_comunicazione,fl_email_cortesia,fl_attiva,cd_oggetto,qr_destinatari,tp_destinatario,de_sintesi,fl_richiesta,tp_visibilita)
+VALUES ('a4735345-7e7c-4fb0-8111-8653601c057f'::uuid,'Esito Emendamento positivo','L''emendamento per il progetto {{projectCode}} <br /> richiesto in data {{data_invio_richiesta}} e tipo {{tipoEmendamento}} <br /><br /> è stato approvato.','31a5a9f4-6446-4c54-92b6-ff0bdd84333b'::uuid,'Automatica','NO','YES','EMEESITOPOS','','Organizzazione','L''emendamento per il progetto {{projectcode}} è stato approvato','NO','FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi (id,dl_oggetto,de_messaggio,id_ambito,tp_comunicazione,fl_email_cortesia,fl_attiva,cd_oggetto,qr_destinatari,tp_destinatario,de_sintesi,fl_richiesta,tp_visibilita)
+VALUES ('b7072cf5-108b-4fe2-995f-b1677b42109f'::uuid,'Esito Emendamento negativo','L''emendamento per il progetto {{projectCode}} <br /> richiesto in data {{data_invio_richiesta}} e tipo {{tipoEmendamento}} <br /><br /> è stato respinto.','31a5a9f4-6446-4c54-92b6-ff0bdd84333b'::uuid,'Automatica','NO','YES','EMEESITONEG','','Organizzazione','L''emendamento per il progetto {{projectcode}} non è stato approvato','NO','FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('d78e2ce6-4f9c-4339-912b-3eae36a7549d'::uuid, 'Richiesta rettifica Accreditation Progress Report', 'L''Agenzia Nazionale INDIRE ha inviato una richiesta di integrazione documentale nell''ambito della valutazione del Accretitation Progress Report relativo al progetto {{projectcode}}. La richiesta richiede riscontro entro la data di scadenza indicata nella lettera allegata.', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRICHINTACCPROG', NULL, 'Organizzazione', 'Richiesta di rettifica accreditation progress report per il progetto {{projectcode}}', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('629b0b42-ccfa-4b57-9075-45346cec3ad9'::uuid, 'Richiesta rettifica Periodic Report', 'L''Agenzia Nazionale INDIRE ha inviato una richiesta di integrazione documentale nell''ambito della valutazione del Periodic Report relativo al progetto {{projectcode}}. La richiesta richiede riscontro entro la data di scadenza indicata nella lettera allegata.', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRICHINTPERIOD', NULL, 'Organizzazione', 'Richiesta di rettifica periodic report per il progetto {{projectcode}}', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('49eadc0e-02cb-4b3f-93d3-0908f9e86fe3'::uuid, 'Richiesta rettifica Progress Report', 'L''Agenzia Nazionale INDIRE ha inviato una richiesta di integrazione documentale nell''ambito della valutazione del Progress Report relativo al progetto {{projectcode}}. La richiesta richiede riscontro entro la data di scadenza indicata nella lettera allegata.', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRICHINTPROG', NULL, 'Organizzazione', 'Richiesta di rettifica progress report per il progetto {{projectcode}}', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('6f1a454c-0c8c-42cf-8d32-03a3ffff3ab8'::uuid, 'Sollecito invio report intermedio', 'Si sollecita a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTSOLLECITO', NULL, 'Organizzazione', 'Sollecito invio report intermedio per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('c731da1b-a17e-4dc5-b6bc-4e2aaa7ec52c'::uuid, 'Sollecito integrazione report intermedio', 'Si sollecita a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRICHINTSOLLEC', NULL, 'Organizzazione', 'Sollecito integrazione report intermedio per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('553d237b-5a33-442d-ab9c-b675b6404143'::uuid, 'Sollecito (ultimatum) integrazione report intermedio', 'Ultimatum a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRICHINTULTSOLL', NULL, 'Organizzazione', 'Sollecito integrazione report intermedio per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('4983070e-a28d-45fc-8664-97265970576f'::uuid, 'Sollecito (ultimatum) invio report intermedio', 'Ultimatum  a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}} ', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTULTIMINTSOLLECITO', NULL, 'Organizzazione', 'Ultimatum invio report intermedio per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('b46d540c-096b-4c7e-9218-125cc22e67c8'::uuid, 'Sollecito integrazione Periodic Report', 'Si sollecita a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRSOLLECPERIOD', NULL, 'Organizzazione', 'Sollecito integrazione periodic report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('d76c3c0d-eb8e-4397-9567-4206d248ec57'::uuid, 'Sollecito integrazione Progress Report', 'Si sollecita a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRSOLLECPROG', NULL, 'Organizzazione', 'Sollecito integrazione progress report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('40ed824d-f614-43b7-aefa-fc72d6cfd27b'::uuid, 'Sollecito integrazione Accreditation Progress Report', 'Si sollecita a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRSOLLECACCPROG', NULL, 'Organizzazione', 'Sollecito integrazione accreditation progress report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('02414983-0ea9-4ddc-8242-45da2f212afe'::uuid, 'Sollecito (ultimatum) integrazione Periodic Report', 'Ultimatum a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRULTSOLLPERIOD', NULL, 'Organizzazione', 'Ultimatum integrazione periodic report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('4d38946a-dc27-4996-bb40-1089e18f60c7'::uuid, 'Sollecito (ultimatum) integrazione Progress Report', 'Ultimatum a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRULTSOLLPROG', NULL, 'Organizzazione', 'Ultimatum integrazione progress report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('987c4b9e-dd11-463f-b2e5-7c3f72fb59df'::uuid, 'Sollecito (ultimatum) integrazione Accreditation Progress Report', 'Ultimatum a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTRULTSOLLACCPRO', NULL, 'Organizzazione', 'Ultimatum integrazione accreditation progress report per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_com_mtd_cfg_oggetti_testi
+(id, dl_oggetto, de_messaggio, id_ambito, tp_comunicazione, fl_email_cortesia, fl_attiva, cd_oggetto, qr_destinatari, tp_destinatario, de_sintesi, fl_richiesta, tp_visibilita)
+VALUES('63a6787b-bf0b-4d7c-b86e-dd8aac5e0d22'::uuid, 'Sollecito (ultimatum) invio report intermedio', 'Ultimatum a provvedere alla richiesta di integrazione documentale allegata alla presente comunicazione relativa al progetto .<br /><br />{{projectcode}}', '00e667a8-aa0d-4e54-a18d-136a649636de'::uuid, 'Manuale', 'NO', 'YES', 'RPTINTULTSOLLINVIO', NULL, 'Organizzazione', 'Sollecito (con ultimatum) invio report intermedio per il progetto {{projectcode}}.', 'YES', 'FULL') ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.ops_cfg_mailinglist_doc; INSERT attivi: 1
+DROP TABLE IF EXISTS pg_temp.cmp_ops_cfg_mailinglist_doc;
+CREATE TEMP TABLE cmp_ops_cfg_mailinglist_doc (LIKE eplusop.ops_cfg_mailinglist_doc INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_ops_cfg_mailinglist_doc(id, cd_tipo_documento, ml_mailinglist, fl_settore_sch, fl_settore_adu, fl_settore_hed)
+VALUES('929a14e8-f04e-4af8-aa8a-e2b64a36f0db'::uuid, 'EME_RICH_VAR', 'xxx@indire.it', 'YES', 'YES', 'YES') ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.ops_ist_cfg_ins_protocolli; INSERT attivi: 18
+DROP TABLE IF EXISTS pg_temp.cmp_ops_ist_cfg_ins_protocolli;
+CREATE TEMP TABLE cmp_ops_ist_cfg_ins_protocolli (LIKE eplusop.ops_ist_cfg_ins_protocolli INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('ec87b1ba-30ea-47c3-86d8-04a4a49ee4a3'::uuid, 1, 'A', '{projectCode} RICHIESTA EMENDAMENTO', 'Piattaforma MyErasmus', 'Richiesta', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UNITA'' ADULTI UFF KA1', 'S1', 1, '41808', -1, 'N', '326', 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, NULL, 'KA1') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('f7252fee-a693-4b5b-919b-e266a924a502'::uuid, 1, 'A', '{projectCode} RICHIESTA EMENDAMENTO', 'Piattaforma MyErasmus', 'Richiesta', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UNITA'' I. S. UFFICIO KA1', 'S1', 1, '41808', -1, 'N', '326', 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, NULL, 'KA1') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('84423a8b-2a16-4944-8053-fbf16e291c64'::uuid, 1, 'A', '{projectCode} RICHIESTA EMENDAMENTO', 'Piattaforma MyErasmus', 'Richiesta', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UNITA'' SCUOLA UFF KA1', 'S1', 1, '41808', -1, 'N', '326', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, NULL, 'KA1') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('62027f9e-67eb-4bc3-b48a-325c8380ae5f'::uuid, 1, 'P', '{projectCode} EMENDAMENTO', 'Piattaforma MyErasmus', 'Emendamento', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UNITA'' ADULTI UFF KA1', 'S1', 1, '41808', -1, 'N', '326', 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, NULL, 'KA1') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('94d21818-cd9b-4d2b-a16b-1aa834e4c933'::uuid, 1, 'P', '{projectCode} EMENDAMENTO', 'Piattaforma MyErasmus', 'Emendamento', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UNITA'' I. S. UFFICIO KA1', 'S1', 1, '41808', -1, 'N', '326', 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, NULL, 'KA1') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('fadefcbb-1d41-463d-b275-af94a60a9a92'::uuid, 1, 'P', '{projectCode} EMENDAMENTO', 'Piattaforma MyErasmus', 'Emendamento', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UNITA'' SCUOLA UFF KA1', 'S1', 1, '41808', -1, 'N', '326', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, NULL, 'KA1') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('6750ba31-bca5-4ad6-920c-0caaa1e71f03'::uuid, 1, 'P', '{projectCode} EMENDAMENTO', 'Piattaforma MyErasmus', 'Emendamento', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UNITA'' I. S. UFFICIO KA2', 'S1', 1, '41808', -1, 'N', '325', 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, NULL, 'KA2') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('919d516e-59ea-4b11-bec4-4367ba936f42'::uuid, 1, 'A', '{projectCode} RICHIESTA EMENDAMENTO', 'Piattaforma MyErasmus', 'Richiesta', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UNITA'' I. S. UFFICIO KA2', 'S1', 1, '41808', -1, 'N', '325', 'cf76557f-3ba1-20b1-10ca-6e7665a2545c'::uuid, NULL, 'KA2') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('d2c56a0b-91bc-409c-821b-46b75cde2c45'::uuid, 1, 'A', '{projectCode} RICHIESTA EMENDAMENTO', 'Piattaforma MyErasmus', 'Richiesta', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UNITA'' ADULTI UFF KA2', 'S1', 1, '41808', -1, 'N', '325', 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, NULL, 'KA2') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('404f81b3-d2af-4225-ad0e-d77417a2d396'::uuid, 1, 'P', '{projectCode} EMENDAMENTO', 'Piattaforma MyErasmus', 'Emendamento', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UNITA'' ADULTI UFF KA2', 'S1', 1, '41808', -1, 'N', '325', 'e12e9c57-7a2f-9b2a-5d65-c4599de6017c'::uuid, NULL, 'KA2') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('69a0cf9b-a08a-4481-9566-aeab20966ec2'::uuid, 1, 'P', '{projectCode} EMENDAMENTO', 'Piattaforma MyErasmus', 'Emendamento', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UFFICIO KA2 – KA201', 'S1', 1, '41808', -1, 'N', '325', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '36d01917-25b9-4098-95ce-77200cf73061'::uuid, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('31b320b7-88cb-4dc0-bd62-0627157124fa'::uuid, 1, 'P', '{projectCode} EMENDAMENTO', 'Piattaforma MyErasmus', 'Emendamento', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UFFICIO KA2 – KA210', 'S1', 1, '41808', -1, 'N', '325', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '6e10e5d5-5e34-4585-9f47-7b36c01187c4'::uuid, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('00cacb18-8896-454f-892e-82ac4271ec39'::uuid, 1, 'P', '{projectCode} EMENDAMENTO', 'Piattaforma MyErasmus', 'Emendamento', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UFFICIO KA2 – KA220', 'S1', 1, '41808', -1, 'N', '325', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('b904cbd5-2601-4f1c-a3fe-474f00d01cd4'::uuid, 1, 'A', '{projectCode} RICHIESTA EMENDAMENTO', 'Piattaforma MyErasmus', 'Richiesta', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UFFICIO KA2 – KA229', 'S1', 1, '41808', -1, 'N', '325', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '07fa290f-394c-49a8-a58b-3b4c8cbf98f9'::uuid, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('c06d9ff8-d615-49af-9919-cef95b389504'::uuid, 1, 'A', '{projectCode} RICHIESTA EMENDAMENTO', 'Piattaforma MyErasmus', 'Richiesta', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UFFICIO KA2 – KA220', 'S1', 1, '41808', -1, 'N', '325', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '15774208-70b2-4fff-b732-6a351f7d74a7'::uuid, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('54a3b095-2137-4e7e-8600-716793762dfe'::uuid, 1, 'A', '{projectCode} RICHIESTA EMENDAMENTO', 'Piattaforma MyErasmus', 'Richiesta', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UFFICIO KA2 – KA201', 'S1', 1, '41808', -1, 'N', '325', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '36d01917-25b9-4098-95ce-77200cf73061'::uuid, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('bf152f91-5686-4313-be0d-258aefe57d4f'::uuid, 1, 'A', '{projectCode} RICHIESTA EMENDAMENTO', 'Piattaforma MyErasmus', 'Richiesta', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UFFICIO KA2 – KA210', 'S1', 1, '41808', -1, 'N', '325', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '6e10e5d5-5e34-4585-9f47-7b36c01187c4'::uuid, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_ist_cfg_ins_protocolli
+(id, nu_idaoo, al_sezione, db_oggetto, db_tipo_mezzo, db_tipo_documento, id_macroarea, nu_num_uffici_destinatari, db_1_ufficio_destinatario, fl_1_uff_dest_utenti_co_auto, nu_num_corrispondenti, db_1_corrispondente_cod_sogg, nu_num_allegati, al_genera_timbro_digitale, db_0_allegato_classif_1, id_settore, id_ka, cd_raggruppamento)
+VALUES('3c7508ba-7995-46f7-b091-2ed924bec998'::uuid, 1, 'P', '{projectCode} EMENDAMENTO', 'Piattaforma MyErasmus', 'Emendamento', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 1, 'UFFICIO KA2 – KA229', 'S1', 1, '41808', -1, 'N', '325', '2b68daa8-f030-f57f-1686-a3a77c93b17b'::uuid, '07fa290f-394c-49a8-a58b-3b4c8cbf98f9'::uuid, NULL) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.ops_pic_cfg_registro_richieste_ruoli; INSERT attivi: 33
+DROP TABLE IF EXISTS pg_temp.cmp_ops_pic_cfg_registro_richieste_ruoli;
+CREATE TEMP TABLE cmp_ops_pic_cfg_registro_richieste_ruoli (LIKE eplusop.ops_pic_cfg_registro_richieste_ruoli INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('a7fa9556-4e8a-4f10-81d1-e27dbafea3f4'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('5509a121-3031-4938-ae1e-244e9c6de5ca'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('543afac7-8102-4c3f-b442-e28be6fef6b2'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('e96fcb84-b14f-445d-be57-191c3bb60979'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('10d0a1ee-c636-4474-a5fd-ba7f204271c9'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('4a333a25-530d-4bc0-8e7b-368f3476c911'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('fb2ae13e-f4a9-4f08-a084-a919108db6f1'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('7713bffc-9f8d-4733-bf08-c0d8d2fe7805'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('d429e828-1e1c-4fb3-a54f-847d24c957ab'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('7f98df57-dc44-4d5e-b032-2cef7199d707'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('086c16f0-ff1e-4e5e-ab77-82df44d8a425'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('4555beb6-d3db-4961-ae58-5606a217ad9a'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('62d834c7-e3e1-443b-8d59-7db18d85be2e'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('804a5ef6-7c3f-416a-9556-af076b2f78bd'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('b2ac0e3b-96c3-4c8e-9ccb-7a124204f839'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('16c77c69-b6da-481c-b236-6bd53b25ac9a'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('69e90f02-c634-4c47-9c2f-15d2bdd915ad'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('766e60c3-6406-43d2-bbac-ebbf41c75400'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('b0d1e2a9-80c5-42fc-b850-f0d9ec6e6010'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('1d19a61a-8211-4a97-b431-f964ebc9f7ef'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('ce49ddf4-4694-426b-a587-61c28ad953d6'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('27ebf59c-8510-4677-9e7c-785c44483e94'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('6eaae6ca-4bc2-4213-bd4a-cabf978a797b'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('aac989a7-1301-45e1-930c-819af04a506b'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('aeac1c9b-b40e-4315-84f1-2f3f8581aa92'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('c103b995-9836-489b-8901-49cde14c3b9d'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('c8ab534b-7de8-4406-bc3a-98ea129f67ce'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('cbc115f8-4509-43fd-90ab-7331c0a90ce4'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('101e439a-ad79-45ae-954c-3d5a766cccc4'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('4d459a5a-b6f3-4371-8504-bb05b2e16df1'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('316fc829-4fb0-4baf-90ae-0c2683bf0a3e'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('361019f9-897d-4291-92d3-aab70e1c9843'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'MITTENTE') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_registro_richieste_ruoli
+(id, id_ruolo, id_tipo_richiesta, tp_direzione_richiesta)
+VALUES('6ee35bac-ff1b-48d3-9044-6883ed0516f7'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'DESTINATARIO') ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.ops_pic_cfg_tipo_richieste; INSERT attivi: 13
+DROP TABLE IF EXISTS pg_temp.cmp_ops_pic_cfg_tipo_richieste;
+CREATE TEMP TABLE cmp_ops_pic_cfg_tipo_richieste (LIKE eplusop.ops_pic_cfg_tipo_richieste INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('29874ad3-d2bd-46af-91aa-752264194c45'::uuid, 'RIP_RET_ACC_PROG_RPT', 'Richiesta integrazione Accreditation Progress Report', 'YES', '0096416a-0044-45d5-8df9-61d2e25a965f'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'd78e2ce6-4f9c-4339-912b-3eae36a7549d'::uuid, NULL, 'NO', 2) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('a457b687-734a-4df4-80af-12248998b288'::uuid, 'RIP_RET_PER_RPT', 'Richiesta integrazione Periodic Report', 'YES', 'e2b9d6b2-9bb8-4087-8254-8c85bd2af1a1'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '629b0b42-ccfa-4b57-9075-45346cec3ad9'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, 'RIP_RET_PROG_RPT', 'Richiesta integrazione Progress Report', 'YES', 'ef8af90d-d217-4d8d-81ca-ca0c748e4840'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '49eadc0e-02cb-4b3f-93d3-0908f9e86fe3'::uuid, NULL, 'NO', 1) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, 'RIP_SOLL_AC_PROG_RPT', 'Sollecito integrazione Accreditation Progress Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '40ed824d-f614-43b7-aefa-fc72d6cfd27b'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, 'RIP_SOLL_INV_RPT', 'Sollecito invio report', 'NO', '267674f8-66cd-429f-a2e1-df7cc2ffb1fa'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '6f1a454c-0c8c-42cf-8d32-03a3ffff3ab8'::uuid, NULL, 'NO', 4) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, 'RIP_SOLL_PER_RPT', 'Sollecito integrazione Periodic Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'b46d540c-096b-4c7e-9218-125cc22e67c8'::uuid, NULL, 'NO', 4) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('15093945-884b-4e0e-afac-045af8ded29e'::uuid, 'RIP_SOLL_PROG_RPT', 'Sollecito integrazione Progress Report', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'd76c3c0d-eb8e-4397-9567-4206d248ec57'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('39813cd4-2ac4-4777-929a-efcf3a7813c9'::uuid, 'RIP_SOLL_RETT_RPT', 'Sollecito integrazione report Intermedio', 'NO', '7397f353-b1b4-40e1-b475-f8188f3ccace'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', 'c731da1b-a17e-4dc5-b6bc-4e2aaa7ec52c'::uuid, NULL, 'NO', 3) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('07bad7a3-da5f-42cd-aaf2-3e49de1f7250'::uuid, 'RIP_SOLL_ULTIM_RPT', 'Ultimatum integrazione report intermedio', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '553d237b-5a33-442d-ab9c-b675b6404143'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, 'RIP_ULTIM_AC_PRO_RPT', 'Ultimatum integrazione Accreditation Progress Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '987c4b9e-dd11-463f-b2e5-7c3f72fb59df'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, 'RIP_ULTIM_INV_RPT', 'Sollecito invio report con ultimatum', 'NO', '9c3eeb80-6f47-4a10-9f57-747f2bb1c1a7'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '63a6787b-bf0b-4d7c-b86e-dd8aac5e0d22'::uuid, NULL, 'NO', 4) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, 'RIP_ULTIM_PER_RPT', 'Ultimatum integrazione Periodic Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '02414983-0ea9-4ddc-8242-45da2f212afe'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cfg_tipo_richieste
+(id, cd_tipologia_richiesta, dl_descr_tipologia_richiesta, fl_richiede_allegati_destinatario, id_tipi_doc_principale, ts_disabilitato, fl_disabilitato, id_programma_eu, tp_invio_tipo_mail, id_oggetto, id_route, fl_richiede_protocollo, nr_ordine_visualizzazione)
+VALUES('a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, 'RIP_ULTIM_PROG_RPT', 'Ultimatum integrazione Progress Report', 'NO', '21d8c8f1-849f-4bea-896c-684e9580d0e0'::uuid, NULL, 'NO', '9c739fc9-c60e-492d-8476-c690f5a9ba53'::uuid, 'NESSUNA', '4d38946a-dc27-4996-bb40-1089e18f60c7'::uuid, NULL, 'NO', 5) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.ops_pic_cgf_funzioni_richieste_mittente; INSERT attivi: 11
+DROP TABLE IF EXISTS pg_temp.cmp_ops_pic_cgf_funzioni_richieste_mittente;
+CREATE TEMP TABLE cmp_ops_pic_cgf_funzioni_richieste_mittente (LIKE eplusop.ops_pic_cgf_funzioni_richieste_mittente INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('41567154-0175-4082-80f6-76dcfcdf363c'::uuid, 'a457b687-734a-4df4-80af-12248998b288'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('fb87edd9-6945-4bc3-b330-6e1d05dfdc49'::uuid, '9addc6de-f26b-4e8a-8438-70fa53220862'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('aa0b5585-d927-4f3c-b2a7-86ee2c1d7f72'::uuid, '29874ad3-d2bd-46af-91aa-752264194c45'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('c998edfe-e053-4ccc-a054-e1e3a689f62a'::uuid, '96ba6b92-c657-4002-a728-31de7e286d0b'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('769850b8-bc86-46fc-831b-b09395d9eed3'::uuid, '15093945-884b-4e0e-afac-045af8ded29e'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('ceb06c4b-a58a-4c1a-bc95-390281d1a8c2'::uuid, '43929b49-8d53-4cc7-9a55-0ef19f7bc79e'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('3d412e1a-c33a-4cc6-80a2-d329cfd6aab3'::uuid, 'c2a8c705-ccd3-4480-af35-4b4685640644'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('6f22ac16-f4de-4635-9243-891ff51ab21c'::uuid, 'a4a8c2d5-f51b-4e97-967f-d56b8919ca70'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('ab48eb5e-69df-40bf-b6bb-c728e0ba228f'::uuid, '98d6d179-5155-4b00-b86d-cc4042fb67c5'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('c8282af5-01f3-4e7e-a0b2-91226322c89f'::uuid, 'be53cc08-4bd7-429f-8e53-2dd85d23ffaf'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_pic_cgf_funzioni_richieste_mittente
+(id, id_tipo_richieste, id_funzione_richiesta)
+VALUES('ba274467-e445-42eb-b675-f5e0abed8a03'::uuid, '2e92cd16-7a82-4718-9d50-d0f97f1b94c0'::uuid, '49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.ops_prg_mtd_filtri_pmm; INSERT attivi: 1
+DROP TABLE IF EXISTS pg_temp.cmp_ops_prg_mtd_filtri_pmm;
+CREATE TEMP TABLE cmp_ops_prg_mtd_filtri_pmm (LIKE eplusop.ops_prg_mtd_filtri_pmm INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_ops_prg_mtd_filtri_pmm
+(cd_filtro, db_funzione_filtro, id)
+VALUES('RIP_DDL_STATI_PMM_PROG', 'RIP dropdownlist stati progetti report intermedi', '0853a3cf-532d-4797-903e-94de53fd79a2'::uuid) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.ops_prg_cfg_stati_filtri_pmm; INSERT attivi: 2
+DROP TABLE IF EXISTS pg_temp.cmp_ops_prg_cfg_stati_filtri_pmm;
+CREATE TEMP TABLE cmp_ops_prg_cfg_stati_filtri_pmm (LIKE eplusop.ops_prg_cfg_stati_filtri_pmm INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_ops_prg_cfg_stati_filtri_pmm
+(cd_filtro, id, eu_status_id)
+VALUES('RIP_DDL_STATI_PMM_PROG', 'a286c50e-d0d6-4d19-9d66-b4f5b15d5cf4'::uuid, 31061365) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_ops_prg_cfg_stati_filtri_pmm
+(cd_filtro, id, eu_status_id)
+VALUES('RIP_DDL_STATI_PMM_PROG', '8b0c1438-4dad-4daf-b028-b7fa3a80fbeb'::uuid, 43414925) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.rol_mtd_pfl_functions; INSERT attivi: 16
+DROP TABLE IF EXISTS pg_temp.cmp_rol_mtd_pfl_functions;
+CREATE TEMP TABLE cmp_rol_mtd_pfl_functions (LIKE eplusop.rol_mtd_pfl_functions INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'FN_EMENDAMENTI_FULL_ACCESS', 'Funzione di accesso BE agli Emendamenti', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'FN_EMENDAMENTI_ACCESS', 'Funzione di accesso FE agli Emendamenti', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('1a881937-a048-4a23-8b44-a03a6ab8be31'::uuid, 'FN_ADMIN_IMPORT_VAR_EME_KA121_FULL_ACCESS', 'Funzione BE import variazioni interim amendment KA 121', 'd4ffed60-b672-4347-ae30-4d49a8e0a6f5'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('8862b1b0-8933-4d73-8ee0-7d9278683329'::uuid, 'FN_EMENDAMENTI_ESAMINA', 'Funzione di accesso FE agli Emendamenti per ruolo AN', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('162b9551-0759-4380-a405-37b8294d41c4'::uuid, 'FN_EMENDAMENTI_CREA', 'Funzione di accesso FE agli Emendamenti per ruolo ORG', '729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES
+('7e8785df-d106-4c45-a4ef-41e086c87e59'::uuid, 'FN_ADMIN_IMPORT_EME_PREGRESSI_FULL_ACCESS', 'Funzione BE import emendamenti pregressi', 'd4ffed60-b672-4347-ae30-4d49a8e0a6f5'::uuid)
+ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES
+('7f72eb6a-8859-4f5c-a652-0bd103e82618'::uuid, 'FN_ADMIN_IMPORT_EME_PREGRESSI_ACCESS', 'Funzione FE import emendamenti pregressi', 'd4ffed60-b672-4347-ae30-4d49a8e0a6f5'::uuid)
+ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'FN_RPT_INTERMEDI_FULL_ACCESS', 'Funzione di accesso BE ai report Intermedi', '92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('dc219d29-c30b-4840-bf69-986d08baf6ee'::uuid, 'FN_RPT_INTERMEDI_ACCESS', 'Funzione di accesso FE ai report Intermedi', '92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('ead87c42-059d-4b13-82a1-882c7abf2536'::uuid, 'FN_RPT_INTERMEDI_ACCESS_VIEW', 'Funzione di accesso FE a report Intermedio', '92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('9ad68e6e-201d-4f1c-ab73-8102122143e4'::uuid, 'FN_RPT_INTERMEDI_ACCESS_EDIT', 'Funzione di modifica FE report Intermedio', '92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'FN_RPT_INTERMEDI_COMMON_ACCESS', 'Funzione di accesso BE ai report Intermedi (common)', '92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('7d8e9efd-31ff-4b3a-9e08-d7b2bd09d867'::uuid, 'FN_ADMIN_RIP_CONFERIMENTO_REPORT_ACCESS', 'Funzione FE per la configurazione del conferimento dei report intermedi', 'd4ffed60-b672-4347-ae30-4d49a8e0a6f5'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'FN_ADMIN_RIP_CONFERIMENTO_REPORT_FULL_ACCESS', 'Funzione BE per la configurazione del conferimento dei report intermedi', 'd4ffed60-b672-4347-ae30-4d49a8e0a6f5'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid, 'FN_RPT_INTERMEDI_FILTRO_TIPOLOGIA_RICHIESTE', 'Funzione per la selezione delle Tipologie della macroarea associata', '92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions
+(id, dl_function, nt_notes, id_macroarea)
+VALUES('919fb063-3730-4fc8-8f79-fea3dfeef1a6'::uuid, 'FN_RPT_INTERMEDI_UPLOAD_GEST_RICHIESTE', 'Funzione di accesso BE per allegare il file di risposta ad una richiesta', '92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.rol_mtd_pfl_functions_roles; INSERT attivi: 18
+DROP TABLE IF EXISTS pg_temp.cmp_rol_mtd_pfl_functions_roles;
+CREATE TEMP TABLE cmp_rol_mtd_pfl_functions_roles (LIKE eplusop.rol_mtd_pfl_functions_roles INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e017'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('7d8e9efd-31ff-4b3a-9e08-d7b2bd09d867'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e017'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e017'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('dc219d29-c30b-4840-bf69-986d08baf6ee'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('ead87c42-059d-4b13-82a1-882c7abf2536'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('9ad68e6e-201d-4f1c-ab73-8102122143e4'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('49fcdc3d-6440-4518-bb72-5be383c8bdfd'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('919fb063-3730-4fc8-8f79-fea3dfeef1a6'::uuid, 'df349a52-88a3-2780-d92e-4f1d394f6bde'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('919fb063-3730-4fc8-8f79-fea3dfeef1a6'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e008'::uuid) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_functions_roles
+(id_function, id_role)
+VALUES('919fb063-3730-4fc8-8f79-fea3dfeef1a6'::uuid, '6221827b-9b0c-49ff-8c20-a2772ae2e009'::uuid) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.rol_mtd_pfl_macroareas; INSERT attivi: 3
+DROP TABLE IF EXISTS pg_temp.cmp_rol_mtd_pfl_macroareas;
+CREATE TEMP TABLE cmp_rol_mtd_pfl_macroareas (LIKE eplusop.rol_mtd_pfl_macroareas INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_rol_mtd_pfl_macroareas
+(id, cd_macroarea, db_macroarea)
+VALUES('729ea954-42b0-481b-9b8d-7c7312c6aba3'::uuid, 'MA_EMENDAMENTI', 'Emendamenti e Variazioni') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_macroareas
+(id, cd_macroarea, db_macroarea)
+VALUES('92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid, 'MA_RPT_INTERMEDI', 'Report Intermedi')
+ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_macroareas
+(id, cd_macroarea, db_macroarea)
+VALUES('92e0cb5b-36bc-4095-ada6-1c81a9806580'::uuid, 'MA_RPT_INTERMEDI', 'Report Intermedi') ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.rol_mtd_pfl_menu_items; INSERT attivi: 2
+DROP TABLE IF EXISTS pg_temp.cmp_rol_mtd_pfl_menu_items;
+CREATE TEMP TABLE cmp_rol_mtd_pfl_menu_items (LIKE eplusop.rol_mtd_pfl_menu_items INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_rol_mtd_pfl_menu_items
+(id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
+VALUES('50a68185-7ae1-437a-81af-9a71f2cfaddb'::uuid, 'Configurazione report intermedi', '7d8e9efd-31ff-4b3a-9e08-d7b2bd09d867'::uuid, '2a069ca5-04e0-4989-86f2-df75d1a27207'::uuid, 'list_alt', 'YES', 'MANUALI', 12) ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_menu_items
+(id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
+VALUES('50cc06f4-928b-4930-8b3c-4819f4150bbe'::uuid, 'Report Intermedi', 'dc219d29-c30b-4840-bf69-986d08baf6ee'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'fact_check', 'YES', 'MANUALI', 11) ON CONFLICT DO NOTHING;
+
+-- Tabella preesistente: eplusop.rol_mtd_pfl_routes; INSERT attivi: 145
+DROP TABLE IF EXISTS pg_temp.cmp_rol_mtd_pfl_routes;
+CREATE TEMP TABLE cmp_rol_mtd_pfl_routes (LIKE eplusop.rol_mtd_pfl_routes INCLUDING ALL) ON COMMIT PRESERVE ROWS;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('9d032859-3636-2039-e5fa-1581e5ef153d'::uuid, '/api/emendamenti/allegati/get/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('d9aed370-2ff9-4dfc-97f8-c2e0fb1dd857'::uuid, '/api/emendamenti/checklist/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('06728511-51cc-d186-8a6c-79c68e99a2a9'::uuid, '/api/emendamenti/checklist/save/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('81874741-f95c-4616-8d99-c32e0f7efcc6'::uuid, '/api/emendamenti/decreto', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('72cec867-0078-46ce-8273-d560fdf240f8'::uuid, '/api/emendamenti/decreto/download/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('6ccb5a03-f86c-4ee0-aab8-1373b6a4244d'::uuid, '/api/emendamenti/decreto/removeEmendamento/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('1232b0fb-2f43-af5e-8691-3f4d58fbe682'::uuid, '/api/emendamenti/downloadAllegato', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('26c9184c-1153-4fc0-a427-dccbdecd430f'::uuid, '/api/emendamenti/downloadEmendamento/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('80597869-f83e-44af-9b65-4f4cf08bc075'::uuid, '/api/emendamenti/emendamentoFile/get/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('917b42d0-106e-6375-c5f3-7afeea429e61'::uuid, '/api/emendamenti/findAn', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('3246c5eb-bb3a-4400-948e-4a8373977014'::uuid, '/api/emendamenti/findEmendamentiPerDecreto', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('71f54ad7-0b85-bd83-7a66-25671908dfb8'::uuid, '/api/emendamenti/getAllDecretiCalls', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('8276345e-2738-a07d-ac80-600bab6ba974'::uuid, '/api/emendamenti/getAllDecretiRounds', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('f4fe27a6-3fb4-4ee3-bc4f-c0cf37b1a89f'::uuid, '/api/emendamenti/getAllKAs', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('a2bb8ea1-e8f3-3c7b-846d-4eea2551b1f6'::uuid, '/api/emendamenti/getAllNatureGiuridiche', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('9fd1e205-4e9c-4314-adba-4ff0db9f978c'::uuid, '/api/emendamenti/getAllProjectCallYear', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('4f69ae08-e255-4ecf-bb58-76c760ec7eef'::uuid, '/api/emendamenti/getAllRounds', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('3f2392bf-e261-4965-af4d-aaacb97407e4'::uuid, '/api/emendamenti/getAllSettori', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', '', 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('108fabaa-5f91-433f-88d1-e435fe120e01'::uuid, '/api/emendamenti/getAllStatiProgetto', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('ef0eaddf-3227-4055-b77d-d25195339689'::uuid, '/api/emendamenti/getAllUtentiAN', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('ca579c31-2118-5a88-111b-57777eee6df0'::uuid, '/api/emendamenti/getStatiEmendamenti', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('890543cf-8430-2349-e12a-b74ea0663392'::uuid, '/api/emendamenti/getTipiEmendamenti', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('3658871f-d861-526f-b22c-50cbea7f53d4'::uuid, '/api/emendamenti/progetti/find', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('b6f63d5e-0972-4441-820e-e35a1c013ec2'::uuid, '/api/emendamenti/progetto/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(
+    id,
+    pt_route,
+    tp_route,
+    tp_is_entry_point,
+    id_function,
+    tp_logical_deletion,
+    nt_notes,
+    fl_unprotected
+)
+VALUES
+(
+    'b8f2a1c4-6d3e-4f5a-9c7b-1e2d3f4a5b6c'::uuid,
+    '/api/emendamenti/variazioni/attachments/delete/*',
+    'BACKEND',
+    'NO',
+    'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid,
+    'NO',
+    NULL,
+    'NO'
+)
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('f4fe27a6-3fb4-4ee3-bc4f-c0cf37b1a89f'::uuid, '/api/emendamenti/getAllKAs', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('9fd1e205-4e9c-4314-adba-4ff0db9f978c'::uuid, '/api/emendamenti/getAllProjectCallYear', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('4f69ae08-e255-4ecf-bb58-76c760ec7eef'::uuid, '/api/emendamenti/getAllRounds', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('3f2392bf-e261-4965-af4d-aaacb97407e4'::uuid, '/api/emendamenti/getAllSettori', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', '', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('ef0eaddf-3227-4055-b77d-d25195339689'::uuid, '/api/emendamenti/getAllUtentiAN', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('7def6f45-f5d3-4697-acd0-d787df395aee'::uuid, '/api/emendamenti/variazioni/progetti/find', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('aedaa2f3-b466-43eb-8092-4494a0e47425'::uuid, 'emendamenti-variazioni/crea', 'FRONTEND', 'YES', '162b9551-0759-4380-a405-37b8294d41c4'::uuid, 'NO', 'FE emendamenti crea ruolo ORG', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('735a86c6-7a5a-4666-b722-58c11666af2d'::uuid, 'emendamenti-variazioni/esamina', 'FRONTEND', 'YES', '8862b1b0-8933-4d73-8ee0-7d9278683329'::uuid, 'NO', 'FE emendamenti crea ruolo AN', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('ae3d9b0e-2890-e8e1-dcb9-f137ca31d17d'::uuid, '/api/emendamenti/variazioni/validate', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('98bd37bd-a06b-1cc5-cbfc-cbf0780cff27'::uuid, '/api/emendamenti/variazioni/submit', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('c853f8ff-220b-d29e-5340-b9e4c520df96'::uuid, '/api/emendamenti/variazioni/campi/evaluate', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('8493963d-39d0-4bbb-82a8-d3e8279d29cd'::uuid, '/api/emendamenti/variazioni/allegati/form', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('0476086c-4d46-6c5b-d57b-6ce9189e13fc'::uuid, '/api/emendamenti/variazioni/attachments/upload', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('fa4e2604-7eb5-0264-c895-f566a3caff08'::uuid, '/api/emendamenti/variazioni/getStatiVariazioni', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('34ba42ee-2488-c514-d912-d65d38b9bacc'::uuid, '/api/emendamenti/variazioni/getTipiVariazioni', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('d9d778b2-a05e-4e9a-0175-c7d1d4b75337'::uuid, '/api/emendamenti/variazioni/find', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('ca579c31-2118-5a88-111b-57777eee6df0'::uuid, '/api/emendamenti/getStatiEmendamenti', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('890543cf-8430-2349-e12a-b74ea0663392'::uuid, '/api/emendamenti/getTipiEmendamenti', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('917b42d0-106e-6375-c5f3-7afeea429e61'::uuid, '/api/emendamenti/findAn', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('9d032859-3636-2039-e5fa-1581e5ef153d'::uuid, '/api/emendamenti/allegati/get/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('eb8e7038-0e3b-be69-efec-9860de1f3da1'::uuid, '/api/emendamenti/take-in-charge/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('950a8719-fc21-b2fd-0209-b065b8a74500'::uuid, '/api/emendamenti/stato/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('b659ed2d-3db2-4585-b06a-690debe27327'::uuid, '/api/emendamenti/variazioni/anteprimaRichiesta/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('ccf21e9e-2391-459f-976c-fbcc4d71aade'::uuid, '/api/emendamenti/variazioni/downloadRichiesta/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('8276345e-2738-a07d-ac80-600bab6ba974'::uuid, '/api/emendamenti/getAllDecretiRounds', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('a2bb8ea1-e8f3-3c7b-846d-4eea2551b1f6'::uuid, '/api/emendamenti/getAllNatureGiuridiche', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('108fabaa-5f91-433f-88d1-e435fe120e01'::uuid, '/api/emendamenti/getAllStatiProgetto', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('9ef49df9-9aea-9eba-a73f-a897eb35d956'::uuid, '/api/emendamenti/variazioni/downloadAllegato', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('3658871f-d861-526f-b22c-50cbea7f53d4'::uuid, '/api/emendamenti/progetti/find', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('f8140d44-2e9c-4d40-b691-195150556956'::uuid, '/api/emendamenti/valutazioni/get/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('d98cbabd-efcb-4a9c-8b46-4fc5f222d737'::uuid, '/api/emendamenti/numero-emendamento/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('d9aed370-2ff9-4dfc-97f8-c2e0fb1dd857'::uuid, '/api/emendamenti/checklist/get/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('06728511-51cc-d186-8a6c-79c68e99a2a9'::uuid, '/api/emendamenti/checklist/save/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5e'::uuid, '/api/emendamenti/checklist/validate', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', 'Validazione checklist senza determinazione tipo emendamento', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('377617c7-2f1c-419c-a40d-14ebec975679'::uuid, '/api/emendamenti/valutazioni/save', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('b6f63d5e-0972-4441-820e-e35a1c013ec2'::uuid, '/api/emendamenti/progetto/get/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('348f7de9-a987-36da-baef-4c21a8a3493e'::uuid, '/api/emendamenti/valutazioni/conferma', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('cd089ac3-2e35-4f0d-becd-5c90fe2394c1'::uuid, '/api/emendamenti/variazioni/save', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('cb4eda25-ac9a-4129-a7de-73a108d3bf55'::uuid, '/api/emendamenti/variazioni/get/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('1232b0fb-2f43-af5e-8691-3f4d58fbe682'::uuid, '/api/emendamenti/downloadAllegato', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('71f54ad7-0b85-bd83-7a66-25671908dfb8'::uuid, '/api/emendamenti/getAllDecretiCalls', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('80597869-f83e-44af-9b65-4f4cf08bc075'::uuid, '/api/emendamenti/emendamentoFile/get/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('3246c5eb-bb3a-4400-948e-4a8373977014'::uuid, '/api/emendamenti/findEmendamentiPerDecreto', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('81874741-f95c-4616-8d99-c32e0f7efcc6'::uuid, '/api/emendamenti/decreto', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('af80d12c-0e9f-9990-eff7-bfb34b82e0d2'::uuid, 'emendamenti-variazioni/crea-an', 'FRONTEND', 'YES', 'c1090b24-35fd-477f-8245-962d1acfb05b'::uuid, 'NO', 'FE emendamenti crea variazione ruolo AN', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('2054c10a-450e-4d44-a04a-801be4cfd710'::uuid, '/api/emendamenti/variazioni/anteprimaEmendamento/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('544c0086-e99c-4d5c-80ad-30223d14f1b7'::uuid, '/api/emendamenti/valutazioni/reject', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('d505a2d4-8802-d3e9-6c6f-c61768535360'::uuid, '/api/emendamenti/variazioni/variazioneAn/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('26c9184c-1153-4fc0-a427-dccbdecd430f'::uuid, '/api/emendamenti/downloadEmendamento/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('72cec867-0078-46ce-8273-d560fdf240f8'::uuid, '/api/emendamenti/decreto/download', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('6ccb5a03-f86c-4ee0-aab8-1373b6a4244d'::uuid, '/api/emendamenti/decreto/removeEmendamento', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('98695887-5e75-4931-834a-93c5531822ae'::uuid, '/api/emendamenti/variazioni/anteprimaAllegato', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('767a2dcb-a3f9-4769-87e8-4f22b4da7af9'::uuid, '/api/emendamenti/progetto/getAN/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('df3986c9-a61a-4b53-b594-057e1fd21545'::uuid, '/api/emendamenti/anteprimaAllegato', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('ffa83f96-c5e4-4dcf-91d9-735862c4b5c5'::uuid, '/api/emendamenti/richieste/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', '', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('bcc636c4-c50d-4cfc-8402-e1c19d6d06e7'::uuid, '/api/emendamenti/getSettoriUtente', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', '', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('92de95a7-f86f-4e19-bec6-4dc7c155bab3'::uuid, '/api/emendamenti/aggiornaEmendamentiFirmati', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', '', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('254ffc76-e281-4199-8f36-3c1169176884'::uuid, '/api/emendamenti/aggiornaEmendamentiFirmati/status', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', '', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('d412d40e-42cf-44af-96b1-529c13a39ee4'::uuid, '/api/emendamenti/variazioni/importExcelInterimAmendmentKa121', 'BACKEND', 'NO', '1a881937-a048-4a23-8b44-a03a6ab8be31'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('0486ab59-b3ea-4ae0-bbcf-9d3099b8db50'::uuid, 'amministrazione/import-emendamenti-pregressi', 'FRONTEND', 'YES', '7f72eb6a-8859-4f5c-a652-0bd103e82618'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('e63f685e-5964-4d41-9c87-7659140ee067'::uuid, '/api/emendamenti/variazioni/importExcelInterimAmendmentKa121/status', 'BACKEND', 'NO', '1a881937-a048-4a23-8b44-a03a6ab8be31'::uuid, 'NO', 'Verifica stato import file excel variazioni ka 121', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('295a6fea-7a19-4bbb-89ba-834c067b4b7d'::uuid, '/api/emendamenti/import/emendamentiPregressi/status', 'BACKEND', 'NO', '7e8785df-d106-4c45-a4ef-41e086c87e59'::uuid, 'NO', 'Verifica stato import emendamenti pregressi', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('9e09a587-8d0f-43fa-bc9c-0a4b2f0f44b0'::uuid, '/api/emendamenti/import/emendamentiPregressi', 'BACKEND', 'NO', '7e8785df-d106-4c45-a4ef-41e086c87e59'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('e3bfa9d5-48d5-4faa-98d9-d07e5d71c0d8'::uuid, '/api/emendamenti/request-integration/**', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('8e43835f-bb8b-4c09-8394-05c8266cb3fc'::uuid, '/api/emendamenti/request-integration/preview/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', '', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('b6c53a20-3548-4e65-87be-5526992b8e5c'::uuid, '/api/emendamenti/anteprimaPdf/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('5555bdce-ee48-4da4-9208-2f5812a86938'::uuid, '/api/emendamenti/request-integration/type/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', '', 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('7c3f9a2e-4b1d-4e8f-9a6c-2d5e8f1b3a47'::uuid, '/api/emendamenti/getAllGruppi', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('2e8b4d6f-1a9c-4f3e-b7d5-9c0a2e4f6b18'::uuid, '/api/emendamenti/getAllSezioni', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('5d1f8a3c-7e2b-4c9d-a4f6-1b8e3d5c7a92'::uuid, '/api/emendamenti/getAllCampi', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO')
+ON CONFLICT (id) DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('4353a886-43b3-44af-a473-45d016511338'::uuid, 'fpa/report-intermedi/elenco', 'FRONTEND', 'YES', 'dc219d29-c30b-4840-bf69-986d08baf6ee'::uuid, 'NO', 'FE report intermedi - elenco', 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('de7c8165-a0f0-4a22-8102-dc9fd1821326'::uuid, 'fpa/report-intermedi/report/view', 'FRONTEND', 'NO', 'ead87c42-059d-4b13-82a1-882c7abf2536'::uuid, 'NO', 'FE report intermedi - edit report', 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('67461e0a-e688-4e82-b090-d78d88071ea0'::uuid, 'fpa/report-intermedi/report/edit', 'FRONTEND', 'NO', '9ad68e6e-201d-4f1c-ab73-8102122143e4'::uuid, 'NO', 'FE report intermedi - dettaglio', 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('add2c36e-ae11-4ddc-994e-2f30fa699e62'::uuid, '/api/report-intermedi/fasceDurataProgetto', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('4881974c-1995-4a5e-83a3-2571f7077dd4'::uuid, '/api/report-intermedi/getAllNaturaGiuridica', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('aba15f98-4ac8-4b19-867f-990b47e32261'::uuid, '/api/report-intermedi/getAllEsitoValutazioneReport', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('0a158aab-4b13-4e59-b156-2d047164931c'::uuid, '/api/report-intermedi/getAllStatiPMM', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('13d35965-57d7-4193-9f2f-6836d7eaee4e'::uuid, '/api/report-intermedi/getAllStatiReport', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('ea7f67a7-9204-439e-85e5-92b9ee0458ad'::uuid, '/api/report-intermedi/report/find', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('881f14c5-c0d0-4eed-8b8e-024cb0a5f43d'::uuid, '/api/report-intermedi/getAllStatiWP', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('0c50cdd8-9e08-4b97-a745-b0187b2280fa'::uuid, '/api/report-intermedi/report/valutazione/get', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('2d9a8569-8d15-43ae-aa0a-7fa0ee6b4771'::uuid, '/api/report-intermedi/getConfProjectCallYear', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('97c95968-cda7-482b-8423-1f9db558b587'::uuid, '/api/report-intermedi/getConfProjectRounds', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('78b61f0b-fd33-4aa2-afbd-c104797fc5ee'::uuid, '/api/report-intermedi/getAllTipoReport', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('2b1d349a-a1b7-4db2-9aad-edf64d625deb'::uuid, '/api/report-intermedi/report/attachments/pmm/verificaPresenza/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('acf32e9e-0acd-4cda-a9b4-985ad055bc76'::uuid, '/api/report-intermedi/report/attachments/pmm/acquisisci', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('e016bc58-4bf0-4a73-8981-9f75eaf6b1ad'::uuid, '/api/report-intermedi/report/attachments/upload', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('2e47b8dc-ad4f-4729-a233-6964583a6a20'::uuid, '/api/report-intermedi/report/attachments/download/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('0e7fed3d-8911-41c6-b3c8-db5bfb35d220'::uuid, '/api/report-intermedi/report/attachments/pmm/download', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('78b6aa75-9007-050c-7950-f295c1634ad1'::uuid, '/api/report-intermedi/report/richieste-integrazione/insert/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('ecaeb1d1-2e58-9a45-984d-c267e2582f96'::uuid, '/api/report-intermedi/report/richieste-integrazione/tipo/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('5d62be61-97c0-3295-57a3-0606dbc3c74c'::uuid, '/api/report-intermedi/report/richieste-integrazione/get/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('c58d1fca-25b6-5bd9-428a-598bbad0e56f'::uuid, '/api/report-intermedi/report/richieste-integrazione/anteprima/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('31704135-81e4-9c3c-013d-ed7fc6ded2fc'::uuid, '/api/report-intermedi/report/richieste-integrazione/download/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('7b71fbb2-3a25-4a46-9c7d-28779b33676e'::uuid, '/api/report-intermedi/report/attachments/elimina/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('27c021f6-db68-5de5-8f1a-9a00d54ce30a'::uuid, '/api/report-intermedi/report/richieste-integrazione/allTipoRichieste/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('654fe7b8-93ec-407f-b46a-871aae72278c'::uuid, '/api/report-intermedi/report/valutazione/campi/evaluate', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('7cb724ea-0363-4ffa-a4a8-7b816811aa2e'::uuid, '/api/report-intermedi/report/valutazione/save', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('d3669075-0326-4084-8eca-077042d046ad'::uuid, '/api/report-intermedi/report/valutazione/validate', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('d045dbbd-555e-472a-8a9b-bef19913b698'::uuid, 'amministrazione/rip-conf-conferimento', 'FRONTEND', 'YES', '7d8e9efd-31ff-4b3a-9e08-d7b2bd09d867'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('4a629ba6-883a-492b-bf87-48d518f4ffb3'::uuid, '/api/report-intermedi/getConfProjectKAs', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('be2abfa6-8ccb-4791-a1ef-b96b9e655fef'::uuid, '/api/report-intermedi/getConfProjectSettoriUtente', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('fc60031f-834f-e42d-bd28-c9abe62ae31f'::uuid, '/api/report-intermedi/report/chiusuraEsitoMassiva', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('2cb7cc92-3f99-4505-a741-6e88cd67d47e'::uuid, '/api/report-intermedi/report/download/checklist/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('db65ba7c-17f4-406a-8589-5f278d840933'::uuid, '/api/report-intermedi/conferimento/find', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('07474bcc-dadd-4f79-b767-12e409f26ee7'::uuid, '/api/report-intermedi/report/download/richiesta-integrazione/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('2dc94c84-ff91-411a-9fa6-0d8ae15200e9'::uuid, '/api/report-intermedi/conferimento/insert', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('1bc3fa30-db03-46ab-a565-12c8e0a59ec5'::uuid, '/api/report-intermedi/conferimento/update', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('7d4923fe-137b-4d90-94f9-3319f88a4877'::uuid, '/api/report-intermedi/conferimento/delete/*', 'BACKEND', 'NO', 'ddb9dd8a-2da5-4801-9407-866c6725ca88'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('3fce7573-3c4e-447c-ac66-b79a24e8c38b'::uuid, '/api/report-intermedi/report/distinta/genera', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('c60595af-ec40-454e-ab68-bce3d7a5dc3c'::uuid, '/api/report-intermedi/report/distinta/rimuovi/progetto/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('6c2eb9cf-3505-4252-9ea2-f7db9c349208'::uuid, '/api/report-intermedi/report/impostaStatoReportDaValutare/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('4408c23d-1ef0-4c23-a5d2-a98c164dfcc2'::uuid, '/api/report-intermedi/request_attachments/uploadRichiesta', 'BACKEND', 'NO', '919fb063-3730-4fc8-8f79-fea3dfeef1a6'::uuid, 'NO', 'Upload file allegati richiesta integrazione per report intermedi', 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('e492243f-8ab9-4054-963b-710b70bd5a68'::uuid, '/api/report-intermedi/getAllProjectCallYear', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', 'Recupera l''elenco anni di tutti i progetti', 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('35025753-3f8a-40cf-9a47-5d7291260387'::uuid, '/api/report-intermedi/getAllProjectRounds', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', 'Recupera l''elenco di tutti i possibili round progetto', 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('d8a6bd73-70bf-4a8d-84ce-01b96b60d8b4'::uuid, '/api/dossier-progetti/report-intermedi/elenco/valutazione/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('7785d92d-4194-4899-92f4-8d893700bad4'::uuid, '/api/report-intermedi/report/exportElenco', 'BACKEND', 'NO', '3e4d56fc-9124-452a-acf6-0e4b4bccba3c'::uuid, 'NO', 'Genera l''elenco in formato excel dei report filtrati', 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('acd7e23a-61b8-40c8-8090-08c7f4029167'::uuid, '/api/report-intermedi/download/distinta/*', 'BACKEND', 'NO', 'fb9bf822-fc3d-49e6-afda-59ea1d4cffb9'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('8019a33e-20f3-4725-8da7-9068d6365a06'::uuid, '/api/contrattualizzazione/accordo/dismettiAccordoPerCambioConsorzio', 'BACKEND', 'NO', '360e0ab7-c853-4355-a647-8ffacc1f3e0d'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+INSERT INTO cmp_rol_mtd_pfl_routes
+(id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
+VALUES('dacb2d8c-1a25-4c7c-9a1e-1827efe3dd11'::uuid, '/api/contrattualizzazione/accordo/riassegnaModelloPerAccordoDismessoPerCambioConsorzio', 'BACKEND', 'NO', '360e0ab7-c853-4355-a647-8ffacc1f3e0d'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+
 WITH differenze AS (
   -- Per i template si confronta esclusivamente il perimetro dei 12 UUID estratti:
   -- gli altri template applicativi presenti nel DB sono legittimi e non sono "in più".
@@ -17917,8 +19562,8 @@ tabelle AS (
 )
 SELECT 'RIEPILOGO'::text AS sezione,
        t.tabella,
-       format('TEST=%s | DB=%s | mancanti=%s | in_piu=%s',
-              t.righe_test, t.righe_db,
+       format('%s=%s | DB=%s | mancanti=%s | in_piu=%s',
+              t.fonte, t.righe_test, t.righe_db,
               COALESCE(r.mancanti, 0), COALESCE(r.in_piu, 0)) AS dettaglio
 FROM tabelle t
 LEFT JOIN riepilogo r USING (tabella)
