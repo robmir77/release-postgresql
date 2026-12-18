@@ -356,6 +356,27 @@ email_template_atteso AS (
       DATE '2026-03-17' AS dt_inizio_validita,
       DATE '2444-12-31' AS dt_fine_validita
 ),
+email_esito_template_attesi AS (
+    SELECT *
+    FROM (VALUES
+      ('e8682547-a71a-4509-8de4-25f600719138'::uuid,
+       'EME_ESITO_EMENDAMENTO_POS'::text,
+       'Email notifica creazione emendamento positivamente'::text,
+       'select ''Programma Erasmus+ {{tipiVariazione}}'''::text,
+       NULL::text, NULL::text, NULL::text,
+       '<p>Alla c.a. Rappresentante Legale<br/>{{legalName}}<br/>{{citta}}<br/>PEC: {{pec}}<br/>{{personeContatto}}<br/>Oggetto: Programma Erasmus+ {{tipiVariazione}}<br/><br/>Gentile Rappresentante Legale,<br/><br/>A seguito della Vs. comunicazione, ricevuta in data {{data_invio_richiesta}}, l''Agenzia Nazionale Erasmus+ INDIRE prende atto della variazione dei seguenti dati del Vs. Organizzazione:<br/><br/>{{variazioniHtml}}Le variazioni sopra elencate sono state accettate per i seguenti progetti:<br/>{{projectCodes}}<br/><br/>Cordiali saluti,<br/>Agenzia Nazionale Erasmus+ INDIRE</p>'::text,
+       'NO '::varchar, DATE '2026-03-17', DATE '2444-12-31'),
+      ('9eb22ba2-f6c0-4b56-ba23-37c72187624a'::uuid,
+       'EME_ESITO_EMENDAMENTO_NEG'::text,
+       'Email notifica creazione emendamento negativamente'::text,
+       'select ''Emendamento Rifiutato'''::text,
+       NULL::text, NULL::text, NULL::text,
+       'L''emendamento per il progetto {{projectcode}} <br /> richiesto in data {{data_invio_richiesta}}<br /><br /> &egrave stato respinto.'::text,
+       'NO '::varchar, DATE '2026-03-17', DATE '2444-12-31')
+    ) AS v(id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query,
+           qr_cc_query, qr_ccn_query, ht_template, fl_allegati,
+           dt_inizio_validita, dt_fine_validita)
+),
 righe AS (
     SELECT 0 AS sezione, 0 AS ordinamento,
            'POST-FLIGHT EPLUSOP'::text AS riga
@@ -599,6 +620,43 @@ righe AS (
                     AND t.dt_fine_validita IS NOT DISTINCT FROM a.dt_fine_validita)=1
              THEN 'OK - template email presente e completo'
              ELSE 'ERROR - template email assente o non coerente' END)
+    
+    UNION ALL
+    SELECT 11, 4, '[11-ter] VERIFICA TEMPLATE EMAIL ESITO EMENDAMENTO POS/NEG'
+    UNION ALL
+    SELECT 11, 5, format('attesi=%s | presenti=%s | campi_coerenti=%s | esito=%s',
+      (SELECT count(*) FROM email_esito_template_attesi),
+      (SELECT count(*) FROM email_esito_template_attesi a
+       JOIN eplusop.apl_mtd_eml_template t ON t.id=a.id),
+      (SELECT count(*) FROM email_esito_template_attesi a
+       JOIN eplusop.apl_mtd_eml_template t ON t.id=a.id
+       WHERE t.cd_codice IS NOT DISTINCT FROM a.cd_codice
+         AND t.dl_descrizione IS NOT DISTINCT FROM a.dl_descrizione
+         AND t.qr_oggetto_query IS NOT DISTINCT FROM a.qr_oggetto_query
+         AND t.qr_messaggio_query IS NOT DISTINCT FROM a.qr_messaggio_query
+         AND t.qr_cc_query IS NOT DISTINCT FROM a.qr_cc_query
+         AND t.qr_ccn_query IS NOT DISTINCT FROM a.qr_ccn_query
+         AND t.ht_template IS NOT DISTINCT FROM a.ht_template
+         AND t.fl_allegati IS NOT DISTINCT FROM a.fl_allegati
+         AND t.dt_inizio_validita IS NOT DISTINCT FROM a.dt_inizio_validita
+         AND t.dt_fine_validita IS NOT DISTINCT FROM a.dt_fine_validita),
+      CASE WHEN (SELECT count(*) FROM email_esito_template_attesi)=2
+             AND (SELECT count(*) FROM email_esito_template_attesi a
+                  JOIN eplusop.apl_mtd_eml_template t ON t.id=a.id)=2
+             AND (SELECT count(*) FROM email_esito_template_attesi a
+                  JOIN eplusop.apl_mtd_eml_template t ON t.id=a.id
+                  WHERE t.cd_codice IS NOT DISTINCT FROM a.cd_codice
+                    AND t.dl_descrizione IS NOT DISTINCT FROM a.dl_descrizione
+                    AND t.qr_oggetto_query IS NOT DISTINCT FROM a.qr_oggetto_query
+                    AND t.qr_messaggio_query IS NOT DISTINCT FROM a.qr_messaggio_query
+                    AND t.qr_cc_query IS NOT DISTINCT FROM a.qr_cc_query
+                    AND t.qr_ccn_query IS NOT DISTINCT FROM a.qr_ccn_query
+                    AND t.ht_template IS NOT DISTINCT FROM a.ht_template
+                    AND t.fl_allegati IS NOT DISTINCT FROM a.fl_allegati
+                    AND t.dt_inizio_validita IS NOT DISTINCT FROM a.dt_inizio_validita
+                    AND t.dt_fine_validita IS NOT DISTINCT FROM a.dt_fine_validita)=2
+           THEN 'OK - entrambi i template email presenti e completi'
+           ELSE 'ERROR - template email POS/NEG assente o non coerente' END)
     
     UNION ALL
     SELECT 12, 0, '[12] RIEPILOGO FINALE'
