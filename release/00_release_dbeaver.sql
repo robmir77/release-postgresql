@@ -2993,11 +2993,11 @@ VALUES('162b9551-0759-4380-a405-37b8294d41c4'::uuid, 'FN_EMENDAMENTI_CREA', 'Fun
 
 INSERT INTO eplusop.rol_mtd_pfl_menu_items
 (id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
-VALUES('66f0876e-8271-44d4-85de-79ff27d9d2a1'::uuid, 'Emendamenti/Variazioni', '8862b1b0-8933-4d73-8ee0-7d9278683329'::uuid, NULL, 'note_alt', 'YES', 'MANUALI', 9) ON CONFLICT DO NOTHING;
+VALUES('66f0876e-8271-44d4-85de-79ff27d9d2a1'::uuid, 'Emendamenti/Variazioni', '8862b1b0-8933-4d73-8ee0-7d9278683329'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt', 'YES', 'MANUALI', 9) ON CONFLICT (id) DO UPDATE SET dl_item=EXCLUDED.dl_item, id_function=EXCLUDED.id_function, id_parent=EXCLUDED.id_parent, db_icon=EXCLUDED.db_icon, fl_visible=EXCLUDED.fl_visible, pt_help=EXCLUDED.pt_help, in_order=EXCLUDED.in_order;
 
 INSERT INTO eplusop.rol_mtd_pfl_menu_items
 (id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
-VALUES('d4c85c09-28fd-427d-924b-a97dfa770b9c'::uuid, 'Emendamenti/Variazioni', '162b9551-0759-4380-a405-37b8294d41c4'::uuid, NULL, 'note_alt', 'YES', 'MANUALI', 9) ON CONFLICT DO NOTHING;
+VALUES('d4c85c09-28fd-427d-924b-a97dfa770b9c'::uuid, 'Emendamenti/Variazioni', '162b9551-0759-4380-a405-37b8294d41c4'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt', 'YES', 'MANUALI', 9) ON CONFLICT (id) DO UPDATE SET dl_item=EXCLUDED.dl_item, id_function=EXCLUDED.id_function, id_parent=EXCLUDED.id_parent, db_icon=EXCLUDED.db_icon, fl_visible=EXCLUDED.fl_visible, pt_help=EXCLUDED.pt_help, in_order=EXCLUDED.in_order;
 
 INSERT INTO eplusop.rol_mtd_pfl_functions_roles
 (id_function, id_role)
@@ -3022,7 +3022,7 @@ VALUES('c1090b24-35fd-477f-8245-962d1acfb05b'::uuid, '6221827b-9b0c-49ff-8c20-a2
 ----
 INSERT INTO eplusop.rol_mtd_pfl_menu_items
 (id, dl_item, id_function, id_parent, db_icon, fl_visible, pt_help, in_order)
-VALUES('ac68d235-a185-450f-8846-8a3c57c322c4'::uuid, 'Emendamenti/Variazioni', 'c1090b24-35fd-477f-8245-962d1acfb05b'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt', 'YES', 'MANUALI', 10) ON CONFLICT DO NOTHING;
+VALUES('ac68d235-a185-450f-8846-8a3c57c322c4'::uuid, 'Emendamenti/Variazioni', 'c1090b24-35fd-477f-8245-962d1acfb05b'::uuid, 'dfeda83b-d61e-4c9a-a88d-a3b13d4a6449'::uuid, 'note_alt', 'YES', 'MANUALI', 10) ON CONFLICT (id) DO UPDATE SET dl_item=EXCLUDED.dl_item, id_function=EXCLUDED.id_function, id_parent=EXCLUDED.id_parent, db_icon=EXCLUDED.db_icon, fl_visible=EXCLUDED.fl_visible, pt_help=EXCLUDED.pt_help, in_order=EXCLUDED.in_order;
 
 /* LUCA ESISTENTI IN TU */
 /*INSERT INTO eplusop.rol_mtd_pfl_menu_items
