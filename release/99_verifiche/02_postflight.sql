@@ -243,7 +243,7 @@ SELECT
 -- 8c. Verifica che la vista sezioni richieste mantenga la logica del TEST.
 SELECT
     'vw_ops_chk_ist_sezioni_richieste' AS controllo,
-    CASE WHEN pg_get_viewdef('eplusop.vw_ops_chk_ist_sezioni_richieste'::regclass, true)
+    CASE WHEN pg_get_viewdef(to_regclass('eplusop.vw_ops_chk_ist_sezioni_richieste'), true)
                    NOT ILIKE '%JOIN ops_chk_mtd_gruppo%'
     THEN 'OK - NESSUNA JOIN AGGIUNTIVA CON ops_chk_mtd_gruppo'
     ELSE 'ERROR - JOIN AGGIUNTIVA NON PRESENTE NEL TEST'
@@ -487,7 +487,7 @@ righe AS (
       ELSE 'ERROR - vw_ops_chk_emendamenti_an non coerente con TEST' END
     UNION ALL
     SELECT 8, 5,
-      CASE WHEN pg_get_viewdef('eplusop.vw_ops_chk_ist_sezioni_richieste'::regclass, true)
+      CASE WHEN pg_get_viewdef(to_regclass('eplusop.vw_ops_chk_ist_sezioni_richieste'), true)
                     NOT ILIKE '%JOIN ops_chk_mtd_gruppo%'
       THEN 'OK - vw_ops_chk_ist_sezioni_richieste coerente con TEST'
       ELSE 'ERROR - JOIN aggiuntiva in vw_ops_chk_ist_sezioni_richieste' END
