@@ -15,3 +15,11 @@ VALUES('RIP_DDL_STATI_PMM_PROG', 'a286c50e-d0d6-4d19-9d66-b4f5b15d5cf4'::uuid, 3
 INSERT INTO eplusop.ops_prg_cfg_stati_filtri_pmm
 (cd_filtro, id, eu_status_id)
 VALUES('RIP_DDL_STATI_PMM_PROG', '8b0c1438-4dad-4daf-b028-b7fa3a80fbeb'::uuid, 43414925) ON CONFLICT DO NOTHING;
+
+-- REL11 file 80: riallineamento dello stato progetto PMM per il report intermedio.
+UPDATE eplusop.ops_prg_mtd_stati_progetti_pmm
+SET dl_descrizione_stato_pmm='Accredited',
+    fl_valido='YES',
+    nt_note_interne=NULL,
+    eu_status_id=31061365
+WHERE id='af8207db-dba8-45f3-943a-7347b84c7c0c'::uuid;
