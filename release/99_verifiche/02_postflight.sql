@@ -342,6 +342,20 @@ WITH template_attesi(id, cd_code) AS (
       ('f428f17d-2cc6-4a53-ac49-423220acb341'::uuid, 'RIP_SOLL_ULTIM_RPT'),
       ('ff4475ac-0b7d-4775-a6b9-045eb3bd26de'::uuid, 'EM_VAR')
 ),
+email_template_atteso AS (
+    SELECT
+      '4acc8bc3-b468-4ffd-ac0e-462392dd1f66'::uuid AS id,
+      'EME_RICH_VAR_SOTTOMESSA'::text AS cd_codice,
+      'Email notifica RICHIESTA VARIAZIONE sottomessa - allegati richiesti disponibili'::text AS dl_descrizione,
+      'select ''Richiesta di Variazione Sottomessa'''::text AS qr_oggetto_query,
+      NULL::text AS qr_messaggio_query,
+      NULL::text AS qr_cc_query,
+      NULL::text AS qr_ccn_query,
+      'E’ stata inoltrata la richiesta di <br /><br />{{data_invio_richiesta}} relativa al progetto <br /><br />{{projectcode}} <br /><br />Organizzazione: {{legalName}}<br /><br />Rappresentante Legale: {{rappresentanteLegale}}<br /><br />Progetti coinvolti: {{projectCodes}}<br /><br />Variazioni richieste:<br /><br />{{variazioniHtml}}<br /><br />Gli allegati richiesti sono stati inviati e disponibili nella sezione MyErasmus a Voi riservata'::text AS ht_template,
+      'NO '::character varying AS fl_allegati,
+      DATE '2026-03-17' AS dt_inizio_validita,
+      DATE '2444-12-31' AS dt_fine_validita
+),
 righe AS (
     SELECT 0 AS sezione, 0 AS ordinamento,
            'POST-FLIGHT EPLUSOP'::text AS riga
@@ -549,6 +563,43 @@ righe AS (
              AND (SELECT count(DISTINCT t.id) FROM template_attesi a JOIN eplusop.apl_mtd_rpt_template t ON t.id=a.id)=13
            THEN 'OK - 13 template estratti presenti; gli altri sono ammessi'
            ELSE 'WARNING - verificare i 13 template estratti' END)
+    UNION ALL
+    SELECT 11, 2, '[11-bis] VERIFICA TEMPLATE EMAIL EME_RICH_VAR_SOTTOMESSA'
+    UNION ALL
+    SELECT 11, 3, format('atteso=1 | presente=%s | campi_coerenti=%s | oggetto_senza_MAIL_DI_TU=%s | esito=%s',
+      (SELECT count(*) FROM email_template_atteso),
+      (SELECT count(*) FROM eplusop.apl_mtd_eml_template t
+       JOIN email_template_atteso a ON t.id=a.id
+       WHERE t.cd_codice IS NOT DISTINCT FROM a.cd_codice
+         AND t.dl_descrizione IS NOT DISTINCT FROM a.dl_descrizione
+         AND t.qr_oggetto_query IS NOT DISTINCT FROM a.qr_oggetto_query
+         AND t.qr_messaggio_query IS NOT DISTINCT FROM a.qr_messaggio_query
+         AND t.qr_cc_query IS NOT DISTINCT FROM a.qr_cc_query
+         AND t.qr_ccn_query IS NOT DISTINCT FROM a.qr_ccn_query
+         AND t.ht_template IS NOT DISTINCT FROM a.ht_template
+         AND t.fl_allegati IS NOT DISTINCT FROM a.fl_allegati
+         AND t.dt_inizio_validita IS NOT DISTINCT FROM a.dt_inizio_validita
+         AND t.dt_fine_validita IS NOT DISTINCT FROM a.dt_fine_validita),
+      (SELECT count(*) FROM eplusop.apl_mtd_eml_template t
+       JOIN email_template_atteso a ON t.id=a.id
+       WHERE t.qr_oggetto_query=a.qr_oggetto_query
+         AND t.dl_descrizione NOT ILIKE '%MAIL DI TU%'
+         AND t.ht_template NOT ILIKE '%MAIL DI TU%'),
+      CASE WHEN (SELECT count(*) FROM eplusop.apl_mtd_eml_template t
+                  JOIN email_template_atteso a ON t.id=a.id
+                  WHERE t.cd_codice IS NOT DISTINCT FROM a.cd_codice
+                    AND t.dl_descrizione IS NOT DISTINCT FROM a.dl_descrizione
+                    AND t.qr_oggetto_query IS NOT DISTINCT FROM a.qr_oggetto_query
+                    AND t.qr_messaggio_query IS NOT DISTINCT FROM a.qr_messaggio_query
+                    AND t.qr_cc_query IS NOT DISTINCT FROM a.qr_cc_query
+                    AND t.qr_ccn_query IS NOT DISTINCT FROM a.qr_ccn_query
+                    AND t.ht_template IS NOT DISTINCT FROM a.ht_template
+                    AND t.fl_allegati IS NOT DISTINCT FROM a.fl_allegati
+                    AND t.dt_inizio_validita IS NOT DISTINCT FROM a.dt_inizio_validita
+                    AND t.dt_fine_validita IS NOT DISTINCT FROM a.dt_fine_validita)=1
+             THEN 'OK - template email presente e completo'
+             ELSE 'ERROR - template email assente o non coerente' END)
+    
     UNION ALL
     SELECT 12, 0, '[12] RIEPILOGO FINALE'
     UNION ALL
