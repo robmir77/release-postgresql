@@ -2759,11 +2759,11 @@ VALUES('9d032859-3636-2039-e5fa-1581e5ef153d'::uuid, '/api/emendamenti/allegati/
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('d9aed370-2ff9-4dfc-97f8-c2e0fb1dd857'::uuid, '/api/emendamenti/checklist/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('d9aed370-2ff9-4dfc-97f8-c2e0fb1dd857'::uuid, '/api/emendamenti/checklist/get/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('06728511-51cc-d186-8a6c-79c68e99a2a9'::uuid, '/api/emendamenti/checklist/save/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('06728511-51cc-d186-8a6c-79c68e99a2a9'::uuid, '/api/emendamenti/checklist/save/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
@@ -2771,11 +2771,11 @@ VALUES('81874741-f95c-4616-8d99-c32e0f7efcc6'::uuid, '/api/emendamenti/decreto',
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('72cec867-0078-46ce-8273-d560fdf240f8'::uuid, '/api/emendamenti/decreto/download/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('72cec867-0078-46ce-8273-d560fdf240f8'::uuid, '/api/emendamenti/decreto/download', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('6ccb5a03-f86c-4ee0-aab8-1373b6a4244d'::uuid, '/api/emendamenti/decreto/removeEmendamento/*', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('6ccb5a03-f86c-4ee0-aab8-1373b6a4244d'::uuid, '/api/emendamenti/decreto/removeEmendamento', 'BACKEND', 'NO', 'be73f16c-dcd7-4abe-82bc-bd30d1979aec'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
@@ -2783,7 +2783,7 @@ VALUES('1232b0fb-2f43-af5e-8691-3f4d58fbe682'::uuid, '/api/emendamenti/downloadA
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('26c9184c-1153-4fc0-a427-dccbdecd430f'::uuid, '/api/emendamenti/downloadEmendamento/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('26c9184c-1153-4fc0-a427-dccbdecd430f'::uuid, '/api/emendamenti/downloadEmendamento/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
@@ -2843,11 +2843,11 @@ VALUES('890543cf-8430-2349-e12a-b74ea0663392'::uuid, '/api/emendamenti/getTipiEm
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('3658871f-d861-526f-b22c-50cbea7f53d4'::uuid, '/api/emendamenti/progetti/find', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('3658871f-d861-526f-b22c-50cbea7f53d4'::uuid, '/api/emendamenti/progetti/find', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('b6f63d5e-0972-4441-820e-e35a1c013ec2'::uuid, '/api/emendamenti/progetto/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('b6f63d5e-0972-4441-820e-e35a1c013ec2'::uuid, '/api/emendamenti/progetto/get/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 -- FUORI PERIMETRO - A CARICO DI AIZOON: rotte request-integration escluse dal rilascio.
 -- INSERT INTO eplusop.rol_mtd_pfl_routes
@@ -2864,19 +2864,19 @@ VALUES('eb8e7038-0e3b-be69-efec-9860de1f3da1'::uuid, '/api/emendamenti/take-in-c
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('348f7de9-a987-36da-baef-4c21a8a3493e'::uuid, '/api/emendamenti/valutazioni/conferma', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('348f7de9-a987-36da-baef-4c21a8a3493e'::uuid, '/api/emendamenti/valutazioni/conferma', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('f8140d44-2e9c-4d40-b691-195150556956'::uuid, '/api/emendamenti/valutazioni/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('f8140d44-2e9c-4d40-b691-195150556956'::uuid, '/api/emendamenti/valutazioni/get/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('544c0086-e99c-4d5c-80ad-30223d14f1b7'::uuid, '/api/emendamenti/valutazioni/reject', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('544c0086-e99c-4d5c-80ad-30223d14f1b7'::uuid, '/api/emendamenti/valutazioni/reject', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('377617c7-2f1c-419c-a40d-14ebec975679'::uuid, '/api/emendamenti/valutazioni/save', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('377617c7-2f1c-419c-a40d-14ebec975679'::uuid, '/api/emendamenti/valutazioni/save', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
@@ -2912,7 +2912,7 @@ VALUES('d9d778b2-a05e-4e9a-0175-c7d1d4b75337'::uuid, '/api/emendamenti/variazion
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('cb4eda25-ac9a-4129-a7de-73a108d3bf55'::uuid, '/api/emendamenti/variazioni/get/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('cb4eda25-ac9a-4129-a7de-73a108d3bf55'::uuid, '/api/emendamenti/variazioni/get/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
@@ -2932,7 +2932,7 @@ VALUES('7def6f45-f5d3-4697-acd0-d787df395aee'::uuid, '/api/emendamenti/variazion
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('cd089ac3-2e35-4f0d-becd-5c90fe2394c1'::uuid, '/api/emendamenti/variazioni/save', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('cd089ac3-2e35-4f0d-becd-5c90fe2394c1'::uuid, '/api/emendamenti/variazioni/save', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
@@ -3008,7 +3008,7 @@ VALUES('af80d12c-0e9f-9990-eff7-bfb34b82e0d2'::uuid, 'emendamenti-variazioni/cre
 
 INSERT INTO eplusop.rol_mtd_pfl_routes
 (id, pt_route, tp_route, tp_is_entry_point, id_function, tp_logical_deletion, nt_notes, fl_unprotected)
-VALUES('d505a2d4-8802-d3e9-6c6f-c61768535360'::uuid, '/api/emendamenti/variazioni/variazioneAn/*', 'BACKEND', 'NO', 'a801e655-52c1-42cd-af2c-0150a172bac7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
+VALUES('d505a2d4-8802-d3e9-6c6f-c61768535360'::uuid, '/api/emendamenti/variazioni/variazioneAn/*', 'BACKEND', 'NO', '2c355a44-8ca0-46a6-afe1-37faf1c6e2b7'::uuid, 'NO', NULL, 'NO') ON CONFLICT DO NOTHING;
 
 INSERT INTO eplusop.rol_mtd_pfl_functions_roles
 (id_function, id_role)
