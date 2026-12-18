@@ -13,6 +13,8 @@ ISTRUZIONI:
    nella sessione corrente, caricate con le estrazioni TEST.
 
 Il confronto considera tutte le colonne, inclusi UUID, NULL, stringhe vuote e timestamp.
+Le tabelle nuove sono confrontate integralmente con le estrazioni TEST. Per le tabelle preesistenti
+sono confrontati tutti i campi dei soli record interessati dagli INSERT REL10/REL11 inclusi nel rilascio.
 Non eseguire su produzione: è uno strumento di verifica per il database di test.
 */
 
@@ -17588,6 +17590,206 @@ WITH differenze AS (
   UNION ALL
   SELECT 'ops_prg_mtd_tipologia_pagamento'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
   FROM (SELECT to_jsonb(t) FROM eplusop.ops_prg_mtd_tipologia_pagamento t EXCEPT ALL SELECT to_jsonb(t) FROM cmp_ops_prg_mtd_tipologia_pagamento t) x
+   UNION ALL
+   SELECT 'apl_mtd_doc_job_path_sharepoint'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_apl_mtd_doc_job_path_sharepoint c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.apl_mtd_doc_job_path_sharepoint t JOIN cmp_apl_mtd_doc_job_path_sharepoint c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'apl_mtd_doc_job_path_sharepoint'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.apl_mtd_doc_job_path_sharepoint t JOIN cmp_apl_mtd_doc_job_path_sharepoint c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_apl_mtd_doc_job_path_sharepoint c) x
+   UNION ALL
+   SELECT 'apl_mtd_doc_path_sharepoint'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_apl_mtd_doc_path_sharepoint c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.apl_mtd_doc_path_sharepoint t JOIN cmp_apl_mtd_doc_path_sharepoint c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'apl_mtd_doc_path_sharepoint'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.apl_mtd_doc_path_sharepoint t JOIN cmp_apl_mtd_doc_path_sharepoint c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_apl_mtd_doc_path_sharepoint c) x
+   UNION ALL
+   SELECT 'apl_mtd_doc_tipi_documento'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_apl_mtd_doc_tipi_documento c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.apl_mtd_doc_tipi_documento t JOIN cmp_apl_mtd_doc_tipi_documento c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'apl_mtd_doc_tipi_documento'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.apl_mtd_doc_tipi_documento t JOIN cmp_apl_mtd_doc_tipi_documento c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_apl_mtd_doc_tipi_documento c) x
+   UNION ALL
+   SELECT 'apl_mtd_doc_tipidoc_path'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_apl_mtd_doc_tipidoc_path c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.apl_mtd_doc_tipidoc_path t JOIN cmp_apl_mtd_doc_tipidoc_path c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'apl_mtd_doc_tipidoc_path'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.apl_mtd_doc_tipidoc_path t JOIN cmp_apl_mtd_doc_tipidoc_path c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_apl_mtd_doc_tipidoc_path c) x
+   UNION ALL
+   SELECT 'apl_mtd_eml_template'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_apl_mtd_eml_template c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.apl_mtd_eml_template t JOIN cmp_apl_mtd_eml_template c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'apl_mtd_eml_template'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.apl_mtd_eml_template t JOIN cmp_apl_mtd_eml_template c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_apl_mtd_eml_template c) x
+   UNION ALL
+   SELECT 'com_mtd_cfg_ambiti'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_com_mtd_cfg_ambiti c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.com_mtd_cfg_ambiti t JOIN cmp_com_mtd_cfg_ambiti c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'com_mtd_cfg_ambiti'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.com_mtd_cfg_ambiti t JOIN cmp_com_mtd_cfg_ambiti c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_com_mtd_cfg_ambiti c) x
+   UNION ALL
+   SELECT 'com_mtd_cfg_macroambiti'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_com_mtd_cfg_macroambiti c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.com_mtd_cfg_macroambiti t JOIN cmp_com_mtd_cfg_macroambiti c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'com_mtd_cfg_macroambiti'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.com_mtd_cfg_macroambiti t JOIN cmp_com_mtd_cfg_macroambiti c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_com_mtd_cfg_macroambiti c) x
+   UNION ALL
+   SELECT 'com_mtd_cfg_oggetti_testi'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_com_mtd_cfg_oggetti_testi c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.com_mtd_cfg_oggetti_testi t JOIN cmp_com_mtd_cfg_oggetti_testi c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'com_mtd_cfg_oggetti_testi'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.com_mtd_cfg_oggetti_testi t JOIN cmp_com_mtd_cfg_oggetti_testi c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_com_mtd_cfg_oggetti_testi c) x
+   UNION ALL
+   SELECT 'ops_cfg_mailinglist_doc'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_ops_cfg_mailinglist_doc c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.ops_cfg_mailinglist_doc t JOIN cmp_ops_cfg_mailinglist_doc c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'ops_cfg_mailinglist_doc'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.ops_cfg_mailinglist_doc t JOIN cmp_ops_cfg_mailinglist_doc c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_ops_cfg_mailinglist_doc c) x
+   UNION ALL
+   SELECT 'ops_ist_cfg_ins_protocolli'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_ops_ist_cfg_ins_protocolli c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.ops_ist_cfg_ins_protocolli t JOIN cmp_ops_ist_cfg_ins_protocolli c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'ops_ist_cfg_ins_protocolli'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.ops_ist_cfg_ins_protocolli t JOIN cmp_ops_ist_cfg_ins_protocolli c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_ops_ist_cfg_ins_protocolli c) x
+   UNION ALL
+   SELECT 'ops_pic_cfg_registro_richieste_ruoli'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_ops_pic_cfg_registro_richieste_ruoli c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.ops_pic_cfg_registro_richieste_ruoli t JOIN cmp_ops_pic_cfg_registro_richieste_ruoli c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'ops_pic_cfg_registro_richieste_ruoli'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.ops_pic_cfg_registro_richieste_ruoli t JOIN cmp_ops_pic_cfg_registro_richieste_ruoli c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_ops_pic_cfg_registro_richieste_ruoli c) x
+   UNION ALL
+   SELECT 'ops_pic_cfg_tipo_richieste'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_ops_pic_cfg_tipo_richieste c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.ops_pic_cfg_tipo_richieste t JOIN cmp_ops_pic_cfg_tipo_richieste c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'ops_pic_cfg_tipo_richieste'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.ops_pic_cfg_tipo_richieste t JOIN cmp_ops_pic_cfg_tipo_richieste c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_ops_pic_cfg_tipo_richieste c) x
+   UNION ALL
+   SELECT 'ops_pic_cgf_funzioni_richieste_mittente'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_ops_pic_cgf_funzioni_richieste_mittente c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.ops_pic_cgf_funzioni_richieste_mittente t JOIN cmp_ops_pic_cgf_funzioni_richieste_mittente c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'ops_pic_cgf_funzioni_richieste_mittente'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.ops_pic_cgf_funzioni_richieste_mittente t JOIN cmp_ops_pic_cgf_funzioni_richieste_mittente c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_ops_pic_cgf_funzioni_richieste_mittente c) x
+   UNION ALL
+   SELECT 'ops_prg_mtd_filtri_pmm'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_ops_prg_mtd_filtri_pmm c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.ops_prg_mtd_filtri_pmm t JOIN cmp_ops_prg_mtd_filtri_pmm c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'ops_prg_mtd_filtri_pmm'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.ops_prg_mtd_filtri_pmm t JOIN cmp_ops_prg_mtd_filtri_pmm c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_ops_prg_mtd_filtri_pmm c) x
+   UNION ALL
+   SELECT 'ops_prg_cfg_stati_filtri_pmm'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_ops_prg_cfg_stati_filtri_pmm c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.ops_prg_cfg_stati_filtri_pmm t JOIN cmp_ops_prg_cfg_stati_filtri_pmm c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'ops_prg_cfg_stati_filtri_pmm'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.ops_prg_cfg_stati_filtri_pmm t JOIN cmp_ops_prg_cfg_stati_filtri_pmm c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_ops_prg_cfg_stati_filtri_pmm c) x
+   UNION ALL
+   SELECT 'rol_mtd_pfl_functions'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_functions c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_functions t JOIN cmp_rol_mtd_pfl_functions c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'rol_mtd_pfl_functions'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_functions t JOIN cmp_rol_mtd_pfl_functions c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_functions c) x
+   UNION ALL
+   SELECT 'rol_mtd_pfl_functions_roles'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_functions_roles c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_functions_roles t JOIN cmp_rol_mtd_pfl_functions_roles c ON t.id_function = c.id_function AND t.id_role = c.id_role) x
+   UNION ALL
+   SELECT 'rol_mtd_pfl_functions_roles'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_functions_roles t JOIN cmp_rol_mtd_pfl_functions_roles c ON t.id_function = c.id_function AND t.id_role = c.id_role
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_functions_roles c) x
+   UNION ALL
+   SELECT 'rol_mtd_pfl_macroareas'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_macroareas c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_macroareas t JOIN cmp_rol_mtd_pfl_macroareas c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'rol_mtd_pfl_macroareas'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_macroareas t JOIN cmp_rol_mtd_pfl_macroareas c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_macroareas c) x
+   UNION ALL
+   SELECT 'rol_mtd_pfl_menu_items'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_menu_items c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_menu_items t JOIN cmp_rol_mtd_pfl_menu_items c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'rol_mtd_pfl_menu_items'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_menu_items t JOIN cmp_rol_mtd_pfl_menu_items c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_menu_items c) x
+   UNION ALL
+   SELECT 'rol_mtd_pfl_routes'::text AS tabella, 'MANCANTE_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_routes c
+         EXCEPT ALL
+         SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_routes t JOIN cmp_rol_mtd_pfl_routes c ON t.id = c.id) x
+   UNION ALL
+   SELECT 'rol_mtd_pfl_routes'::text AS tabella, 'IN_PIU_NEL_DB'::text AS tipo, to_jsonb(x) AS record
+   FROM (SELECT to_jsonb(t) FROM eplusop.rol_mtd_pfl_routes t JOIN cmp_rol_mtd_pfl_routes c ON t.id = c.id
+         EXCEPT ALL
+         SELECT to_jsonb(c) FROM cmp_rol_mtd_pfl_routes c) x
 ),
 riepilogo AS (
   SELECT tabella,
@@ -17597,41 +17799,121 @@ riepilogo AS (
   GROUP BY tabella
 ),
 tabelle AS (
-  SELECT 'apl_mtd_rpt_template'::text AS tabella, (SELECT COUNT(*) FROM cmp_apl_mtd_rpt_template) AS righe_test, (SELECT COUNT(*) FROM eplusop.apl_mtd_rpt_template WHERE id IN (SELECT id FROM cmp_apl_mtd_rpt_template)) AS righe_db
+  SELECT 'apl_mtd_rpt_template'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_apl_mtd_rpt_template) AS righe_test, (SELECT COUNT(*) FROM eplusop.apl_mtd_rpt_template WHERE id IN (SELECT id FROM cmp_apl_mtd_rpt_template)) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_mtd_tipo'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_tipo) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_tipo) AS righe_db
+  SELECT 'ops_chk_mtd_tipo'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_tipo) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_tipo) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_mtd_gruppo'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_gruppo) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_gruppo) AS righe_db
+  SELECT 'ops_chk_mtd_gruppo'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_gruppo) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_gruppo) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_mtd_sezione'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_sezione) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_sezione) AS righe_db
+  SELECT 'ops_chk_mtd_sezione'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_sezione) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_sezione) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_mtd_campo'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_campo) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_campo) AS righe_db
+  SELECT 'ops_chk_mtd_campo'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_campo) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_campo) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_mtd_campo_rule'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_campo_rule) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_campo_rule) AS righe_db
+  SELECT 'ops_chk_mtd_campo_rule'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_campo_rule) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_campo_rule) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_mtd_campo_calcolo'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_campo_calcolo) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_campo_calcolo) AS righe_db
+  SELECT 'ops_chk_mtd_campo_calcolo'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_campo_calcolo) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_campo_calcolo) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_mtd_sezione_allegato'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_sezione_allegato) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_sezione_allegato) AS righe_db
+  SELECT 'ops_chk_mtd_sezione_allegato'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_sezione_allegato) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_sezione_allegato) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_cfg_abilitazioni_sezione'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_cfg_abilitazioni_sezione) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_cfg_abilitazioni_sezione) AS righe_db
+  SELECT 'ops_chk_cfg_abilitazioni_sezione'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_cfg_abilitazioni_sezione) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_cfg_abilitazioni_sezione) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_mtd_stato'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_stato) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_stato) AS righe_db
+  SELECT 'ops_chk_mtd_stato'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_stato) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_stato) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_mtd_workflow'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_workflow) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_workflow) AS righe_db
+  SELECT 'ops_chk_mtd_workflow'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_mtd_workflow) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_mtd_workflow) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_cfg_variazione_sezione'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_cfg_variazione_sezione) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_cfg_variazione_sezione) AS righe_db
+  SELECT 'ops_chk_cfg_variazione_sezione'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_cfg_variazione_sezione) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_cfg_variazione_sezione) AS righe_db
   UNION ALL
-  SELECT 'ops_chk_cfg_tipo_sezione'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_chk_cfg_tipo_sezione) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_cfg_tipo_sezione) AS righe_db
+  SELECT 'ops_chk_cfg_tipo_sezione'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_chk_cfg_tipo_sezione) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_chk_cfg_tipo_sezione) AS righe_db
   UNION ALL
-  SELECT 'ops_prg_rip_cfg_reports_intermedi'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_prg_rip_cfg_reports_intermedi) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_prg_rip_cfg_reports_intermedi) AS righe_db
+  SELECT 'ops_prg_rip_cfg_reports_intermedi'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_prg_rip_cfg_reports_intermedi) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_prg_rip_cfg_reports_intermedi) AS righe_db
   UNION ALL
-  SELECT 'ops_prg_rip_giudizio'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_prg_rip_giudizio) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_prg_rip_giudizio) AS righe_db
+  SELECT 'ops_prg_rip_giudizio'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_prg_rip_giudizio) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_prg_rip_giudizio) AS righe_db
   UNION ALL
-  SELECT 'ops_prg_rip_tipo_report'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_prg_rip_tipo_report) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_prg_rip_tipo_report) AS righe_db
+  SELECT 'ops_prg_rip_tipo_report'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_prg_rip_tipo_report) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_prg_rip_tipo_report) AS righe_db
   UNION ALL
-  SELECT 'ops_prg_rip_stati_wp'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_prg_rip_stati_wp) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_prg_rip_stati_wp) AS righe_db
+  SELECT 'ops_prg_rip_stati_wp'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_prg_rip_stati_wp) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_prg_rip_stati_wp) AS righe_db
   UNION ALL
-  SELECT 'ops_prg_mtd_tipologia_pagamento'::text AS tabella, (SELECT COUNT(*) FROM cmp_ops_prg_mtd_tipologia_pagamento) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_prg_mtd_tipologia_pagamento) AS righe_db
+  SELECT 'ops_prg_mtd_tipologia_pagamento'::text AS tabella, 'TEST'::text AS fonte, (SELECT COUNT(*) FROM cmp_ops_prg_mtd_tipologia_pagamento) AS righe_test, (SELECT COUNT(*) FROM eplusop.ops_prg_mtd_tipologia_pagamento) AS righe_db
+   UNION ALL
+   SELECT 'apl_mtd_doc_job_path_sharepoint'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_apl_mtd_doc_job_path_sharepoint) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.apl_mtd_doc_job_path_sharepoint t JOIN cmp_apl_mtd_doc_job_path_sharepoint c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'apl_mtd_doc_path_sharepoint'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_apl_mtd_doc_path_sharepoint) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.apl_mtd_doc_path_sharepoint t JOIN cmp_apl_mtd_doc_path_sharepoint c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'apl_mtd_doc_tipi_documento'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_apl_mtd_doc_tipi_documento) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.apl_mtd_doc_tipi_documento t JOIN cmp_apl_mtd_doc_tipi_documento c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'apl_mtd_doc_tipidoc_path'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_apl_mtd_doc_tipidoc_path) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.apl_mtd_doc_tipidoc_path t JOIN cmp_apl_mtd_doc_tipidoc_path c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'apl_mtd_eml_template'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_apl_mtd_eml_template) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.apl_mtd_eml_template t JOIN cmp_apl_mtd_eml_template c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'com_mtd_cfg_ambiti'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_com_mtd_cfg_ambiti) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.com_mtd_cfg_ambiti t JOIN cmp_com_mtd_cfg_ambiti c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'com_mtd_cfg_macroambiti'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_com_mtd_cfg_macroambiti) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.com_mtd_cfg_macroambiti t JOIN cmp_com_mtd_cfg_macroambiti c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'com_mtd_cfg_oggetti_testi'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_com_mtd_cfg_oggetti_testi) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.com_mtd_cfg_oggetti_testi t JOIN cmp_com_mtd_cfg_oggetti_testi c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'ops_cfg_mailinglist_doc'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_ops_cfg_mailinglist_doc) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.ops_cfg_mailinglist_doc t JOIN cmp_ops_cfg_mailinglist_doc c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'ops_ist_cfg_ins_protocolli'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_ops_ist_cfg_ins_protocolli) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.ops_ist_cfg_ins_protocolli t JOIN cmp_ops_ist_cfg_ins_protocolli c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'ops_pic_cfg_registro_richieste_ruoli'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_ops_pic_cfg_registro_richieste_ruoli) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.ops_pic_cfg_registro_richieste_ruoli t JOIN cmp_ops_pic_cfg_registro_richieste_ruoli c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'ops_pic_cfg_tipo_richieste'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_ops_pic_cfg_tipo_richieste) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.ops_pic_cfg_tipo_richieste t JOIN cmp_ops_pic_cfg_tipo_richieste c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'ops_pic_cgf_funzioni_richieste_mittente'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_ops_pic_cgf_funzioni_richieste_mittente) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.ops_pic_cgf_funzioni_richieste_mittente t JOIN cmp_ops_pic_cgf_funzioni_richieste_mittente c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'ops_prg_mtd_filtri_pmm'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_ops_prg_mtd_filtri_pmm) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.ops_prg_mtd_filtri_pmm t JOIN cmp_ops_prg_mtd_filtri_pmm c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'ops_prg_cfg_stati_filtri_pmm'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_ops_prg_cfg_stati_filtri_pmm) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.ops_prg_cfg_stati_filtri_pmm t JOIN cmp_ops_prg_cfg_stati_filtri_pmm c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'rol_mtd_pfl_functions'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_rol_mtd_pfl_functions) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.rol_mtd_pfl_functions t JOIN cmp_rol_mtd_pfl_functions c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'rol_mtd_pfl_functions_roles'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_rol_mtd_pfl_functions_roles) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.rol_mtd_pfl_functions_roles t JOIN cmp_rol_mtd_pfl_functions_roles c ON t.id_function = c.id_function AND t.id_role = c.id_role) AS righe_db
+   UNION ALL
+   SELECT 'rol_mtd_pfl_macroareas'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_rol_mtd_pfl_macroareas) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.rol_mtd_pfl_macroareas t JOIN cmp_rol_mtd_pfl_macroareas c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'rol_mtd_pfl_menu_items'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_rol_mtd_pfl_menu_items) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.rol_mtd_pfl_menu_items t JOIN cmp_rol_mtd_pfl_menu_items c ON t.id = c.id) AS righe_db
+   UNION ALL
+   SELECT 'rol_mtd_pfl_routes'::text AS tabella, 'TEST'::text AS fonte, 'INSERT_REL10_REL11'::text AS fonte,
+          (SELECT COUNT(*) FROM cmp_rol_mtd_pfl_routes) AS righe_test,
+          (SELECT COUNT(*) FROM eplusop.rol_mtd_pfl_routes t JOIN cmp_rol_mtd_pfl_routes c ON t.id = c.id) AS righe_db
 )
 SELECT 'RIEPILOGO'::text AS sezione,
        t.tabella,
