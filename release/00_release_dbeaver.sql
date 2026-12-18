@@ -1786,25 +1786,24 @@ AS SELECT v.id AS id_valore,
 
 
 ----------------------------------------------
-DO $release$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ops_ist_doc_registro_documenti_tp_entita_ck' AND conrelid = 'eplusop.ops_ist_doc_registro_documenti'::regclass) THEN
-        EXECUTE $ddl$ALTER TABLE eplusop.ops_ist_doc_registro_documenti ADD CONSTRAINT ops_ist_doc_registro_documenti_tp_entita_ck CHECK (
-    tp_entita::text = ANY (ARRAY[
-        'REGISTRO_CANDIDATURE',
-        'ALLEGATI_RICHIESTA',
-        'DOCUMENTI_PROGETTO',
-        'REGISTRO_ANOMALIE',
-        'DOCUMENTI_GAD',
-        'ALLEGATI_MODELLI',
-        'ALLEGATI_ACCORDI',
-        'DECRETI',
-        'REGISTRO_EMENDAMENTI'
-    ]::text[])
-);$ddl$;
-    END IF;
-END
-$release$;
+ALTER TABLE eplusop.ops_ist_doc_registro_documenti
+    DROP CONSTRAINT IF EXISTS ops_ist_doc_registro_documenti_tp_entita_ck;
+
+ALTER TABLE eplusop.ops_ist_doc_registro_documenti
+    ADD CONSTRAINT ops_ist_doc_registro_documenti_tp_entita_ck CHECK (
+        tp_entita::text = ANY (ARRAY[
+            'REGISTRO_CANDIDATURE',
+            'ALLEGATI_RICHIESTA',
+            'DOCUMENTI_PROGETTO',
+            'REGISTRO_ANOMALIE',
+            'DOCUMENTI_GAD',
+            'ALLEGATI_MODELLI',
+            'ALLEGATI_ACCORDI',
+            'DECRETI',
+            'REGISTRO_EMENDAMENTI',
+            'REGISTRO_REPORT_INTERMEDI'
+        ]::text[])
+    );
 
 ---------------------------------------
 
