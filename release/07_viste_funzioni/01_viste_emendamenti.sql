@@ -16,7 +16,6 @@ AS SELECT DISTINCT chk_checklist.id_chk_ist AS id_ist,
      JOIN ops_chk_cfg_variazione_sezione vs ON vs.id_variazione = v.id_campo AND vs.fl_attiva::text = 'YES'::text
      JOIN ops_chk_mtd_sezione s ON s.id = vs.id_sezione
      JOIN ops_chk_ist_checklist chk_checklist ON chk_checklist.id_entita_riferimento = chk_emendamento.id
-     JOIN ops_chk_mtd_gruppo g ON g.id = s.id_gruppo
      JOIN ops_chk_mtd_tipo t ON t.id = s.id_tipo AND t.tp_tipo::text = 'CHECKLIST'::text;
 
 -- eplusop.vw_ops_chk_valori_full source
@@ -72,8 +71,6 @@ AS SELECT eme.cd_project_code AS col_project_code,
     chk.cd_ka AS col_ka,
     ng_dec.dl_descrizione AS col_natura_giuridica,
     set_chk.id AS id_settore_chk,
-    eme.id_utente_richiesta AS id_creatore,
-    ist_stato.id_utente AS id_autore_stato
    FROM ops_prg_eme_emendamento eme
      JOIN ops_chk_ist chk ON chk.id = eme.id_chk_ist
      LEFT JOIN ops_chk_mtd_stato stato ON stato.id = chk.id_stato_corrente
