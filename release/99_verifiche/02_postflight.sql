@@ -103,6 +103,23 @@ FROM pg_constraint
 WHERE conrelid = 'eplusop.ops_ist_doc_registro_documenti'::regclass
   AND conname = 'ops_ist_doc_registro_documenti_tp_entita_ck';
 
+-- 3-ter. Verifica puntuale del CHECK sugli stati degli accordi/convenzioni.
+-- Deve essere presente, validato e consentire anche lo stato DIS.
+SELECT
+    'ops_prg_cnt_accordi_convenzioni_stato_ck' AS vincolo,
+    pg_get_constraintdef(con.oid) AS definizione,
+    CASE
+        WHEN con.oid IS NULL THEN 'ERROR - vincolo assente'
+        WHEN NOT con.convalidated THEN 'ERROR - vincolo non validato'
+        WHEN pg_get_constraintdef(con.oid) LIKE '%DIS%'
+            THEN 'OK - stato DIS ammesso'
+        ELSE 'ERROR - stato DIS non ammesso'
+    END AS esito
+FROM (VALUES (1)) AS atteso(dummy)
+LEFT JOIN pg_constraint con
+    ON con.conrelid = 'eplusop.ops_prg_cnt_accordi_convenzioni'::regclass
+   AND con.conname = 'ops_prg_cnt_accordi_convenzioni_stato_ck';
+
 -- 4. Tabelle applicative principali e stima delle righe.
 -- La stima reltuples è aggiornata dall'ultimo ANALYZE e non è un conteggio esatto.
 SELECT
