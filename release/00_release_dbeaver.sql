@@ -2620,6 +2620,8 @@ ALTER TABLE eplusop.ops_chk_mtd_stato
     CHECK (tp_tipo IS NULL OR tp_tipo IN ('EMENDAMENTO', 'CHECKLIST', 'RIP'));
 
 /* NUOVO STATO ACCORDO DISMESSO */
+ALTER TABLE eplusop.ops_prg_cnt_accordi_convenzioni
+    DROP CONSTRAINT IF EXISTS ops_prg_cnt_accordi_convenzioni_stato_ck;
 DO $release$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ops_prg_cnt_accordi_convenzioni_stato_ck' AND conrelid = 'eplusop.ops_prg_cnt_accordi_convenzioni'::regclass) THEN
