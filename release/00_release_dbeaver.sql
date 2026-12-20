@@ -888,11 +888,8 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_prg_eme_emendamento (
 	CONSTRAINT ops_prg_eme_emendamento_pk PRIMARY KEY (id_chk_ist),
 	CONSTRAINT ops_prg_eme_emendamento_relati_ck CHECK (((fl_has_emendamenti_relati)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))
 );
-CREATE INDEX IF NOT EXISTS ix_eme_progressivo_lookup
-    ON eplusop.ops_prg_eme_emendamento (yr_anno_emendamento, pg_progressivo_anno_emendamento);
-CREATE UNIQUE INDEX IF NOT EXISTS ux_eme_progressivo_annuale
-    ON eplusop.ops_prg_eme_emendamento (yr_anno_emendamento, cd_project_code, pg_progressivo_anno_emendamento)
-    WHERE pg_progressivo_anno_emendamento IS NOT NULL;
+-- Indici del progressivo creati dopo la migrazione dati REL10.
+
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_anno_idx ON eplusop.ops_prg_eme_emendamento USING btree (yr_anno_emendamento);
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_project_code_idx ON eplusop.ops_prg_eme_emendamento USING btree (cd_project_code);
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_protocollo_idx ON eplusop.ops_prg_eme_emendamento USING btree (va_numero_protocollo);
@@ -24986,3 +24983,56 @@ VALUES('ff4475ac-0b7d-4775-a6b9-045eb3bd26de'::uuid, 'EM_VAR', 'Template richies
 INSERT INTO eplusop.apl_mtd_eml_template
 (id, cd_codice, dl_descrizione, qr_oggetto_query, qr_messaggio_query, qr_cc_query, qr_ccn_query, ht_template, fl_allegati, dt_inizio_validita, dt_fine_validita)
 VALUES('4acc8bc3-b468-4ffd-ac0e-462392dd1f66'::uuid, 'EME_RICH_VAR_SOTTOMESSA', 'Email notifica RICHIESTA VARIAZIONE sottomessa - allegati richiesti disponibili', 'select ''Richiesta di Variazione Sottomessa''', NULL, NULL, NULL, 'E’ stata inoltrata la richiesta di <br /><br />{{data_invio_richiesta}} relativa al progetto <br /><br />{{projectcode}} <br /><br />Organizzazione: {{legalName}}<br /><br />Rappresentante Legale: {{rappresentanteLegale}}<br /><br />Progetti coinvolti: {{projectCodes}}<br /><br />Variazioni richieste:<br /><br />{{variazioniHtml}}<br /><br />Gli allegati richiesti sono stati inviati e disponibili nella sezione MyErasmus a Voi riservata', 'NO ', '2026-03-17', '2444-12-31') ON CONFLICT (id) DO NOTHING;
+
+
+-- ============================================================
+-- MIGRAZIONI REL10: allegati con progressivo e numerazione emendamenti.
+-- Necessarie anche quando le tabelle esistono già (CREATE TABLE IF NOT EXISTS
+-- non aggiorna le strutture preesistenti).
+-- ============================================================
+BEGIN;
+
+-- REL10/02_dml/47: aggiunge il progressivo agli allegati esistenti.
+ALTER TABLE eplusop.ops_chk_ist_allegato
+    ADD COLUMN IF NOT EXISTS progressivo int4 DEFAULT 1 NOT NULL;
+
+ALTER TABLE eplusop.ops_chk_ist_allegato
+    DROP CONSTRAINT IF EXISTS ops_chk_ist_allegato_uk;
+
+ALTER TABLE eplusop.ops_chk_ist_allegato
+    ADD CONSTRAINT ops_chk_ist_allegato_uk
+    UNIQUE (id_chk_ist, id_sezione, id_tipo_documento, progressivo);
+
+-- REL10/02_dml/32: rimuove il vecchio UNIQUE e rende nullable i campi
+-- della numerazione progressiva per gli stati diversi da DAFIRM/EMEND.
+ALTER TABLE eplusop.ops_prg_eme_emendamento
+    DROP CONSTRAINT IF EXISTS ops_prg_eme_emendamento_ak;
+
+ALTER TABLE eplusop.ops_prg_eme_emendamento
+    ALTER COLUMN pg_progressivo_anno_emendamento DROP NOT NULL;
+
+ALTER TABLE eplusop.ops_prg_eme_emendamento
+    ALTER COLUMN yr_anno_emendamento DROP NOT NULL;
+
+UPDATE eplusop.ops_prg_eme_emendamento eme
+SET
+    pg_progressivo_anno_emendamento = NULL,
+    yr_anno_emendamento = NULL
+FROM eplusop.ops_chk_ist chk
+JOIN eplusop.ops_chk_mtd_stato stato
+    ON stato.id = chk.id_stato_corrente
+WHERE chk.id = eme.id_chk_ist
+  AND stato.cd_stato NOT IN ('DAFIRM', 'EMEND')
+  AND eme.pg_progressivo_anno_emendamento IS NOT NULL;
+
+-- Gli indici vengono creati solo dopo la pulizia dei dati.
+CREATE UNIQUE INDEX IF NOT EXISTS ux_eme_progressivo_annuale
+    ON eplusop.ops_prg_eme_emendamento
+       (yr_anno_emendamento, cd_project_code, pg_progressivo_anno_emendamento)
+    WHERE pg_progressivo_anno_emendamento IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS ix_eme_progressivo_lookup
+    ON eplusop.ops_prg_eme_emendamento
+       (yr_anno_emendamento, pg_progressivo_anno_emendamento);
+
+COMMIT;
