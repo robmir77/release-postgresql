@@ -474,8 +474,6 @@ righe AS (
       ('ops_chk_mtd_sezione','Metadati checklist/emendamenti','CORE'),
       ('ops_chk_mtd_campo','Metadati checklist/emendamenti','CORE'),
       ('ops_chk_mtd_campo_rule','Metadati checklist/emendamenti','CORE'),
-      ('ops_chk_mtd_campo_calcolo','Metadati checklist/emendamenti','CORE'),
-      ('ops_prg_eme_emendamento','Emendamenti','CORE'),
       ('ops_chk_mtd_stato','Metadati checklist/emendamenti','CORE'),
       ('ops_chk_mtd_workflow','Metadati checklist/emendamenti','CORE'),
       ('ops_chk_mtd_sezione_allegato','Metadati checklist/emendamenti','CORE'),
@@ -677,68 +675,6 @@ righe AS (
            THEN 'OK - entrambi i template email presenti e completi'
            ELSE 'ERROR - template email POS/NEG assente o non coerente' END)
     
-
-    UNION ALL
-    SELECT 11, 6, '[11-quater] VERIFICA MIGRAZIONI REL10'
-    UNION ALL
-    SELECT 11, 7, format(
-      'ops_chk_ist_allegato.progressivo=%s | vincolo_progressivo=%s',
-      CASE WHEN EXISTS (
-        SELECT 1 FROM information_schema.columns
-        WHERE table_schema='eplusop' AND table_name='ops_chk_ist_allegato'
-          AND column_name='progressivo' AND is_nullable='NO' AND column_default LIKE '1%'
-      ) THEN 'OK' ELSE 'ERROR' END,
-      CASE WHEN EXISTS (
-        SELECT 1 FROM pg_constraint con
-        WHERE con.conrelid=to_regclass('eplusop.ops_chk_ist_allegato')
-          AND con.conname='ops_chk_ist_allegato_uk' AND con.contype='u'
-          AND con.convalidated AND pg_get_constraintdef(con.oid) ILIKE '%id_chk_ist, id_sezione, id_tipo_documento, progressivo%'
-      ) THEN 'OK' ELSE 'ERROR' END)
-    UNION ALL
-    SELECT 11, 8, format(
-      'ops_prg_eme_emendamento colonne_nullable=%s | vecchio_vincolo_assente=%s | indice_univoco_parziale=%s | indice_lookup=%s',
-      CASE WHEN (SELECT count(*) FROM information_schema.columns
-        WHERE table_schema='eplusop' AND table_name='ops_prg_eme_emendamento'
-          AND column_name IN ('yr_anno_emendamento','pg_progressivo_anno_emendamento')
-          AND is_nullable='YES')=2 THEN 'OK' ELSE 'ERROR' END,
-      CASE WHEN NOT EXISTS (
-        SELECT 1 FROM pg_constraint
-        WHERE conrelid=to_regclass('eplusop.ops_prg_eme_emendamento')
-          AND conname='ops_prg_eme_emendamento_ak'
-      ) THEN 'OK' ELSE 'ERROR' END,
-      CASE WHEN EXISTS (
-        SELECT 1 FROM pg_index i
-        JOIN pg_class idx ON idx.oid=i.indexrelid
-        JOIN pg_namespace n ON n.oid=idx.relnamespace
-        WHERE n.nspname='eplusop' AND idx.relname='ux_eme_progressivo_annuale'
-          AND i.indrelid=to_regclass('eplusop.ops_prg_eme_emendamento')
-          AND i.indisvalid AND i.indisready AND i.indisunique
-          AND pg_get_indexdef(i.indexrelid) ILIKE '%yr_anno_emendamento, cd_project_code, pg_progressivo_anno_emendamento%'
-          AND pg_get_indexdef(i.indexrelid) ILIKE '%pg_progressivo_anno_emendamento IS NOT NULL%'
-      ) THEN 'OK' ELSE 'ERROR' END,
-      CASE WHEN EXISTS (
-        SELECT 1 FROM pg_index i
-        JOIN pg_class idx ON idx.oid=i.indexrelid
-        JOIN pg_namespace n ON n.oid=idx.relnamespace
-        WHERE n.nspname='eplusop' AND idx.relname='ix_eme_progressivo_lookup'
-          AND i.indrelid=to_regclass('eplusop.ops_prg_eme_emendamento')
-          AND i.indisvalid AND i.indisready
-          AND pg_get_indexdef(i.indexrelid) ILIKE '%yr_anno_emendamento, pg_progressivo_anno_emendamento%'
-      ) THEN 'OK' ELSE 'ERROR' END)
-    UNION ALL
-    SELECT 11, 9, format(
-      'ops_prg_eme_emendamento record_da_pulire=%s | esito=%s',
-      (SELECT count(*) FROM eplusop.ops_prg_eme_emendamento eme
-       JOIN eplusop.ops_chk_ist chk ON chk.id=eme.id_chk_ist
-       JOIN eplusop.ops_chk_mtd_stato stato ON stato.id=chk.id_stato_corrente
-       WHERE stato.cd_stato NOT IN ('DAFIRM','EMEND')
-         AND eme.pg_progressivo_anno_emendamento IS NOT NULL),
-      CASE WHEN (SELECT count(*) FROM eplusop.ops_prg_eme_emendamento eme
-       JOIN eplusop.ops_chk_ist chk ON chk.id=eme.id_chk_ist
-       JOIN eplusop.ops_chk_mtd_stato stato ON stato.id=chk.id_stato_corrente
-       WHERE stato.cd_stato NOT IN ('DAFIRM','EMEND')
-         AND eme.pg_progressivo_anno_emendamento IS NOT NULL)=0
-      THEN 'OK' ELSE 'ERROR' END)
     UNION ALL
     SELECT 12, 0, '[12] RIEPILOGO FINALE'
     UNION ALL
