@@ -810,8 +810,11 @@ CREATE TABLE IF NOT EXISTS eplusop.ops_prg_eme_emendamento (
 	CONSTRAINT ops_prg_eme_emendamento_pk PRIMARY KEY (id_chk_ist),
 	CONSTRAINT ops_prg_eme_emendamento_relati_ck CHECK (((fl_has_emendamenti_relati)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[])))
 );
--- Indici del progressivo creati dopo la migrazione dati REL10.
-
+CREATE INDEX IF NOT EXISTS ix_eme_progressivo_lookup
+    ON eplusop.ops_prg_eme_emendamento (yr_anno_emendamento, pg_progressivo_anno_emendamento);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_eme_progressivo_annuale
+    ON eplusop.ops_prg_eme_emendamento (yr_anno_emendamento, cd_project_code, pg_progressivo_anno_emendamento)
+    WHERE pg_progressivo_anno_emendamento IS NOT NULL;
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_anno_idx ON eplusop.ops_prg_eme_emendamento USING btree (yr_anno_emendamento);
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_project_code_idx ON eplusop.ops_prg_eme_emendamento USING btree (cd_project_code);
 CREATE INDEX IF NOT EXISTS ops_prg_eme_emendamento_protocollo_idx ON eplusop.ops_prg_eme_emendamento USING btree (va_numero_protocollo);
