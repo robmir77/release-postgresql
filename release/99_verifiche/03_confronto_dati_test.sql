@@ -19940,3 +19940,21 @@ UNION ALL
 SELECT 'DIFFERENZA'::text, d.tabella, d.tipo || ' | ' || d.record::text
 FROM differenze d
 ORDER BY 1, 2, 3;
+
+
+-- REL10: verifica la pulizia della numerazione progressiva per gli stati
+-- diversi da DAFIRM/EMEND, come previsto da 32 Modifica Calcolo Progressivo.sql.
+SELECT
+    'ops_prg_eme_emendamento_progressivo' AS controllo,
+    COUNT(*) AS record_non_allineati,
+    CASE
+      WHEN COUNT(*) = 0 THEN 'OK - numerazione assente per gli stati diversi da DAFIRM/EMEND'
+      ELSE 'ERROR - presenti record con numerazione da azzerare'
+    END AS esito
+FROM eplusop.ops_prg_eme_emendamento eme
+JOIN eplusop.ops_chk_ist chk
+  ON chk.id = eme.id_chk_ist
+JOIN eplusop.ops_chk_mtd_stato stato
+  ON stato.id = chk.id_stato_corrente
+WHERE stato.cd_stato NOT IN ('DAFIRM', 'EMEND')
+  AND eme.pg_progressivo_anno_emendamento IS NOT NULL;
