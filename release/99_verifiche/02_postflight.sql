@@ -686,13 +686,13 @@ righe AS (
       CASE WHEN EXISTS (
         SELECT 1 FROM information_schema.columns
         WHERE table_schema='eplusop' AND table_name='ops_chk_ist_allegato'
-          AND column_name='progressivo' AND is_nullable='NO' AND column_default IS NOT NULL
+          AND column_name='progressivo' AND is_nullable='NO' AND column_default LIKE '1%'
       ) THEN 'OK' ELSE 'ERROR' END,
       CASE WHEN EXISTS (
         SELECT 1 FROM pg_constraint con
         WHERE con.conrelid=to_regclass('eplusop.ops_chk_ist_allegato')
           AND con.conname='ops_chk_ist_allegato_uk' AND con.contype='u'
-          AND con.convalidated AND pg_get_constraintdef(con.oid) ILIKE '%progressivo%'
+          AND con.convalidated AND pg_get_constraintdef(con.oid) ILIKE '%id_chk_ist, id_sezione, id_tipo_documento, progressivo%'
       ) THEN 'OK' ELSE 'ERROR' END)
     UNION ALL
     SELECT 11, 8, format(
@@ -713,6 +713,7 @@ righe AS (
         WHERE n.nspname='eplusop' AND idx.relname='ux_eme_progressivo_annuale'
           AND i.indrelid=to_regclass('eplusop.ops_prg_eme_emendamento')
           AND i.indisvalid AND i.indisready AND i.indisunique
+          AND pg_get_indexdef(i.indexrelid) ILIKE '%yr_anno_emendamento, cd_project_code, pg_progressivo_anno_emendamento%'
           AND pg_get_indexdef(i.indexrelid) ILIKE '%pg_progressivo_anno_emendamento IS NOT NULL%'
       ) THEN 'OK' ELSE 'ERROR' END,
       CASE WHEN EXISTS (
@@ -722,6 +723,7 @@ righe AS (
         WHERE n.nspname='eplusop' AND idx.relname='ix_eme_progressivo_lookup'
           AND i.indrelid=to_regclass('eplusop.ops_prg_eme_emendamento')
           AND i.indisvalid AND i.indisready
+          AND pg_get_indexdef(i.indexrelid) ILIKE '%yr_anno_emendamento, pg_progressivo_anno_emendamento%'
       ) THEN 'OK' ELSE 'ERROR' END)
     UNION ALL
     SELECT 11, 9, format(
