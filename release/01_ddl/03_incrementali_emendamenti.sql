@@ -94,6 +94,16 @@ BEGIN;
 ALTER TABLE eplusop.ops_chk_ist_allegato
     ADD COLUMN IF NOT EXISTS progressivo int4 DEFAULT 1 NOT NULL;
 
+UPDATE eplusop.ops_chk_ist_allegato
+SET progressivo = 1
+WHERE progressivo IS NULL;
+
+ALTER TABLE eplusop.ops_chk_ist_allegato
+    ALTER COLUMN progressivo SET DEFAULT 1;
+
+ALTER TABLE eplusop.ops_chk_ist_allegato
+    ALTER COLUMN progressivo SET NOT NULL;
+
 ALTER TABLE eplusop.ops_chk_ist_allegato
     DROP CONSTRAINT IF EXISTS ops_chk_ist_allegato_uk;
 
